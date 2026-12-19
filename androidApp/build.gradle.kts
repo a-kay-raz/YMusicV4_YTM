@@ -31,7 +31,6 @@ android {
         // What the update manifests, the service's x-app-ver and Settings › Versions compare, unlike
         // the installed versionCode.
         buildConfigField("int", "BASE_VERSION_CODE", "$baseVersionCode")
-        buildConfigField("String", "GIT_COMMIT", "\"${gitCommit()}\"")
         // Base url of the remote config service. Empty = no request, compiled-in defaults.
         val configUrl = remoteConfigUrl()
         buildConfigField("String", "REMOTE_CONFIG_URL", "\"$configUrl\"")
