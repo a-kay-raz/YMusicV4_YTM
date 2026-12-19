@@ -326,7 +326,6 @@ private suspend fun buildIosGraph(container: UIView): AppGraph {
         appVersion = appVersionName,
         appVersionName = appVersionName,
         appVersionCode = appVersionCode,
-        platformInfo = "iOS ${UIDevice.currentDevice.systemVersion}",
         runningBundles = runningBundles,
         api = api,
         ymixClients = { baseUrl -> YmixClients(HttpYmusicAccountApi(http.engine, baseUrl, "ios"), HttpYmixApi(http.engine, baseUrl, "ios")) },

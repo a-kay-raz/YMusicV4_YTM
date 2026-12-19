@@ -28,7 +28,6 @@
     <string name="menu_reveal_explorer">Ku tus File Explorer</string>
     <string name="menu_reveal_file_manager">Ku tus maareeyaha faylasha</string>
     <string name="section_settings">Fadhiga</string>
-    <string name="section_feedback">Warcelin</string>
     <string name="coming_soon">%1$s — wuxuu iman doonaa marxalad dambe</string>
 
     <!-- Discover tabs -->
@@ -264,20 +263,6 @@
     <string name="settings_licenses_intro">YMusic waa tixraac furan oo hoos yimaada GNU GPL v3.0. Wuxuu ka kooban yahay qaybahan:</string>
 
     <!-- Feedback -->
-    <string name="feedback_intro">Noo sheeg waxa khaldamay ama waxaad jeclaan lahayd inaad aragto, GitHub ama iimayl. Ku dar xogtaada qarsoon ee hoose si aan u helno diiwaannadaada oo aan kuugu jawaabno.</string>
-    <string name="feedback_info_title">Macluumaad qarsoodi ah</string>
-    <string name="feedback_copy">Koobiyee</string>
-    <string name="feedback_copied">Waa la koobiyeeyay</string>
-    <string name="feedback_app">App</string>
-    <string name="feedback_engine">Matoor</string>
-    <string name="feedback_language">Luuqad</string>
-    <string name="feedback_info_note">Magac, iimayl ama akoon ma jiro — kaliya aqoonsiyadan iyo diiwaannada app-kan.</string>
-    <string name="feedback_github_title">Ka fur arrin GitHub</string>
-    <string name="feedback_github_hint">Dadweyne. Ugu fiican cilladaha iyo fikradaha — kuwo kale ayaa raaci kara oo ku dari kara.</string>
-    <string name="feedback_email_title">Iimayl u dir %1$s</string>
-    <string name="feedback_email_hint">Gaar ah. Ugu fiican su’aalaha akoonka ama kuwa shakhsiga ah.</string>
-    <string name="feedback_email_subject">Jawaab-celin YMusic</string>
-    <string name="feedback_prefilled_note">Labaduba waxay ku furmaan macluumaadka oo horay loo buuxiyay. Haddii uu maqan yahay, ku dheji — la’aantiis kuma caawin karno.</string>
     <string name="feedback_continue">Sii wad</string>
 
     <!-- Accessibility labels (contentDescription only) -->

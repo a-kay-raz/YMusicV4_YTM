@@ -17,13 +17,6 @@ import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toLocalDateTime
-import okio.FileSystem
-import okio.Path
-import okio.buffer
-import okio.gzip
-import okio.use
 import kotlin.concurrent.Volatile
 import kotlin.random.Random
 import kotlin.time.Clock
@@ -41,8 +34,7 @@ data class LogRecord(
 )
 
 /**
- * The app's log: every line from every layer in one SQLite table, the source of the feedback report
- * ([exportGzip]). [enqueue] never
+ * The app's log: every line from every layer in one SQLite table, kept on-device. [enqueue] never
  * blocks (engine-thread safe) and drops the oldest queued line under a burst. All database work runs
  * one task at a time: queued lines are inserted one by one, and every query runs after the lines queued
  * before it, so it sees them. Nothing is trimmed until [setMaxLines] gives the cap.
@@ -118,29 +110,6 @@ class LogStore(
     /** Returns once every line queued before the call is written. */
     suspend fun flush(): Unit = onDb { }
 
-    /** Every stored line as text, gzip-compressed, into [path] (replaced). */
-    suspend fun exportGzip(fileSystem: FileSystem, path: Path): Unit = onDb {
-        fileSystem.sink(path).gzip().buffer().use { out ->
-            var after = -1L
-            var lastLaunch = ""
-            while (true) {
-                val page = queries.linesAfter(after, EXPORT_PAGE).executeAsList()
-                if (page.isEmpty()) break
-                for (row in page) {
-                    if (row.launch != lastLaunch) {
-                        out.writeUtf8("--- launch ").writeUtf8(row.launch).writeUtf8(" ---\n")
-                        lastLaunch = row.launch
-                    }
-                    out.writeUtf8(formatTime(row.ts)).writeByte(' '.code)
-                    out.writeUtf8(levelOf(row.level).name)
-                    if (row.trail.isNotEmpty()) out.writeByte(' '.code).writeUtf8(row.trail)
-                    out.writeUtf8(": ").writeUtf8(row.message).writeByte('\n'.code)
-                }
-                after = page.last().seq
-            }
-        }
-    }
-
     fun close() {
         lines.close()
         scope.cancel()
@@ -198,18 +167,12 @@ class LogStore(
     private companion object {
         const val MIN_LINES = 100
         const val DEFAULT_QUEUE_CAPACITY = 1_000
-        const val EXPORT_PAGE = 2_000L
         const val STACK_CAP = 2_000
 
         fun levelOf(ordinal: Long): Logger.Level = Logger.Level.entries.getOrElse(ordinal.toInt()) { Logger.Level.INFO }
 
         fun Log_line.toRecord() = LogRecord(seq, ts, levelOf(level), launch, trail, message)
 
-        fun formatTime(epochMs: Long): String {
-            val t = Instant.fromEpochMilliseconds(epochMs).toLocalDateTime(TimeZone.currentSystemDefault())
-            fun pad(n: Int, width: Int = 2) = n.toString().padStart(width, '0')
-            return "${t.year}-${pad(t.month.ordinal + 1)}-${pad(t.day)} ${pad(t.hour)}:${pad(t.minute)}:${pad(t.second)}.${pad(t.nanosecond / 1_000_000, 3)}"
-        }
     }
 }
 

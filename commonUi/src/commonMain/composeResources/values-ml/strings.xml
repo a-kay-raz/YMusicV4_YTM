@@ -28,7 +28,6 @@
     <string name="menu_reveal_explorer">ഫയൽ എക്സ്പ്ലോററിൽ കാണിക്കുക</string>
     <string name="menu_reveal_file_manager">ഫയൽ മാനേജറിൽ കാണിക്കുക</string>
     <string name="section_settings">ക്രമീകരണങ്ങൾ</string>
-    <string name="section_feedback">ഫീഡ്‌ബാക്ക്</string>
     <string name="coming_soon">%1$s — അടുത്ത പതിപ്പിൽ വരുന്നു</string>
 
     <!-- Discover tabs -->
@@ -264,20 +263,6 @@
     <string name="settings_licenses_intro">YMusic GNU GPL v3.0 പ്രകാരം ഓപ്പൺ സോഴ്‌സ് ആണ്. ഇതിൽ ഈ ഘടകങ്ങൾ ഉൾപ്പെടുന്നു:</string>
 
     <!-- Feedback -->
-    <string name="feedback_intro">എന്താണ് തകരാറിലായതെന്നോ നിങ്ങൾ എന്താണ് കാണാൻ ആഗ്രഹിക്കുന്നതെന്നോ GitHub-ലോ ഇമെയിലിലോ ഞങ്ങളെ അറിയിക്കൂ. നിങ്ങളുടെ ലോഗുകൾ കണ്ടെത്തി മറുപടി നൽകാൻ താഴെയുള്ള അജ്ഞാത വിവരങ്ങൾ ഉൾപ്പെടുത്തുക.</string>
-    <string name="feedback_info_title">അജ്ഞാത വിവരങ്ങൾ</string>
-    <string name="feedback_copy">പകർത്തുക</string>
-    <string name="feedback_copied">പകർത്തി</string>
-    <string name="feedback_app">ആപ്പ്</string>
-    <string name="feedback_engine">എഞ്ചിൻ</string>
-    <string name="feedback_language">ഭാഷ</string>
-    <string name="feedback_info_note">പേരോ ഇമെയിലോ അക്കൗണ്ടോ ഇല്ല — ഈ ID-കളും ഈ ആപ്പിന്റെ ലോഗുകളും മാത്രം.</string>
-    <string name="feedback_github_title">GitHub-ൽ ഒരു ഇഷ്യൂ തുറക്കുക</string>
-    <string name="feedback_github_hint">പൊതുവായത്. ബഗുകൾക്കും ആശയങ്ങൾക്കും മികച്ചത് — മറ്റുള്ളവർക്ക് പിന്തുടരാനും ചേർക്കാനും കഴിയും.</string>
-    <string name="feedback_email_title">%1$s-ലേക്ക് ഇമെയിൽ അയയ്ക്കുക</string>
-    <string name="feedback_email_hint">സ്വകാര്യം. അക്കൗണ്ട് അല്ലെങ്കിൽ വ്യക്തിപരമായ ചോദ്യങ്ങൾക്ക് മികച്ചത്.</string>
-    <string name="feedback_email_subject">YMusic ഫീഡ്‌ബാക്ക്</string>
-    <string name="feedback_prefilled_note">രണ്ടും വിവരങ്ങൾ മുൻകൂട്ടി പൂരിപ്പിച്ചാണ് തുറക്കുന്നത്. ഇല്ലെങ്കിൽ, അത് ഒട്ടിക്കുക — അതില്ലാതെ ഞങ്ങൾക്ക് സഹായിക്കാനാവില്ല.</string>
     <string name="feedback_continue">തുടരുക</string>
 
     <!-- Accessibility labels (contentDescription only) -->

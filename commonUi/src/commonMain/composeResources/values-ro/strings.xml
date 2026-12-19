@@ -28,7 +28,6 @@
     <string name="menu_reveal_explorer">Afișează în Explorer fișiere</string>
     <string name="menu_reveal_file_manager">Afișează în managerul de fișiere</string>
     <string name="section_settings">Setări</string>
-    <string name="section_feedback">Feedback</string>
     <string name="coming_soon">%1$s — disponibil într-o versiune viitoare</string>
 
     <!-- Discover tabs -->
@@ -269,20 +268,6 @@
     <string name="settings_licenses_intro">YMusic este open source sub licența GNU GPL v3.0. Include aceste componente:</string>
 
     <!-- Feedback -->
-    <string name="feedback_intro">Spune-ne ce nu a mers sau ce ți-ai dori să vezi, pe GitHub sau prin e-mail. Include informațiile tale anonime de mai jos ca să găsim jurnalele tale și să-ți răspundem.</string>
-    <string name="feedback_info_title">Informații anonime</string>
-    <string name="feedback_copy">Copiază</string>
-    <string name="feedback_copied">Copiat</string>
-    <string name="feedback_app">Aplicație</string>
-    <string name="feedback_engine">Motor</string>
-    <string name="feedback_language">Limbă</string>
-    <string name="feedback_info_note">Fără nume, e-mail sau cont — doar aceste ID-uri și jurnalele acestei aplicații.</string>
-    <string name="feedback_github_title">Deschide o problemă pe GitHub</string>
-    <string name="feedback_github_hint">Public. Ideal pentru erori și idei — alții pot urmări și adăuga.</string>
-    <string name="feedback_email_title">Scrie la %1$s</string>
-    <string name="feedback_email_hint">Privat. Ideal pentru întrebări despre cont sau personale.</string>
-    <string name="feedback_email_subject">Feedback YMusic</string>
-    <string name="feedback_prefilled_note">Ambele se deschid cu informațiile deja completate. Dacă lipsesc, lipește-le — fără ele nu te putem ajuta.</string>
     <string name="feedback_continue">Continuă</string>
 
     <!-- Accessibility labels (contentDescription only) -->

@@ -28,7 +28,6 @@
     <string name="menu_reveal_explorer">फाइल एक्सप्लोररमध्ये दाखवा</string>
     <string name="menu_reveal_file_manager">फाइल व्यवस्थापकामध्ये दाखवा</string>
     <string name="section_settings">सेटिंग्ज</string>
-    <string name="section_feedback">अभिप्राय</string>
     <string name="coming_soon">%1$s — पुढील आवृत्तीत येत आहे</string>
 
     <!-- Discover tabs -->
@@ -264,20 +263,6 @@
     <string name="settings_licenses_intro">YMusic हे GNU GPL v3.0 अंतर्गत ओपन सोर्स आहे. यात हे घटक समाविष्ट आहेत:</string>
 
     <!-- Feedback -->
-    <string name="feedback_intro">काय बिघडले किंवा तुम्हाला काय पाहायला आवडेल ते GitHub वर किंवा ईमेलने आम्हाला सांगा. खालील तुमची निनावी माहिती जोडा, म्हणजे आम्ही तुमचे लॉग शोधून उत्तर देऊ शकू.</string>
-    <string name="feedback_info_title">निनावी माहिती</string>
-    <string name="feedback_copy">कॉपी करा</string>
-    <string name="feedback_copied">कॉपी केले</string>
-    <string name="feedback_app">अ‍ॅप</string>
-    <string name="feedback_engine">इंजिन</string>
-    <string name="feedback_language">भाषा</string>
-    <string name="feedback_info_note">नाव, ईमेल किंवा खाते नाही — फक्त हे ID आणि या अ‍ॅपचे लॉग.</string>
-    <string name="feedback_github_title">GitHub वर इश्यू उघडा</string>
-    <string name="feedback_github_hint">सार्वजनिक. बग आणि कल्पनांसाठी सर्वोत्तम — इतर लोक फॉलो करू शकतात आणि भर घालू शकतात.</string>
-    <string name="feedback_email_title">%1$s वर ईमेल करा</string>
-    <string name="feedback_email_hint">खाजगी. खाते किंवा वैयक्तिक प्रश्नांसाठी सर्वोत्तम.</string>
-    <string name="feedback_email_subject">YMusic अभिप्राय</string>
-    <string name="feedback_prefilled_note">दोन्ही माहिती आधीच भरलेली असताना उघडतात. ती नसल्यास, पेस्ट करा — तिच्याशिवाय आम्ही मदत करू शकत नाही.</string>
     <string name="feedback_continue">सुरू ठेवा</string>
 
     <!-- Accessibility labels (contentDescription only) -->

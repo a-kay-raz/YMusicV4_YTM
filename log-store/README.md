@@ -17,6 +17,4 @@ The app log: every line from every layer in one SQLite table (`logs.db`), writte
   through claimed lines of every launch until `markSent` settles them. `:telemetry`'s `installErrorLogs` claims, for
   each Sentry error event, the lines of the launch whose trace id the event carries, and a worker sends
   whatever is pending.
-- **Feedback** — `exportGzip(fs, path)` dumps every line as text (local time, level, trail, message; a
-  `--- launch <id> ---` header per app open) into a gzip file the Feedback report attaches.
 - **Drivers** — `androidLogDatabaseDriver(context)`, `jvmLogDatabaseDriver(path)`, `nativeLogDatabaseDriver()`.

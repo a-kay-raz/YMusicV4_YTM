@@ -28,7 +28,6 @@
     <string name="menu_reveal_explorer">Покажи във Файлов мениджър</string>
     <string name="menu_reveal_file_manager">Покажи във файловия мениджър</string>
     <string name="section_settings">Настройки</string>
-    <string name="section_feedback">Обратна връзка</string>
     <string name="coming_soon">%1$s — очаквайте в следваща версия</string>
 
     <!-- Discover tabs -->
@@ -264,20 +263,6 @@
     <string name="settings_licenses_intro">YMusic е с отворен код под лиценз GNU GPL v3.0. Включва следните компоненти:</string>
 
     <!-- Feedback -->
-    <string name="feedback_intro">Кажете ни какво се е объркало или какво бихте искали да видите – в GitHub или по имейл. Включете анонимната си информация по-долу, за да намерим логовете ви и да отговорим.</string>
-    <string name="feedback_info_title">Анонимна информация</string>
-    <string name="feedback_copy">Копиране</string>
-    <string name="feedback_copied">Копирано</string>
-    <string name="feedback_app">Приложение</string>
-    <string name="feedback_engine">Енджин</string>
-    <string name="feedback_language">Език</string>
-    <string name="feedback_info_note">Без име, имейл или акаунт — само тези ID и логовете на това приложение.</string>
-    <string name="feedback_github_title">Отваряне на проблем в GitHub</string>
-    <string name="feedback_github_hint">Публично. Най-добре за грешки и идеи — други могат да следят и да добавят.</string>
-    <string name="feedback_email_title">Имейл до %1$s</string>
-    <string name="feedback_email_hint">Лично. Най-добре за въпроси за акаунта или лични въпроси.</string>
-    <string name="feedback_email_subject">Отзив за YMusic</string>
-    <string name="feedback_prefilled_note">И двата варианта се отварят с вече попълнена информация. Ако липсва, поставете я — без нея не можем да помогнем.</string>
     <string name="feedback_continue">Продължи</string>
 
     <!-- Accessibility labels (contentDescription only) -->

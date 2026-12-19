@@ -28,7 +28,6 @@
     <string name="menu_reveal_explorer">Fayl Bələdçisində göstər</string>
     <string name="menu_reveal_file_manager">Fayl menecerində göstər</string>
     <string name="section_settings">Tənzimləmələr</string>
-    <string name="section_feedback">Rəy</string>
     <string name="coming_soon">%1$s — növbəti versiyalarda gələcək</string>
 
     <!-- Discover tabs -->
@@ -264,20 +263,6 @@
     <string name="settings_licenses_intro">YMusic GNU GPL v3.0 lisenziyası ilə açıq mənbəlidir. Aşağıdakı komponentləri ehtiva edir:</string>
 
     <!-- Feedback -->
-    <string name="feedback_intro">Nəyin səhv getdiyini və ya nə görmək istədiyinizi GitHub-da və ya e-poçtla bizə bildirin. Jurnallarınızı tapıb cavab verə bilməyimiz üçün aşağıdakı anonim məlumatınızı əlavə edin.</string>
-    <string name="feedback_info_title">Anonim məlumat</string>
-    <string name="feedback_copy">Kopyala</string>
-    <string name="feedback_copied">Kopyalandı</string>
-    <string name="feedback_app">Tətbiq</string>
-    <string name="feedback_engine">Mühərrik</string>
-    <string name="feedback_language">Dil</string>
-    <string name="feedback_info_note">Ad, e-poçt və ya hesab yoxdur — yalnız bu ID-lər və bu tətbiqin logları.</string>
-    <string name="feedback_github_title">GitHub-da problem açın</string>
-    <string name="feedback_github_hint">İctimai. Xətalar və ideyalar üçün ən yaxşısı — başqaları izləyə və əlavə edə bilər.</string>
-    <string name="feedback_email_title">%1$s ünvanına yazın</string>
-    <string name="feedback_email_hint">Şəxsi. Hesab və ya şəxsi suallar üçün ən yaxşısı.</string>
-    <string name="feedback_email_subject">YMusic rəyi</string>
-    <string name="feedback_prefilled_note">Hər ikisi məlumat artıq doldurulmuş halda açılır. Əgər yoxdursa, onu yapışdırın — onsuz kömək edə bilmərik.</string>
     <string name="feedback_continue">Davam et</string>
 
     <!-- Accessibility labels (contentDescription only) -->

@@ -28,7 +28,6 @@
     <string name="menu_reveal_explorer">கோப்பு எக்ஸ்ப்ளோரரில் காட்டு</string>
     <string name="menu_reveal_file_manager">கோப்பு மேலாளரில் காட்டு</string>
     <string name="section_settings">அமைப்புகள்</string>
-    <string name="section_feedback">கருத்து</string>
     <string name="coming_soon">%1$s — அடுத்த பதிப்பில் வருகிறது</string>
 
     <!-- Discover tabs -->
@@ -264,20 +263,6 @@
     <string name="settings_licenses_intro">YMusic GNU GPL v3.0 இன் கீழ் ஓப்பன் சோர்ஸ் ஆகும். இதில் இந்தக் கூறுகள் அடங்கும்:</string>
 
     <!-- Feedback -->
-    <string name="feedback_intro">என்ன தவறு நடந்தது அல்லது நீங்கள் எதைப் பார்க்க விரும்புகிறீர்கள் என்பதை GitHub-இல் அல்லது மின்னஞ்சலில் சொல்லுங்கள். உங்கள் பதிவுகளைக் கண்டறிந்து பதிலளிக்க, கீழே உள்ள உங்கள் அநாமதேயத் தகவலைச் சேர்க்கவும்.</string>
-    <string name="feedback_info_title">அநாமதேயத் தகவல்</string>
-    <string name="feedback_copy">நகலெடு</string>
-    <string name="feedback_copied">நகலெடுக்கப்பட்டது</string>
-    <string name="feedback_app">ஆப்ஸ்</string>
-    <string name="feedback_engine">இன்ஜின்</string>
-    <string name="feedback_language">மொழி</string>
-    <string name="feedback_info_note">பெயர், மின்னஞ்சல், கணக்கு எதுவும் இல்லை — இந்த ID-களும் இந்த ஆப்ஸின் பதிவுகளும் மட்டுமே.</string>
-    <string name="feedback_github_title">GitHub-இல் சிக்கலைத் திற</string>
-    <string name="feedback_github_hint">பொதுவானது. பிழைகள் மற்றும் யோசனைகளுக்குச் சிறந்தது — மற்றவர்கள் பின்தொடர்ந்து சேர்க்கலாம்.</string>
-    <string name="feedback_email_title">%1$s-க்கு மின்னஞ்சல் அனுப்பு</string>
-    <string name="feedback_email_hint">தனிப்பட்டது. கணக்கு அல்லது தனிப்பட்ட கேள்விகளுக்குச் சிறந்தது.</string>
-    <string name="feedback_email_subject">YMusic கருத்து</string>
-    <string name="feedback_prefilled_note">இரண்டும் தகவல் ஏற்கெனவே நிரப்பப்பட்ட நிலையில் திறக்கும். அது இல்லையெனில் ஒட்டவும் — அது இல்லாமல் எங்களால் உதவ முடியாது.</string>
     <string name="feedback_continue">தொடர்</string>
 
     <!-- Accessibility labels (contentDescription only) -->

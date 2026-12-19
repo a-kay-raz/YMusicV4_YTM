@@ -28,7 +28,6 @@
     <string name="menu_reveal_explorer">Zobraziť v Prieskumníkovi</string>
     <string name="menu_reveal_file_manager">Zobraziť v správcovi súborov</string>
     <string name="section_settings">Nastavenia</string>
-    <string name="section_feedback">Spätná väzba</string>
     <string name="coming_soon">%1$s — príde v niektorej z ďalších verzií</string>
 
     <!-- Discover tabs -->
@@ -274,20 +273,6 @@
     <string name="settings_licenses_intro">YMusic je open source pod licenciou GNU GPL v3.0. Obsahuje tieto komponenty:</string>
 
     <!-- Feedback -->
-    <string name="feedback_intro">Napíšte nám, čo sa pokazilo alebo čo by ste radi videli, na GitHube alebo e-mailom. Priložte svoje anonymné údaje nižšie, aby sme našli vaše logy a mohli odpovedať.</string>
-    <string name="feedback_info_title">Anonymné údaje</string>
-    <string name="feedback_copy">Kopírovať</string>
-    <string name="feedback_copied">Skopírované</string>
-    <string name="feedback_app">Aplikácia</string>
-    <string name="feedback_engine">Engine</string>
-    <string name="feedback_language">Jazyk</string>
-    <string name="feedback_info_note">Žiadne meno, e‑mail ani účet — len tieto ID a logy tejto aplikácie.</string>
-    <string name="feedback_github_title">Založiť issue na GitHube</string>
-    <string name="feedback_github_hint">Verejné. Najlepšie pre chyby a nápady — ostatní ich môžu sledovať a dopĺňať.</string>
-    <string name="feedback_email_title">Napísať na %1$s</string>
-    <string name="feedback_email_hint">Súkromné. Najlepšie pre otázky k účtu alebo osobné otázky.</string>
-    <string name="feedback_email_subject">Spätná väzba k YMusic</string>
-    <string name="feedback_prefilled_note">Obe možnosti sa otvoria s už vyplnenými údajmi. Ak chýbajú, vložte ich — bez nich nemôžeme pomôcť.</string>
     <string name="feedback_continue">Pokračovať</string>
 
     <!-- Accessibility labels (contentDescription only) -->

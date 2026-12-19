@@ -28,7 +28,6 @@
     <string name="menu_reveal_explorer">Mostrar no Explorador de Arquivos</string>
     <string name="menu_reveal_file_manager">Mostrar no gerenciador de arquivos</string>
     <string name="section_settings">Configurações</string>
-    <string name="section_feedback">Feedback</string>
     <string name="coming_soon">%1$s — chega em uma versão futura</string>
 
     <!-- Discover tabs -->
@@ -269,20 +268,6 @@
     <string name="settings_licenses_intro">O YMusic é de código aberto sob a GNU GPL v3.0. Ele inclui estes componentes:</string>
 
     <!-- Feedback -->
-    <string name="feedback_intro">Conte-nos o que deu errado ou o que gostaria de ver, no GitHub ou por e-mail. Inclua suas informações anônimas abaixo para que possamos encontrar seus registros e responder.</string>
-    <string name="feedback_info_title">Informações anônimas</string>
-    <string name="feedback_copy">Copiar</string>
-    <string name="feedback_copied">Copiado</string>
-    <string name="feedback_app">App</string>
-    <string name="feedback_engine">Mecanismo</string>
-    <string name="feedback_language">Idioma</string>
-    <string name="feedback_info_note">Sem nome, e-mail ou conta — só estes IDs e os registros deste app.</string>
-    <string name="feedback_github_title">Abrir uma issue no GitHub</string>
-    <string name="feedback_github_hint">Público. Ideal para bugs e ideias — outras pessoas podem acompanhar e contribuir.</string>
-    <string name="feedback_email_title">Enviar e-mail para %1$s</string>
-    <string name="feedback_email_hint">Privado. Ideal para perguntas sobre a conta ou pessoais.</string>
-    <string name="feedback_email_subject">Feedback do YMusic</string>
-    <string name="feedback_prefilled_note">Ambos abrem com as informações já preenchidas. Se estiverem faltando, cole-as — sem elas não conseguimos ajudar.</string>
     <string name="feedback_continue">Continuar</string>
 
     <!-- Accessibility labels (contentDescription only) -->

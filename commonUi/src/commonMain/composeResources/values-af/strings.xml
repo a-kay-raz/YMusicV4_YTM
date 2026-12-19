@@ -28,7 +28,6 @@
     <string name="menu_reveal_explorer">Wys in Lêerverkenner</string>
     <string name="menu_reveal_file_manager">Wys in lêerbestuurder</string>
     <string name="section_settings">Instellings</string>
-    <string name="section_feedback">Terugvoer</string>
     <string name="coming_soon">%1$s — kom in 'n latere weergawe</string>
 
     <!-- Discover tabs -->
@@ -264,20 +263,6 @@
     <string name="settings_licenses_intro">YMusic is oopbron onder die GNU GPL v3.0. Dit sluit hierdie komponente in:</string>
 
     <!-- Feedback -->
-    <string name="feedback_intro">Vertel ons wat verkeerd geloop het of wat jy graag wil sien, op GitHub of per e-pos. Sluit jou anonieme inligting hieronder in sodat ons jou logs kan vind en antwoord.</string>
-    <string name="feedback_info_title">Anonieme inligting</string>
-    <string name="feedback_copy">Kopieer</string>
-    <string name="feedback_copied">Gekopieer</string>
-    <string name="feedback_app">Toep</string>
-    <string name="feedback_engine">Enjin</string>
-    <string name="feedback_language">Taal</string>
-    <string name="feedback_info_note">Geen naam, e-pos of rekening nie — slegs hierdie ID’s en hierdie toep se logs.</string>
-    <string name="feedback_github_title">Maak ’n kwessie op GitHub oop</string>
-    <string name="feedback_github_hint">Publiek. Die beste vir foute en idees — ander kan dit volg en byvoeg.</string>
-    <string name="feedback_email_title">E-pos %1$s</string>
-    <string name="feedback_email_hint">Privaat. Die beste vir rekening- of persoonlike vrae.</string>
-    <string name="feedback_email_subject">YMusic-terugvoer</string>
-    <string name="feedback_prefilled_note">Albei maak oop met die inligting reeds ingevul. As dit ontbreek, plak dit in — sonder dit kan ons nie help nie.</string>
     <string name="feedback_continue">Gaan voort</string>
 
     <!-- Accessibility labels (contentDescription only) -->

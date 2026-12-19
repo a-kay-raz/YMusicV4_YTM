@@ -28,7 +28,6 @@
     <string name="menu_reveal_explorer">Onyesha kwenye Kichunguzi cha Faili</string>
     <string name="menu_reveal_file_manager">Onyesha kwenye kidhibiti faili</string>
     <string name="section_settings">Mipangilio</string>
-    <string name="section_feedback">Maoni</string>
     <string name="coming_soon">%1$s — inakuja katika toleo lijalo</string>
 
     <!-- Discover tabs -->
@@ -264,20 +263,6 @@
     <string name="settings_licenses_intro">YMusic ni programu huria chini ya GNU GPL v3.0. Inajumuisha vipengele hivi:</string>
 
     <!-- Feedback -->
-    <string name="feedback_intro">Tuambie kilichoharibika au unachotaka kuona, kwenye GitHub au kwa barua pepe. Jumuisha maelezo yako yasiyo na jina hapa chini ili tupate kumbukumbu zako na tukujibu.</string>
-    <string name="feedback_info_title">Maelezo bila kujulikana</string>
-    <string name="feedback_copy">Nakili</string>
-    <string name="feedback_copied">Imenakiliwa</string>
-    <string name="feedback_app">Programu</string>
-    <string name="feedback_engine">Injini</string>
-    <string name="feedback_language">Lugha</string>
-    <string name="feedback_info_note">Hakuna jina, barua pepe wala akaunti — vitambulisho hivi tu na kumbukumbu za programu hii.</string>
-    <string name="feedback_github_title">Fungua suala kwenye GitHub</string>
-    <string name="feedback_github_hint">Hadharani. Bora kwa hitilafu na mawazo — wengine wanaweza kufuatilia na kuongeza.</string>
-    <string name="feedback_email_title">Tuma barua pepe kwa %1$s</string>
-    <string name="feedback_email_hint">Faragha. Bora kwa maswali ya akaunti au ya binafsi.</string>
-    <string name="feedback_email_subject">Maoni kuhusu YMusic</string>
-    <string name="feedback_prefilled_note">Zote mbili hufunguka maelezo yakiwa tayari yamejazwa. Yakikosekana, yabandike — bila hayo hatuwezi kusaidia.</string>
     <string name="feedback_continue">Endelea</string>
 
     <!-- Accessibility labels (contentDescription only) -->

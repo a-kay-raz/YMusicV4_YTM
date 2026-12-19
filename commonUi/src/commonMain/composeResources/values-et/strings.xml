@@ -28,7 +28,6 @@
     <string name="menu_reveal_explorer">Näita failihalduris</string>
     <string name="menu_reveal_file_manager">Näita failihalduris</string>
     <string name="section_settings">Sätted</string>
-    <string name="section_feedback">Tagasiside</string>
     <string name="coming_soon">%1$s — tuleb hilisemas versioonis</string>
 
     <!-- Discover tabs -->
@@ -264,20 +263,6 @@
     <string name="settings_licenses_intro">YMusic on avatud lähtekoodiga litsentsi GNU GPL v3.0 alusel. See sisaldab järgmisi komponente:</string>
 
     <!-- Feedback -->
-    <string name="feedback_intro">Kirjuta meile, mis läks valesti või mida sooviksid näha, GitHubis või e-postiga. Lisa allolev anonüümne teave, et leiaksime sinu logid ja saaksime vastata.</string>
-    <string name="feedback_info_title">Anonüümne teave</string>
-    <string name="feedback_copy">Kopeeri</string>
-    <string name="feedback_copied">Kopeeritud</string>
-    <string name="feedback_app">Rakendus</string>
-    <string name="feedback_engine">Mootor</string>
-    <string name="feedback_language">Keel</string>
-    <string name="feedback_info_note">Ei nime, e-posti ega kontot — ainult need ID-d ja selle rakenduse logid.</string>
-    <string name="feedback_github_title">Ava probleem GitHubis</string>
-    <string name="feedback_github_hint">Avalik. Sobib kõige paremini vigade ja ideede jaoks — teised saavad seda jälgida ja täiendada.</string>
-    <string name="feedback_email_title">Kirjuta aadressile %1$s</string>
-    <string name="feedback_email_hint">Privaatne. Sobib kõige paremini konto- või isiklike küsimuste jaoks.</string>
-    <string name="feedback_email_subject">YMusicu tagasiside</string>
-    <string name="feedback_prefilled_note">Mõlemad avanevad juba täidetud teabega. Kui see puudub, kleepige see — ilma selleta me aidata ei saa.</string>
     <string name="feedback_continue">Jätka</string>
 
     <!-- Accessibility labels (contentDescription only) -->

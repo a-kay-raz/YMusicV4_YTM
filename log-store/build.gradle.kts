@@ -39,10 +39,7 @@ kotlin {
             api(project(":kmpCommon"))
             // api: LogStore's constructor takes a SqlDriver (the app builds the platform one).
             api(Libs.SqlDelight.runtime)
-            // api: exportGzip writes to an okio FileSystem/Path.
-            api(Libs.Okio.core)
             implementation(Libs.Kotlinx.coroutinesCore)
-            implementation(Libs.Kotlinx.dateTime) // export: local wall time per line
         }
 
         findByName("nativeMain")?.dependencies { implementation(Libs.SqlDelight.nativeDriver) }

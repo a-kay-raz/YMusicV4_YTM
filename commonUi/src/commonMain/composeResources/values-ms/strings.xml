@@ -28,7 +28,6 @@
     <string name="menu_reveal_explorer">Tunjukkan dalam Penjelajah Fail</string>
     <string name="menu_reveal_file_manager">Tunjukkan dalam pengurus fail</string>
     <string name="section_settings">Tetapan</string>
-    <string name="section_feedback">Maklum balas</string>
     <string name="coming_soon">%1$s — akan hadir dalam versi akan datang</string>
 
     <!-- Discover tabs -->
@@ -259,20 +258,6 @@
     <string name="settings_licenses_intro">YMusic ialah sumber terbuka di bawah GNU GPL v3.0. Ia mengandungi komponen berikut:</string>
 
     <!-- Feedback -->
-    <string name="feedback_intro">Beritahu kami apa yang tidak kena atau apa yang anda mahu lihat, di GitHub atau melalui e-mel. Sertakan maklumat tanpa nama anda di bawah supaya kami dapat mencari log anda dan membalas.</string>
-    <string name="feedback_info_title">Maklumat tanpa nama</string>
-    <string name="feedback_copy">Salin</string>
-    <string name="feedback_copied">Disalin</string>
-    <string name="feedback_app">Apl</string>
-    <string name="feedback_engine">Enjin</string>
-    <string name="feedback_language">Bahasa</string>
-    <string name="feedback_info_note">Tiada nama, e-mel atau akaun — hanya ID ini dan log apl ini.</string>
-    <string name="feedback_github_title">Buka isu di GitHub</string>
-    <string name="feedback_github_hint">Awam. Terbaik untuk pepijat dan idea — orang lain boleh mengikuti dan menambah.</string>
-    <string name="feedback_email_title">E-mel %1$s</string>
-    <string name="feedback_email_hint">Peribadi. Terbaik untuk soalan akaun atau peribadi.</string>
-    <string name="feedback_email_subject">Maklum balas YMusic</string>
-    <string name="feedback_prefilled_note">Kedua-duanya dibuka dengan maklumat sudah diisi. Jika tiada, tampalkannya — tanpanya kami tidak dapat membantu.</string>
     <string name="feedback_continue">Teruskan</string>
 
     <!-- Accessibility labels (contentDescription only) -->

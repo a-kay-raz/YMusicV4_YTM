@@ -61,7 +61,6 @@
     <string name="download_location_prompt_set_default">Đặt làm mặc định</string>
     <string name="download_location_prompt_message">Lưu các bản tải xuống vào “%1$s”? Bạn có thể đổi lại trong Cài đặt.</string>
     <string name="section_settings">Cài đặt</string>
-    <string name="section_feedback">Phản hồi</string>
     <string name="coming_soon">%1$s — sẽ có trong bản cập nhật sau</string>
 
     <string name="tab_home">Trang chủ</string>
@@ -300,20 +299,6 @@
     <string name="settings_versions_engine">EngineJs %1$s</string>
     <string name="settings_versions_player">PlayerJs %1$s</string>
     <string name="settings_licenses_intro">YMusic là phần mềm mã nguồn mở theo giấy phép GNU GPL v3.0. Ứng dụng bao gồm các thành phần sau:</string>
-    <string name="feedback_intro">Hãy cho chúng tôi biết điều gì bị lỗi hoặc bạn muốn có thêm gì, qua GitHub hoặc email. Hãy kèm thông tin ẩn danh bên dưới để chúng tôi tìm nhật ký của bạn và phản hồi.</string>
-    <string name="feedback_info_title">Thông tin ẩn danh</string>
-    <string name="feedback_copy">Sao chép</string>
-    <string name="feedback_copied">Đã sao chép</string>
-    <string name="feedback_app">Ứng dụng</string>
-    <string name="feedback_engine">Engine</string>
-    <string name="feedback_language">Ngôn ngữ</string>
-    <string name="feedback_info_note">Không có tên, email hay tài khoản — chỉ các mã này và nhật ký của ứng dụng.</string>
-    <string name="feedback_github_title">Mở issue trên GitHub</string>
-    <string name="feedback_github_hint">Công khai. Phù hợp nhất cho lỗi và ý tưởng — người khác có thể theo dõi và bổ sung.</string>
-    <string name="feedback_email_title">Gửi email tới %1$s</string>
-    <string name="feedback_email_hint">Riêng tư. Phù hợp nhất cho câu hỏi về tài khoản hoặc cá nhân.</string>
-    <string name="feedback_email_subject">Góp ý YMusic</string>
-    <string name="feedback_prefilled_note">Cả hai đều mở với thông tin đã được điền sẵn. Nếu thiếu, hãy dán vào — không có nó chúng tôi không thể hỗ trợ.</string>
     <string name="feedback_continue">Tiếp tục</string>
 
     <string name="cd_menu">Menu</string>

@@ -209,8 +209,6 @@ class AppGraph(
      * like [mediaStore].
      */
     val downloads: io.ymusic.download.DownloadService? = null,
-    /** The OS and CPU for the Feedback section's info (e.g. "Android 16 · arm64-v8a"); null omits them. */
-    val platformInfo: String? = null,
     /** The OS "save as" picker: a sink into the chosen file (the caller closes it), null when canceled.
      *  Null hides playlist backup. */
     val createDocument: (suspend (suggestedName: String, mimeType: String) -> okio.Sink?)? = null,

@@ -28,7 +28,6 @@
     <string name="menu_reveal_explorer">Εμφάνιση στην Εξερεύνηση αρχείων</string>
     <string name="menu_reveal_file_manager">Εμφάνιση στη διαχείριση αρχείων</string>
     <string name="section_settings">Ρυθμίσεις</string>
-    <string name="section_feedback">Σχόλια</string>
     <string name="coming_soon">%1$s — έρχεται σε επόμενη έκδοση</string>
 
     <!-- Discover tabs -->
@@ -264,20 +263,6 @@
     <string name="settings_licenses_intro">Το YMusic είναι ανοιχτού κώδικα με άδεια GNU GPL v3.0. Περιλαμβάνει τα εξής στοιχεία:</string>
 
     <!-- Feedback -->
-    <string name="feedback_intro">Πείτε μας τι πήγε στραβά ή τι θα θέλατε να δείτε, στο GitHub ή με email. Συμπεριλάβετε τις ανώνυμες πληροφορίες σας παρακάτω για να βρούμε τα αρχεία καταγραφής σας και να απαντήσουμε.</string>
-    <string name="feedback_info_title">Ανώνυμες πληροφορίες</string>
-    <string name="feedback_copy">Αντιγραφή</string>
-    <string name="feedback_copied">Αντιγράφηκε</string>
-    <string name="feedback_app">Εφαρμογή</string>
-    <string name="feedback_engine">Μηχανή</string>
-    <string name="feedback_language">Γλώσσα</string>
-    <string name="feedback_info_note">Χωρίς όνομα, email ή λογαριασμό — μόνο αυτά τα ID και τα αρχεία καταγραφής της εφαρμογής.</string>
-    <string name="feedback_github_title">Άνοιγμα θέματος στο GitHub</string>
-    <string name="feedback_github_hint">Δημόσιο. Ιδανικό για σφάλματα και ιδέες — άλλοι μπορούν να το παρακολουθούν και να προσθέτουν.</string>
-    <string name="feedback_email_title">Email στο %1$s</string>
-    <string name="feedback_email_hint">Ιδιωτικό. Ιδανικό για ερωτήσεις λογαριασμού ή προσωπικές.</string>
-    <string name="feedback_email_subject">Σχόλια για το YMusic</string>
-    <string name="feedback_prefilled_note">Και τα δύο ανοίγουν με τις πληροφορίες ήδη συμπληρωμένες. Αν λείπουν, επικολλήστε τις — χωρίς αυτές δεν μπορούμε να βοηθήσουμε.</string>
     <string name="feedback_continue">Συνέχεια</string>
 
     <!-- Accessibility labels (contentDescription only) -->

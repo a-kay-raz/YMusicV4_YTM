@@ -28,7 +28,6 @@
     <string name="menu_reveal_explorer">Ցույց տալ File Explorer-ում</string>
     <string name="menu_reveal_file_manager">Ցույց տալ ֆայլերի կառավարիչում</string>
     <string name="section_settings">Կարգավորումներ</string>
-    <string name="section_feedback">Հետադարձ կապ</string>
     <string name="coming_soon">%1$s — կհայտնվի հաջորդ տարբերակներից մեկում</string>
 
     <!-- Discover tabs -->
@@ -264,20 +263,6 @@
     <string name="settings_licenses_intro">YMusic-ը բաց կոդով է՝ GNU GPL v3.0 լիցենզիայով։ Այն ներառում է հետևյալ բաղադրիչները՝</string>
 
     <!-- Feedback -->
-    <string name="feedback_intro">Պատմեք մեզ, թե ինչն է սխալ գնացել կամ ինչ կցանկանայիք տեսնել՝ GitHub-ում կամ էլ. փոստով։ Կցեք ձեր անանուն տվյալները ստորև, որպեսզի գտնենք ձեր մատյանները և պատասխանենք։</string>
-    <string name="feedback_info_title">Անանուն տեղեկություն</string>
-    <string name="feedback_copy">Պատճենել</string>
-    <string name="feedback_copied">Պատճենված է</string>
-    <string name="feedback_app">Հավելված</string>
-    <string name="feedback_engine">Շարժիչ</string>
-    <string name="feedback_language">Լեզու</string>
-    <string name="feedback_info_note">Ոչ անուն, ոչ էլ. փոստ, ոչ հաշիվ — միայն այս ID-ները և այս հավելվածի մատյանները։</string>
-    <string name="feedback_github_title">Բացել խնդիր GitHub-ում</string>
-    <string name="feedback_github_hint">Հրապարակային։ Լավագույնը սխալների և գաղափարների համար — մյուսները կարող են հետևել և լրացնել։</string>
-    <string name="feedback_email_title">Գրել %1$s հասցեին</string>
-    <string name="feedback_email_hint">Անձնական։ Լավագույնը հաշվի կամ անձնական հարցերի համար։</string>
-    <string name="feedback_email_subject">YMusic-ի կարծիք</string>
-    <string name="feedback_prefilled_note">Երկուսն էլ բացվում են արդեն լրացված տեղեկությամբ։ Եթե այն բացակայում է, տեղադրեք այն — առանց դրա չենք կարող օգնել։</string>
     <string name="feedback_continue">Շարունակել</string>
 
     <!-- Accessibility labels (contentDescription only) -->

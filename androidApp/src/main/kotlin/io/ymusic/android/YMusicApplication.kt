@@ -195,7 +195,7 @@ class YMusicApplication : Application() {
         if (activity != null) activity.startActivity(chooser) else startActivity(chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
-    /** The app log (`logs.db`): feedback export and the lines an error event sends. Lazy: needs a Context. */
+    /** The app log (`logs.db`), on-device only. Lazy: needs a Context. */
     val logStore: LogStore by lazy { LogStore(androidLogDatabaseDriver(this)) }
 
     /** The app's root logger: the on-device app log, and logcat in debug builds only. Nothing leaves the device. */
@@ -770,7 +770,6 @@ class YMusicApplication : Application() {
                 fn(title, subtitle)
             },
             downloads = downloadService,
-            platformInfo = listOfNotNull("Android ${android.os.Build.VERSION.RELEASE}", android.os.Build.SUPPORTED_ABIS.firstOrNull()).joinToString(" · "),
             createDocument = { name, mimeType ->
                 documentCreator?.invoke(name, mimeType)?.let { uri ->
                     withContext(Dispatchers.IO) {

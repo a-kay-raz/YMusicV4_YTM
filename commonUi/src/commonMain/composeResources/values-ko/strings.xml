@@ -28,7 +28,6 @@
     <string name="menu_reveal_explorer">파일 탐색기에서 보기</string>
     <string name="menu_reveal_file_manager">파일 관리자에서 보기</string>
     <string name="section_settings">설정</string>
-    <string name="section_feedback">피드백</string>
     <string name="coming_soon">%1$s — 이후 업데이트에서 제공 예정</string>
 
     <!-- Discover tabs -->
@@ -259,20 +258,6 @@
     <string name="settings_licenses_intro">YMusic은 GNU GPL v3.0에 따른 오픈소스입니다. 다음 구성요소가 포함되어 있습니다.</string>
 
     <!-- Feedback -->
-    <string name="feedback_intro">무엇이 잘못됐는지, 무엇을 원하는지 GitHub나 이메일로 알려 주세요. 로그를 찾아 답변할 수 있도록 아래 익명 정보를 함께 보내 주세요.</string>
-    <string name="feedback_info_title">익명 정보</string>
-    <string name="feedback_copy">복사</string>
-    <string name="feedback_copied">복사됨</string>
-    <string name="feedback_app">앱</string>
-    <string name="feedback_engine">엔진</string>
-    <string name="feedback_language">언어</string>
-    <string name="feedback_info_note">이름, 이메일, 계정 정보는 없습니다 — 이 ID들과 이 앱의 로그만 포함됩니다.</string>
-    <string name="feedback_github_title">GitHub에 이슈 열기</string>
-    <string name="feedback_github_hint">공개. 버그와 아이디어에 적합 — 다른 사람도 확인하고 의견을 더할 수 있습니다.</string>
-    <string name="feedback_email_title">%1$s(으)로 이메일 보내기</string>
-    <string name="feedback_email_hint">비공개. 계정 관련 또는 개인적인 문의에 적합합니다.</string>
-    <string name="feedback_email_subject">YMusic 의견</string>
-    <string name="feedback_prefilled_note">두 방법 모두 정보가 미리 채워진 상태로 열립니다. 없으면 붙여 넣어 주세요 — 이 정보 없이는 도와드릴 수 없습니다.</string>
     <string name="feedback_continue">계속</string>
 
     <!-- Accessibility labels (contentDescription only) -->

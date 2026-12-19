@@ -61,7 +61,6 @@
     <string name="download_location_prompt_set_default">تعيين كافتراضي</string>
     <string name="download_location_prompt_message">هل تريد حفظ التنزيلات في “%1$s”؟ يمكنك تغيير ذلك من الإعدادات.</string>
     <string name="section_settings">الإعدادات</string>
-    <string name="section_feedback">ملاحظات</string>
     <string name="coming_soon">%1$s — قادم في مرحلة لاحقة</string>
 
     <string name="tab_home">الرئيسية</string>
@@ -325,20 +324,6 @@
     <string name="settings_versions_engine">EngineJs %1$s</string>
     <string name="settings_versions_player">PlayerJs %1$s</string>
     <string name="settings_licenses_intro">‏YMusic مفتوح المصدر بموجب رخصة GNU GPL v3.0، ويتضمن المكوّنات التالية:</string>
-    <string name="feedback_intro">أخبرنا بما حدث من خطأ أو بما تودّ رؤيته، عبر GitHub أو البريد الإلكتروني. أرفق معلوماتك المجهولة أدناه حتى نجد سجلاتك ونرد عليك.</string>
-    <string name="feedback_info_title">معلومات مجهولة الهوية</string>
-    <string name="feedback_copy">نسخ</string>
-    <string name="feedback_copied">تم النسخ</string>
-    <string name="feedback_app">التطبيق</string>
-    <string name="feedback_engine">المحرك</string>
-    <string name="feedback_language">اللغة</string>
-    <string name="feedback_info_note">لا اسم ولا بريد إلكتروني ولا حساب — فقط هذه المعرّفات وسجلات هذا التطبيق.</string>
-    <string name="feedback_github_title">فتح مشكلة على GitHub</string>
-    <string name="feedback_github_hint">عام. الأفضل للأخطاء والأفكار — يمكن للآخرين متابعتها والإضافة إليها.</string>
-    <string name="feedback_email_title">مراسلة %1$s</string>
-    <string name="feedback_email_hint">خاص. الأفضل لأسئلة الحساب أو الأسئلة الشخصية.</string>
-    <string name="feedback_email_subject">ملاحظات YMusic</string>
-    <string name="feedback_prefilled_note">كلاهما يُفتح والمعلومات مُعبّأة مسبقًا. إن لم تكن موجودة، الصقها — لا يمكننا المساعدة بدونها.</string>
     <string name="feedback_continue">متابعة</string>
 
     <string name="cd_menu">القائمة</string>

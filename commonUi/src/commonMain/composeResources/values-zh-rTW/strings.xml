@@ -28,7 +28,6 @@
     <string name="menu_reveal_explorer">在檔案總管中顯示</string>
     <string name="menu_reveal_file_manager">在檔案管理員中顯示</string>
     <string name="section_settings">設定</string>
-    <string name="section_feedback">意見回饋</string>
     <string name="coming_soon">%1$s — 將於後續版本推出</string>
 
     <!-- Discover tabs -->
@@ -259,20 +258,6 @@
     <string name="settings_licenses_intro">YMusic 以 GNU GPL v3.0 授權開放原始碼，包含以下元件：</string>
 
     <!-- Feedback -->
-    <string name="feedback_intro">透過 GitHub 或電子郵件告訴我們哪裡出了問題，或你希望看到什麼。請附上下方的匿名資訊，方便我們找到你的記錄並回覆。</string>
-    <string name="feedback_info_title">匿名資訊</string>
-    <string name="feedback_copy">複製</string>
-    <string name="feedback_copied">已複製</string>
-    <string name="feedback_app">應用程式</string>
-    <string name="feedback_engine">引擎</string>
-    <string name="feedback_language">語言</string>
-    <string name="feedback_info_note">不含姓名、電子郵件或帳戶 — 只有這些 ID 和本應用程式的記錄。</string>
-    <string name="feedback_github_title">在 GitHub 上建立 Issue</string>
-    <string name="feedback_github_hint">公開。最適合回報錯誤和提出想法 — 其他人可以追蹤並補充。</string>
-    <string name="feedback_email_title">寄送電子郵件至 %1$s</string>
-    <string name="feedback_email_hint">私人。最適合帳戶或個人問題。</string>
-    <string name="feedback_email_subject">YMusic 意見回饋</string>
-    <string name="feedback_prefilled_note">兩種方式開啟時都會預先填好資訊。如果缺少，請貼上 — 沒有這些資訊我們無法協助。</string>
     <string name="feedback_continue">繼續</string>
 
     <!-- Accessibility labels (contentDescription only) -->

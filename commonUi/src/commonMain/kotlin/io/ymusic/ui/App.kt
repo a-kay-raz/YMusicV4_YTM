@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Chat
 import androidx.compose.material.icons.automirrored.outlined.TrendingUp
 import androidx.compose.material.icons.filled.PlayCircleOutline
 import androidx.compose.material.icons.filled.Search
@@ -145,7 +144,6 @@ import io.ymusic.ui.resources.section_catalogue
 import io.ymusic.ui.resources.section_coffee
 import io.ymusic.ui.resources.section_discover
 import io.ymusic.ui.resources.section_downloads
-import io.ymusic.ui.resources.section_feedback
 import io.ymusic.ui.resources.section_library
 import io.ymusic.ui.resources.section_play_again
 import io.ymusic.ui.resources.section_settings
@@ -184,7 +182,6 @@ enum class AppSection(val key: String, val label: StringResource, val icon: Imag
     Settings("settings", Res.string.section_settings, Icons.Outlined.Settings, 1),
     Catalogue("catalogue", Res.string.section_catalogue, Icons.Outlined.Palette, 1),
     Coffee("donate", Res.string.section_coffee, Icons.Outlined.LocalCafe, 2),
-    Feedback("feedback", Res.string.section_feedback, Icons.AutoMirrored.Outlined.Chat, 2),
 }
 
 /** Switch the top-level section from within a screen (e.g. Downloads → "Reveal in Library"); no-op
@@ -1310,7 +1307,6 @@ private fun AppRoot(
                                                     signedIn = signedIn,
                                                     onLogin = openLogin,
                                                 )
-                                                AppSection.Feedback -> FeedbackScreen(graph)
                                                 AppSection.Coffee -> ymix?.let { services -> key(services) { CoffeeScreen(graph, services) } }
                                                 AppSection.Catalogue ->
                                                     if (catalogue != null) catalogue() else ComingSoon(section)

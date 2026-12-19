@@ -135,12 +135,6 @@ class Features(private val flags: JsonObject = EMPTY_JSON) {
     /** The drawer header's website link; null = the app's built-in one. */
     val websiteUrl: String? get() = flags.stringOrNull("websiteUrl")
 
-    /** The Feedback screen's email address; null = the app's built-in one. */
-    val feedbackEmail: String? get() = flags.stringOrNull("feedbackEmail")
-
-    /** The Feedback screen's "new issue" page (the info is added as a `body` query parameter); null = the app's built-in one. */
-    val feedbackIssueUrl: String? get() = flags.stringOrNull("feedbackIssueUrl")
-
     /** Settings › About's "Source code" link; null = the app's built-in one. */
     val sourceCodeUrl: String? get() = flags.stringOrNull("sourceCodeUrl")
 

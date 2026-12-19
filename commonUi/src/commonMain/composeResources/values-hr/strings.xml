@@ -28,7 +28,6 @@
     <string name="menu_reveal_explorer">Prikaži u Eksploreru za datoteke</string>
     <string name="menu_reveal_file_manager">Prikaži u upravitelju datoteka</string>
     <string name="section_settings">Postavke</string>
-    <string name="section_feedback">Povratne informacije</string>
     <string name="coming_soon">%1$s — stiže u jednoj od sljedećih verzija</string>
 
     <!-- Discover tabs -->
@@ -269,20 +268,6 @@
     <string name="settings_licenses_intro">YMusic je otvorenog koda pod licencom GNU GPL v3.0. Uključuje ove komponente:</string>
 
     <!-- Feedback -->
-    <string name="feedback_intro">Recite nam što je pošlo po zlu ili što biste htjeli vidjeti, na GitHubu ili e-poštom. Priložite svoje anonimne podatke u nastavku kako bismo pronašli vaše zapise i odgovorili.</string>
-    <string name="feedback_info_title">Anonimni podaci</string>
-    <string name="feedback_copy">Kopiraj</string>
-    <string name="feedback_copied">Kopirano</string>
-    <string name="feedback_app">Aplikacija</string>
-    <string name="feedback_engine">Mehanizam</string>
-    <string name="feedback_language">Jezik</string>
-    <string name="feedback_info_note">Bez imena, e-pošte ili računa — samo ovi ID-ovi i zapisnici ove aplikacije.</string>
-    <string name="feedback_github_title">Otvori prijavu na GitHubu</string>
-    <string name="feedback_github_hint">Javno. Najbolje za pogreške i ideje — drugi je mogu pratiti i nadopuniti.</string>
-    <string name="feedback_email_title">Pošalji e-poštu na %1$s</string>
-    <string name="feedback_email_hint">Privatno. Najbolje za pitanja o računu ili osobna pitanja.</string>
-    <string name="feedback_email_subject">Povratne informacije za YMusic</string>
-    <string name="feedback_prefilled_note">Obje mogućnosti otvaraju se s već ispunjenim podacima. Ako nedostaju, zalijepite ih — bez njih ne možemo pomoći.</string>
     <string name="feedback_continue">Nastavi</string>
 
     <!-- Accessibility labels (contentDescription only) -->

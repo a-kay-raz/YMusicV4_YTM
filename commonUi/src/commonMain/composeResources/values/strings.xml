@@ -68,7 +68,6 @@
     <string name="download_location_prompt_message">Save downloads to “%1$s”? You can change this in Settings.</string>
     <string name="section_settings">Settings</string>
     <string name="section_catalogue">UI catalogue</string>
-    <string name="section_feedback">Feedback</string>
     <string name="coming_soon">%1$s — coming in a later milestone</string>
 
     <!-- Discover tabs -->
@@ -328,20 +327,6 @@
     <string name="settings_licenses_intro">YMusic is open source under the GNU GPL v3.0. It includes these components:</string>
 
     <!-- Feedback -->
-    <string name="feedback_intro">Tell us what went wrong or what you’d like to see, on GitHub or by email. Include the app info below so we can tell which build you run.</string>
-    <string name="feedback_info_title">App info</string>
-    <string name="feedback_copy">Copy</string>
-    <string name="feedback_copied">Copied</string>
-    <string name="feedback_app">App</string>
-    <string name="feedback_engine">Engine</string>
-    <string name="feedback_language">Language</string>
-    <string name="feedback_info_note">Nothing is sent by the app itself — this only goes out if you copy it or send the issue/mail yourself.</string>
-    <string name="feedback_github_title">Open an issue on GitHub</string>
-    <string name="feedback_github_hint">Public. Best for bugs and ideas — others can follow and add to it.</string>
-    <string name="feedback_email_title">Email %1$s</string>
-    <string name="feedback_email_hint">Private. Best for account or personal questions.</string>
-    <string name="feedback_email_subject">YMusic feedback</string>
-    <string name="feedback_prefilled_note">Both open with the info already filled in.</string>
     <string name="feedback_continue">Continue</string>
 
     <!-- Accessibility labels (contentDescription only) -->

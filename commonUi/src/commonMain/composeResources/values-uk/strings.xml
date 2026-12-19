@@ -64,7 +64,6 @@
     <string name="download_location_prompt_message">Зберігати завантаження до «%1$s»? Це можна змінити в налаштуваннях.</string>
     <string name="section_settings">Налаштування</string>
     <string name="section_catalogue">Каталог інтерфейсу</string>
-    <string name="section_feedback">Зворотний зв’язок</string>
     <string name="coming_soon">%1$s — з’явиться в наступних версіях</string>
 
     <!-- Discover tabs -->
@@ -324,20 +323,6 @@
     <string name="settings_versions_engine">EngineJs %1$s</string>
     <string name="settings_versions_player">PlayerJs %1$s</string>
     <string name="settings_licenses_intro">YMusic — відкрите ПЗ за ліцензією GNU GPL v3.0. Воно містить такі компоненти:</string>
-    <string name="feedback_intro">Розкажіть, що пішло не так або що ви хотіли б бачити, на GitHub чи поштою. Додайте свої анонімні дані нижче, щоб ми знайшли ваші логи й відповіли.</string>
-    <string name="feedback_info_title">Анонімні дані</string>
-    <string name="feedback_copy">Копіювати</string>
-    <string name="feedback_copied">Скопійовано</string>
-    <string name="feedback_app">Застосунок</string>
-    <string name="feedback_engine">Рушій</string>
-    <string name="feedback_language">Мова</string>
-    <string name="feedback_info_note">Жодних імен, адрес пошти чи облікових записів — лише ці ID та логи цього застосунку.</string>
-    <string name="feedback_github_title">Створити issue на GitHub</string>
-    <string name="feedback_github_hint">Публічно. Найкраще для помилок та ідей — інші зможуть стежити й доповнювати.</string>
-    <string name="feedback_email_title">Написати на %1$s</string>
-    <string name="feedback_email_hint">Приватно. Найкраще для питань щодо облікового запису чи особистих питань.</string>
-    <string name="feedback_email_subject">Відгук про YMusic</string>
-    <string name="feedback_prefilled_note">Обидва варіанти відкриваються з уже заповненими даними. Якщо їх немає, вставте їх — без них ми не зможемо допомогти.</string>
     <string name="feedback_continue">Продовжити</string>
 
     <!-- Feedback -->

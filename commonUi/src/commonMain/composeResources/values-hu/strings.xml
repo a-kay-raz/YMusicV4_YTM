@@ -28,7 +28,6 @@
     <string name="menu_reveal_explorer">Megjelenítés a Fájlkezelőben</string>
     <string name="menu_reveal_file_manager">Megjelenítés a fájlkezelőben</string>
     <string name="section_settings">Beállítások</string>
-    <string name="section_feedback">Visszajelzés</string>
     <string name="coming_soon">%1$s — egy későbbi verzióban érkezik</string>
 
     <!-- Discover tabs -->
@@ -264,20 +263,6 @@
     <string name="settings_licenses_intro">A YMusic nyílt forráskódú, GNU GPL v3.0 licenc alatt. A következő összetevőket tartalmazza:</string>
 
     <!-- Feedback -->
-    <string name="feedback_intro">Írd meg, mi romlott el, vagy mit szeretnél látni, GitHubon vagy e-mailben. Csatold az alábbi anonim adataidat, hogy megtaláljuk a naplóidat és válaszolhassunk.</string>
-    <string name="feedback_info_title">Névtelen adatok</string>
-    <string name="feedback_copy">Másolás</string>
-    <string name="feedback_copied">Másolva</string>
-    <string name="feedback_app">Alkalmazás</string>
-    <string name="feedback_engine">Motor</string>
-    <string name="feedback_language">Nyelv</string>
-    <string name="feedback_info_note">Se név, se e-mail, se fiók — csak ezek az azonosítók és az alkalmazás naplói.</string>
-    <string name="feedback_github_title">Hibajegy nyitása a GitHubon</string>
-    <string name="feedback_github_hint">Nyilvános. Hibákhoz és ötletekhez a legjobb — mások is követhetik és kiegészíthetik.</string>
-    <string name="feedback_email_title">E-mail küldése ide: %1$s</string>
-    <string name="feedback_email_hint">Privát. Fiókkal kapcsolatos vagy személyes kérdésekhez a legjobb.</string>
-    <string name="feedback_email_subject">YMusic visszajelzés</string>
-    <string name="feedback_prefilled_note">Mindkettő a már kitöltött adatokkal nyílik meg. Ha hiányoznak, illeszd be őket — nélkülük nem tudunk segíteni.</string>
     <string name="feedback_continue">Folytatás</string>
 
     <!-- Accessibility labels (contentDescription only) -->
