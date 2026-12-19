@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Auto Backup (Android 11 and older): everything except the sensitive stores below.
+     app_settings holds the ymusic account token; logs.db is the app log; app_webview holds
+     the YouTube/Google session cookies. None of those leave the device in a backup. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="app_settings.xml" />
+    <exclude domain="database" path="logs.db" />
+    <exclude domain="database" path="logs.db-journal" />
+    <exclude domain="root" path="app_webview/" />
+</full-backup-content>
