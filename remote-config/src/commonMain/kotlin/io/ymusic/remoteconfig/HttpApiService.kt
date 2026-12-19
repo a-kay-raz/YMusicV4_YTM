@@ -5,6 +5,7 @@ import kmphttp.HttpStatusException
 import kmphttp.HttpUrl
 import kmphttp.HttpUrlBuilder
 import kmphttp.KmpHttpClient
+import kmphttp.MediaTypeX.toMediaType
 import kmphttp.Request
 import kmphttp.RequestBody
 import kmphttp.RequestBodyX.toRequestBody
