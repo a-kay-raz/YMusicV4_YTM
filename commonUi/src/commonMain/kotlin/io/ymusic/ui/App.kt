@@ -850,20 +850,11 @@ private fun AppRoot(
         // shows it even after an earlier "Ask later".
         val config by remember(graph) { graph.remoteConfig ?: emptyFlow() }.collectAsStateWithLifecycle(initialValue = null)
         var checkingUpdate by remember { mutableStateOf(false) }
-        // Feedback sends the app logs on arrival, so with anonymous reports off it stays closed
-        // until the user agrees in this dialog.
-        var askFeedbackConsent by remember { mutableStateOf(false) }
         // Buy me a coffee opens once the Support Development app can sell; until then, the dialog to get it.
         var coffeeNeedsApp by remember { mutableStateOf(false) }
         fun openSection(target: AppSection) {
-            val needsConsent = target == AppSection.Feedback && graph.captureFeedbackReport != null &&
-                !graph.settings.flow(AppSettings.crashReports).value
             val needsApp = target == AppSection.Coffee && graph.storeBilling?.app?.value != StoreApp.READY
-            when {
-                needsConsent -> askFeedbackConsent = true
-                needsApp -> coffeeNeedsApp = true
-                else -> onSection(target)
-            }
+            if (needsApp) coffeeNeedsApp = true else onSection(target)
         }
         if (coffeeNeedsApp) {
             graph.storeBilling?.let { billing ->
@@ -877,18 +868,6 @@ private fun AppRoot(
                     SupportAppDialog(billing) { coffeeNeedsApp = false }
                 }
             }
-        }
-        if (askFeedbackConsent) {
-            ReportsOffDialog(
-                onContinue = {
-                    askFeedbackConsent = false
-                    scope.launch {
-                        graph.settings.put(AppSettings.crashReports, true)
-                        onSection(AppSection.Feedback)
-                    }
-                },
-                onCancel = { askFeedbackConsent = false },
-            )
         }
         // The song menus' cross-screen jumps land on the Library's root, over Now Playing and any search layer.
         fun openLibraryRoot() {
@@ -1331,7 +1310,7 @@ private fun AppRoot(
                                                     signedIn = signedIn,
                                                     onLogin = openLogin,
                                                 )
-                                                AppSection.Feedback -> FeedbackScreen(graph, onDismiss = { onSection(AppSection.Discover) })
+                                                AppSection.Feedback -> FeedbackScreen(graph)
                                                 AppSection.Coffee -> ymix?.let { services -> key(services) { CoffeeScreen(graph, services) } }
                                                 AppSection.Catalogue ->
                                                     if (catalogue != null) catalogue() else ComingSoon(section)

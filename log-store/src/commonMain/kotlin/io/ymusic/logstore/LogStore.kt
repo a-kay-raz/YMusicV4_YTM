@@ -42,7 +42,7 @@ data class LogRecord(
 
 /**
  * The app's log: every line from every layer in one SQLite table, the source of the feedback report
- * ([exportGzip]) and of the lines an error event takes to Sentry ([claimUnsent]). [enqueue] never
+ * ([exportGzip]). [enqueue] never
  * blocks (engine-thread safe) and drops the oldest queued line under a burst. All database work runs
  * one task at a time: queued lines are inserted one by one, and every query runs after the lines queued
  * before it, so it sees them. Nothing is trimmed until [setMaxLines] gives the cap.
@@ -51,7 +51,7 @@ class LogStore(
     driver: SqlDriver,
     queueCapacity: Int = DEFAULT_QUEUE_CAPACITY,
 ) {
-    /** This app open's id, stored on each of its lines: 32 hex chars, so Sentry takes it as its trace id. */
+    /** This app open's id, stored on each of its lines: 32 hex chars. */
     val launch: String = Random.nextBytes(16).joinToString("") { (it.toInt() and 0xff).toString(16).padStart(2, '0') }
 
     private val queries = LogDatabase(driver).logQueries
@@ -110,7 +110,7 @@ class LogStore(
         queries.pendingLines(afterSeq, limit.toLong()).executeAsList().map { it.toRecord() }
     }
 
-    /** These lines reached Sentry; they are never returned again. */
+    /** These lines were handed out; they are never returned again. */
     suspend fun markSent(seqs: List<Long>): Unit = onDb {
         if (seqs.isNotEmpty()) queries.markSent(seqs)
     }

@@ -16,7 +16,6 @@ import kotlinx.serialization.json.long
 import kotlinx.serialization.json.longOrNull
 import projectcommon.json.arrayOrNull
 import projectcommon.json.boolOrNull
-import projectcommon.json.doubleOrNull
 import projectcommon.json.int
 import projectcommon.json.intOrNull
 import projectcommon.json.long
@@ -151,19 +150,8 @@ class Features(private val flags: JsonObject = EMPTY_JSON) {
     /** The official download site, where a failed or impossible in-app update sends the user. */
     val downloadPageUrl: String? get() = flags.stringOrNull("downloadPageUrl")
 
-    /** How many of the newest log lines an error event sends along; 0 = none. */
-    val errorLogLines: Int get() = flags.intOrNull("errorLogLines") ?: 500
-
     /** How many lines the app log keeps (trimmed once 10% over). */
     val logLines: Int get() = flags.intOrNull("logLines") ?: 5_000
-
-    /** The share of non-fatal errors (`captureError`) sent to Sentry, 0–1; crashes always go. */
-    val errorSampleRate: Double get() = flags.doubleOrNull("errorSampleRate") ?: 1.0
-
-    /** Regexes over an error's "Type: message"; a match keeps a non-fatal error in the local log only. */
-    val errorFilters: List<String>
-        get() = flags.arrayOrNull("errorFilters").orEmpty()
-            .mapNotNull { (it as? JsonPrimitive)?.takeIf { primitive -> primitive.isString }?.content }
 
     /**
      * The apps trusted to show the system folder picker (`ACTION_OPEN_DOCUMENT_TREE`), comma-separated. Some builds
@@ -246,8 +234,6 @@ data class RemoteConfigData(
     val appUpdate: AppUpdate? = null,
     val engineJs: BundleVersion? = null,
     val playerJs: BundleVersion? = null,
-    /** Tags this client puts on every Sentry event while the service sends them. */
-    val sentryTags: Map<String, String> = emptyMap(),
     // client populated timestamp at time data parsed from server
     val updatedAt: Long = 0L,
 ) {
@@ -256,7 +242,6 @@ data class RemoteConfigData(
         private const val KEY_APP_UPDATE = "appUpdate"
         private const val KEY_ENGINE_JS = "engineJs"
         private const val KEY_PLAYER_JS = "playerJs"
-        private const val KEY_SENTRY_TAGS = "sentryTags"
         private const val KEY_UPDATED_AT = "updatedAt"
 
         /**
@@ -272,8 +257,6 @@ data class RemoteConfigData(
             appUpdate = root.objectOrNull(KEY_APP_UPDATE)?.let(AppUpdate::from),
             engineJs = root.objectOrNull(KEY_ENGINE_JS)?.let(BundleVersion::from),
             playerJs = root.objectOrNull(KEY_PLAYER_JS)?.let(BundleVersion::from),
-            sentryTags = root.objectOrNull(KEY_SENTRY_TAGS).orEmpty().filterValues { it !is JsonNull }
-                .mapValues { (_, tag) -> (tag as? JsonPrimitive)?.content ?: tag.toString() },
             updatedAt = root.longOrNull(KEY_UPDATED_AT) ?: now(),
         )
 
@@ -283,9 +266,6 @@ data class RemoteConfigData(
             data.appUpdate?.let { name(KEY_APP_UPDATE).value(it) }
             data.engineJs?.let { name(KEY_ENGINE_JS).value(it) }
             data.playerJs?.let { name(KEY_PLAYER_JS).value(it) }
-            name(KEY_SENTRY_TAGS).beginObject()
-            data.sentryTags.forEach { (key, tag) -> name(key).value(tag) }
-            endObject()
             // Persisted so a restart knows how old this is, rather than refetching on every launch.
             name(KEY_UPDATED_AT).value(data.updatedAt)
             endObject()

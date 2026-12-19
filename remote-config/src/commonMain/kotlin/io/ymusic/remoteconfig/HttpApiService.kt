@@ -1,22 +1,18 @@
 package io.ymusic.remoteconfig
 
-import io.ymusic.remoteconfig.PulseEvent.Companion.value
 import kmpcommon.io.buffer
 import kmphttp.HttpStatusException
 import kmphttp.HttpUrl
 import kmphttp.HttpUrlBuilder
 import kmphttp.KmpHttpClient
-import kmphttp.MediaTypeX.toMediaType
 import kmphttp.Request
 import kmphttp.RequestBody
-import kmphttp.RequestBodyX.asRequestBody
 import kmphttp.RequestBodyX.toRequestBody
 import kmphttp.RequestBuilder
 import kmphttp.Response
 import kmphttp.asyncSource
 import kmphttp.deleteWithoutBody
 import kmphttp.json.JsonReader
-import kmphttp.json.JsonWriter
 import kmphttp.toHttpUrlOrNull
 import kmphttp.utf8String
 import kotlinx.coroutines.Dispatchers
@@ -28,8 +24,8 @@ import projectcommon.json.string
 
 /**
  * The real [ApiService], over [KmpHttpClient]. Holds everything request-shaped: the base url and
- * what every call carries — os, arch, app version, the anonymous device uuid and the api key, all as
- * headers — so a caller gets a typed answer or a thrown failure, never a url or a status code to
+ * what every call carries — os, arch, app version and the api key, all as headers (no device id:
+ * nothing here identifies an install) — so a caller gets a typed answer or a thrown failure, never a url or a status code to
  * interpret.
  *
  * Only construct with a non-blank [baseUrl]: a build without a service passes null [ApiService]
@@ -45,7 +41,6 @@ class HttpApiService(
     private val appVersionCode: Int,
     /** The human-readable version ("1.0.0"), for the dashboard; [appVersionCode] decides updates. */
     private val appVersionName: String,
-    private val deviceId: String,
     private val baseUrl: String,
     private val now: () -> Long,
     private val apiKey: String? = null,
@@ -64,25 +59,6 @@ class HttpApiService(
             // Parsed straight off the socket — the body is never held whole. [now] stamps
             // updatedAt at the moment of parse; see RemoteConfigData.from for who may override it.
             RemoteConfigData.from(JsonReader(response.body.asyncSource().buffer()).readObject(), now)
-        }
-    }
-
-    override suspend fun pulse(events: List<PulseEvent>) {
-        require(events.size <= PULSE_MAX_EVENTS) {
-            "pulse carries at most $PULSE_MAX_EVENTS events, got ${events.size} — chunk the queue"
-        }
-        val writer = JsonWriter.Sync()
-        with(writer) {
-            beginObject()
-            name("events").beginArray()
-            events.forEach { value(it) }
-            endArray()
-            endObject()
-        }
-        val url = url().addPathSegment("v1").addPathSegment("pulse").build()
-        val body = writer.buffer.asRequestBody("application/json".toMediaType())
-        exchange(request(url).post(body).build()) { response ->
-            if (!response.isSuccessful) throw HttpStatusException(response.code)
         }
     }
 
@@ -149,7 +125,6 @@ class HttpApiService(
             .header(HEADER_OS_VER, osVersion)
             .header(HEADER_APP_VER, appVersionCode.toString())
             .header(HEADER_APP_VER_NAME, appVersionName)
-            .header(HEADER_DEVICE_ID, deviceId)
         arch?.let { request.header(HEADER_ARCH, it) }
         formFactor?.let { request.header(HEADER_FORM_FACTOR, it) }
         apiKey?.let { request.header(HEADER_API_KEY, it) }
@@ -164,7 +139,6 @@ class HttpApiService(
         const val HEADER_FORM_FACTOR = "x-form-factor"
         const val HEADER_APP_VER = "x-app-ver"
         const val HEADER_APP_VER_NAME = "x-app-ver-name"
-        const val HEADER_DEVICE_ID = "x-device-id"
         const val HEADER_ARCH = "x-arch"
         const val HEADER_API_KEY = "x-api-key"
         const val HEADER_ENGINE_JS_VER = "x-engine-js-ver"

@@ -27,11 +27,10 @@
     kotlinx.serialization.KSerializer serializer(...);
 }
 
-# Sentry events must map back to source lines; the file name is renamed, not dropped.
+# Stack traces must map back to source lines; the file name is renamed, not dropped.
 -keepattributes SourceFile,LineNumberTable
 -renamesourcefileattribute SourceFile
 
-# Sentry titles and fingerprints events by the client-side exception type, and the telemetry
-# beforeSend matches TrailMark by name: unrenamed, and pinned against R8 class merging folding
+# Exception type names stay readable in stack traces, pinned against R8 class merging folding
 # unrelated exceptions into one type. Unused throwables are still removed.
 -keepnames class * extends java.lang.Throwable

@@ -273,7 +273,6 @@
     <string name="feedback_info_title">Info anonime</string>
     <string name="feedback_copy">Copia</string>
     <string name="feedback_copied">Copiato</string>
-    <string name="feedback_device_id">ID dispositivo</string>
     <string name="feedback_app">App</string>
     <string name="feedback_engine">Motore</string>
     <string name="feedback_language">Lingua</string>
@@ -284,16 +283,7 @@
     <string name="feedback_email_hint">Privato. Ideale per domande sull’account o personali.</string>
     <string name="feedback_email_subject">Feedback su YMusic</string>
     <string name="feedback_prefilled_note">Entrambi si aprono con le info già compilate. Se mancano, incollale — senza non possiamo aiutarti.</string>
-    <string name="feedback_reports_off_title">I report anonimi sono disattivati</string>
-    <string name="feedback_reports_off_message">Per esaminare il problema ci servono i log di questa app. Tocca Continua e YMusic riattiverà i report anonimi e invierà i log.</string>
-    <string name="feedback_reports_off_note">Non vengono inviati nome, email o account. Puoi disattivare di nuovo i report nelle Impostazioni.</string>
     <string name="feedback_continue">Continua</string>
-    <string name="feedback_sentry_link">o tramite Sentry</string>
-    <string name="feedback_sentry_title">Invia tramite Sentry</string>
-    <string name="feedback_sentry_label">Cos’è successo?</string>
-    <string name="feedback_sentry_note">Le tue info anonime sono allegate. Non possiamo rispondere ai messaggi inviati da qui, quindi usa GitHub o l’email se vuoi una risposta.</string>
-    <string name="feedback_sentry_send">Invia</string>
-    <string name="feedback_sentry_sent">Inviato tramite Sentry. Grazie!</string>
 
     <!-- Accessibility labels (contentDescription only) -->
     <string name="cd_menu">Menu</string>
@@ -418,10 +408,6 @@
     <!-- Updates -->
     <string name="settings_auto_update">Scarica aggiornamenti automaticamente</string>
     <string name="settings_auto_update_hint">Scarica le nuove versioni in background e le installa al prossimo avvio.</string>
-    <string name="settings_crash_reports">Invia report di arresto anomalo anonimi</string>
-    <string name="settings_crash_reports_hint">Aiutaci a correggere i bug segnalando arresti anomali ed errori. I report contengono un ID app casuale — nessun dato dell'account, nessuna cronologia di ascolto.</string>
-    <string name="settings_stats">Invia statistiche anonime</string>
-    <string name="settings_stats_hint">Condividi dati di utilizzo anonimi per aiutare a migliorare l'app.</string>
     <string name="settings_enable_pip">Picture in picture</string>
     <string name="settings_enable_pip_hint">Quando guardi un video in riproduzione o a schermo intero, continua in una piccola finestra se esci dall'app. Altrimenti il video passa a solo audio finché non torni.</string>
     <string name="settings_audio_focus">Focus audio</string>
@@ -570,7 +556,6 @@
     <string name="settings_section_playback">Riproduzione</string>
     <string name="settings_section_downloads">Download</string>
     <string name="settings_section_devices">Dispositivi</string>
-    <string name="settings_section_privacy">Privacy</string>
     <string name="settings_section_about">Informazioni</string>
     <string name="settings_quick_download">Download rapido</string>
     <string name="sound_bass">Bassi</string>

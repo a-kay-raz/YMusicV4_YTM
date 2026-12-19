@@ -47,7 +47,7 @@ kotlin {
                 api(project(":image-loader"))
                 api(project(":settings"))
                 implementation(project(":projectCommon"))
-                api(project(":remote-config")) // StatUsage rides AppGraph
+                api(project(":remote-config")) // ApiService rides AppGraph
                 api(project(":ymusic-account")) // YmusicAccounts rides AppGraph
                 api(project(":ymix")) // YmixRoom rides AppGraph
 

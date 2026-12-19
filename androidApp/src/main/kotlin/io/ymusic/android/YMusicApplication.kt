@@ -27,7 +27,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import io.sentry.kotlin.multiplatform.Sentry
 import io.ymusic.download.DownloadChange
 import io.ymusic.download.DownloadFolderAccessException
 import io.ymusic.dynamicengine.CacheStore
@@ -74,23 +73,9 @@ import io.ymusic.remoteconfig.ApiService
 import io.ymusic.remoteconfig.HttpApiService
 import io.ymusic.remoteconfig.RemoteConfig
 import io.ymusic.remoteconfig.RunningBundles
-import io.ymusic.remoteconfig.StatUsage
 import io.ymusic.settings.AppSettings
-import io.ymusic.settings.anonymousDeviceId
 import io.ymusic.settings.flow
 import io.ymusic.settings.put
-import io.ymusic.telemetry.SentryLogger
-import io.ymusic.telemetry.applyYMusicTelemetry
-import io.ymusic.telemetry.bindCrashReporting
-import io.ymusic.telemetry.bindErrorPolicy
-import io.ymusic.telemetry.bindSentryTags
-import io.ymusic.telemetry.captureFeedbackReport
-import io.ymusic.telemetry.installErrorLogs
-import io.ymusic.telemetry.installSentryDeviceId
-import io.ymusic.telemetry.installSentryEngineVersion
-import io.ymusic.telemetry.installSentryPlayerVersion
-import io.ymusic.telemetry.installSentryRemoteTags
-import io.ymusic.telemetry.shareLogTraceWithSentry
 import io.ymusic.ui.APP_HTTP_TIMEOUT
 import io.ymusic.ui.AndroidInputMode
 import io.ymusic.ui.AppGraph
@@ -130,7 +115,6 @@ import kmpffmpeg.metadata.FfmpegMetadataGetter
 import kmphttp.KmpHttpClient
 import kmphttp.RedirectOptions
 import kmphttp.create
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
@@ -149,7 +133,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 import okio.FileSystem
 import okio.Path.Companion.toOkioPath
 import okio.Path.Companion.toPath
@@ -178,7 +161,6 @@ class SharedServices(
     /** The MSE player bundle, upgraded between player sessions. */
     val playerJs: JsSourceProvider,
     val imageLoader: ImageLoader,
-    val stats: StatUsage,
     val updates: AndroidAppUpdates,
     /** The YMusic service; null when this build has no service url. */
     val api: ApiService?,
@@ -215,12 +197,10 @@ class YMusicApplication : Application() {
     /** The app log (`logs.db`): feedback export and the lines an error event sends. Lazy: needs a Context. */
     val logStore: LogStore by lazy { LogStore(androidLogDatabaseDriver(this)) }
 
-    /** The app's root logger: the app log + Sentry events (no-op until Sentry.init), and logcat in debug builds only. */
+    /** The app's root logger: the on-device app log, and logcat in debug builds only. Nothing leaves the device. */
     val rootLogger: Logger by lazy {
-        TeeLogger(
-            DbLogger(logStore),
-            if (BuildConfig.DEBUG) TeeLogger(SentryLogger(), LogcatLogger()) else SentryLogger(),
-        ).also { it.bindMseNativeLogs() }
+        (if (BuildConfig.DEBUG) TeeLogger(DbLogger(logStore), LogcatLogger()) else DbLogger(logStore))
+            .also { it.bindMseNativeLogs() }
     }
 
     /** Escaped coroutine failures are still one job dying — capture, don't crash the process. */
@@ -334,35 +314,8 @@ class YMusicApplication : Application() {
                 }
             }
         }
-        val deviceId = settings.anonymousDeviceId()
-        // Crash reporting is consent-gated and LIVE: init runs once (crash handlers install and
-        // stay), but nothing leaves the process unless the settings toggle says yes — default
-        // off, so nothing is ever sent before the user opted in.
-        if (BuildConfig.SENTRY_DSN.isNotEmpty()) {
-            bindCrashReporting(appScope, settings.flow(AppSettings.crashReports)) {
-                Sentry.initWithPlatformOptions {
-                    it.applyYMusicTelemetry()
-                    it.dsn = BuildConfig.SENTRY_DSN
-                    // The commit in the release traces an event to git history (no source upload).
-                    it.release = "${BuildConfig.APPLICATION_ID}@${BuildConfig.VERSION_NAME}+${BuildConfig.GIT_COMMIT}"
-                    // Explicit and persisted: without it, ANR/tombstone events replayed by the next
-                    // process take dist from the text after '+' in the release (the commit).
-                    it.dist = BuildConfig.BASE_VERSION_CODE.toString()
-                    it.environment = if (BuildConfig.DEBUG) "debug" else BuildConfig.SENTRY_ENVIRONMENT
-                    // One trace per app open: no new trace per Activity, and no gesture listener on
-                    // every window (it cannot resolve Compose elements, so it only costs hooks).
-                    it.isEnableAutoTraceIdGeneration = false
-                    it.isEnableUserInteractionBreadcrumbs = false
-                }
-                installSentryDeviceId(deviceId)
-                installSentryRemoteTags()
-                shareLogTraceWithSentry()
-            }
-        }
-
-        // The one client of the YMusic service; null when this build has no service url. Its own
-        // client instance carries the API cookie jar (the activity watermark survives restarts) —
-        // the engine client stays jar-less on purpose, the engine JS owns YouTube cookies.
+        // The one client of the YMusic service; null when this build has no service url. No cookie
+        // jar: the service gets no persistent identifier for this install.
         val runningBundles = RunningBundles(
             engineFloor = maxOf(BuildConfig.ENGINE_JS_VERSION.toInt(), settings.flow(AppSettings.lastLoadedEngineJsVer).value),
             playerFloor = maxOf(EMBEDDED_PLAYER_JS_VERSION.toInt(), settings.flow(AppSettings.lastLoadedPlayerJsVer).value),
@@ -370,14 +323,11 @@ class YMusicApplication : Application() {
         AndroidInputMode.init(this)
         val api = BuildConfig.REMOTE_CONFIG_URL.takeIf { it.isNotBlank() }?.let { baseUrl ->
             HttpApiService(
-                client = http.engine.newBuilder().apply {
-                    cookieJar = cookies
-                }.build(),
+                client = http.engine,
                 os = "android",
                 osVersion = android.os.Build.VERSION.RELEASE ?: "",
                 appVersionCode = BuildConfig.BASE_VERSION_CODE,
                 appVersionName = BuildConfig.VERSION_NAME,
-                deviceId = deviceId,
                 baseUrl = baseUrl,
                 now = { System.currentTimeMillis() },
                 // The device's preferred ABI, so the service can offer its split APK.
@@ -396,26 +346,11 @@ class YMusicApplication : Application() {
             now = { System.currentTimeMillis() },
             log = rootLogger.fork("remote-config"),
         ).also { it.checkUpdate() } // app open is itself a hotpoint
-        installErrorLogs(logStore, remoteConfig, BuildConfig.BASE_VERSION_CODE)
-        bindErrorPolicy(appScope, remoteConfig, rootLogger.fork("error-policy"))
-        bindSentryTags(appScope, remoteConfig)
         appScope.launch {
             // The cap waits for the loaded config: the store trims nothing until it has one.
             remoteConfig.awaitLoaded()
             remoteConfig.features.collect { logStore.setMaxLines(it.logLines) }
         }
-        // Anonymous usage stats — held by SharedServices so the graph (and any screen) can
-        // record events. The "Send anonymous stats" answer is read per event, so the Settings
-        // switch applies live, and a disabled gate costs nothing.
-        val stats = StatUsage(
-            api = api,
-            enabled = { settings.flow(AppSettings.stats).value },
-            queueFile = File(filesDir, "stat-queue.json").toOkioPath(),
-            fileSystem = FileSystem.SYSTEM,
-            scope = scope,
-            now = { System.currentTimeMillis() },
-            log = rootLogger.fork("stats"),
-        ).also { it.onAppStart() }
         // First launch decides the app language (device if supported, else English) and persists
         // it — BEFORE the engine starts: the engine pulls the same key as its content-language.
         ensureAppLanguage(settings)
@@ -445,9 +380,7 @@ class YMusicApplication : Application() {
             remoteFeature = { remoteConfig.awaitLoaded().features.getByKey(it) },
             // Debug builds crash on an engine-thread stall (StrictMode-style); release only logs.
             strictStints = BuildConfig.DEBUG,
-            // Every Sentry event and service call names the engine-js bundle that was live (start + each swap).
             onBackendVersion = { version ->
-                installSentryEngineVersion(version)
                 runningBundles.engine = version
                 scope.launch { settings.put(AppSettings.lastLoadedEngineJsVer, version) }
             },
@@ -520,7 +453,7 @@ class YMusicApplication : Application() {
             configUpdates = remoteConfig.appUpdate,
         )
         updates.pruneDownloads()
-        return SharedServices(http, cookies, settings, engines, cacheStore, mediaStore, playerJs, imageLoader, stats, updates, api, remoteConfig, runningBundles)
+        return SharedServices(http, cookies, settings, engines, cacheStore, mediaStore, playerJs, imageLoader, updates, api, remoteConfig, runningBundles)
     }
 
     private suspend fun buildGraph(): AppGraph {
@@ -652,7 +585,6 @@ class YMusicApplication : Application() {
                         mediaProxy = mediaProxy,
                         playerJs = shared.playerJs,
                         onPlayerJsVersion = { version ->
-                            installSentryPlayerVersion(version)
                             shared.runningBundles.player = version
                             scope.launch { shared.settings.put(AppSettings.lastLoadedPlayerJsVer, version) }
                         },
@@ -739,7 +671,6 @@ class YMusicApplication : Application() {
             playerCache = playerCache,
             systemAudioEffects = true,
             audioFocusSetting = true,
-            stats = shared.stats,
             updates = shared.updates,
             legacyPremium = premium,
             shareText = { text ->
@@ -837,7 +768,6 @@ class YMusicApplication : Application() {
                 fn(title, subtitle)
             },
             downloads = downloadService,
-            captureFeedbackReport = captureFeedbackReportAction.takeIf { BuildConfig.SENTRY_DSN.isNotEmpty() },
             platformInfo = listOfNotNull("Android ${android.os.Build.VERSION.RELEASE}", android.os.Build.SUPPORTED_ABIS.firstOrNull()).joinToString(" · "),
             createDocument = { name, mimeType ->
                 documentCreator?.invoke(name, mimeType)?.let { uri ->
@@ -878,27 +808,6 @@ class YMusicApplication : Application() {
                     if (showMse) mseTexture.bringToFront()
                 },
             )
-        }
-    }
-
-    /** Sends the app logs as one anonymous Sentry report for the Feedback screen. */
-    private val captureFeedbackReportAction: suspend (String, String?) -> Unit = { subject, message ->
-        withContext(Dispatchers.IO) {
-            val export = File(cacheDir, FEEDBACK_LOG_NAME)
-            // The report still goes without the log when the export fails or the log store is stuck.
-            val attachments = try {
-                withTimeoutOrNull(FEEDBACK_EXPORT_TIMEOUT_MS) { logStore.exportGzip(FileSystem.SYSTEM, export.toOkioPath()) }
-                    ?.let { listOf(io.sentry.kotlin.multiplatform.Attachment(export.path, FEEDBACK_LOG_NAME, "application/gzip")) }
-                    ?: emptyList<io.sentry.kotlin.multiplatform.Attachment>().also {
-                        rootLogger.fork("feedback").log(Logger.Level.WARN, "log export for feedback timed out")
-                    }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                rootLogger.fork("feedback").log(Logger.Level.WARN, "log export for feedback failed", e)
-                emptyList()
-            }
-            captureFeedbackReport(subject, message, attachments)
         }
     }
 
@@ -1199,5 +1108,3 @@ private class MseSurfaceBridge(private val textureView: TextureView, private val
     }
 }
 
-private const val FEEDBACK_LOG_NAME = "ymusic-log.txt.gz"
-private const val FEEDBACK_EXPORT_TIMEOUT_MS = 15_000L

@@ -268,7 +268,6 @@
     <string name="feedback_info_title">Anonüümne teave</string>
     <string name="feedback_copy">Kopeeri</string>
     <string name="feedback_copied">Kopeeritud</string>
-    <string name="feedback_device_id">Seadme ID</string>
     <string name="feedback_app">Rakendus</string>
     <string name="feedback_engine">Mootor</string>
     <string name="feedback_language">Keel</string>
@@ -279,16 +278,7 @@
     <string name="feedback_email_hint">Privaatne. Sobib kõige paremini konto- või isiklike küsimuste jaoks.</string>
     <string name="feedback_email_subject">YMusicu tagasiside</string>
     <string name="feedback_prefilled_note">Mõlemad avanevad juba täidetud teabega. Kui see puudub, kleepige see — ilma selleta me aidata ei saa.</string>
-    <string name="feedback_reports_off_title">Anonüümsed aruanded on välja lülitatud</string>
-    <string name="feedback_reports_off_message">Teie probleemi uurimiseks vajame selle rakenduse logisid. Puudutage Jätka ja YMusic lülitab anonüümsed aruanded uuesti sisse ning saadab logid.</string>
-    <string name="feedback_reports_off_note">Nime, e-posti ega kontot ei saadeta. Aruanded saate sätetes uuesti välja lülitada.</string>
     <string name="feedback_continue">Jätka</string>
-    <string name="feedback_sentry_link">või Sentry kaudu</string>
-    <string name="feedback_sentry_title">Saada Sentry kaudu</string>
-    <string name="feedback_sentry_label">Mis juhtus?</string>
-    <string name="feedback_sentry_note">Sinu anonüümne teave on lisatud. Siit saadetud sõnumitele me vastata ei saa, seega kasuta vastuse saamiseks GitHubi või e-posti.</string>
-    <string name="feedback_sentry_send">Saada</string>
-    <string name="feedback_sentry_sent">Saadetud Sentry kaudu. Aitäh!</string>
 
     <!-- Accessibility labels (contentDescription only) -->
     <string name="cd_menu">Menüü</string>
@@ -413,10 +403,6 @@
     <!-- Updates -->
     <string name="settings_auto_update">Laadi värskendused automaatselt alla</string>
     <string name="settings_auto_update_hint">Too uued versioonid taustal ja paigalda need järgmisel käivitamisel.</string>
-    <string name="settings_crash_reports">Saada anonüümseid krahhiaruandeid</string>
-    <string name="settings_crash_reports_hint">Aita vigu parandada, teatades krahhidest ja vigadest. Aruanded sisaldavad juhuslikku rakenduse ID-d — ei mingeid kontoandmeid ega kuulamisajalugu.</string>
-    <string name="settings_stats">Saada anonüümset statistikat</string>
-    <string name="settings_stats_hint">Jaga anonüümseid kasutusandmeid, et aidata rakendust paremaks teha.</string>
     <string name="settings_enable_pip">Pilt pildis</string>
     <string name="settings_enable_pip_hint">Kui vaatad videot vaates Praegu mängib või täisekraanil, jätkub see rakendusest lahkudes väikeses aknas. Muidu lülitub video kuni naasmiseni ainult helile.</string>
     <string name="settings_audio_focus">Helifookus</string>
@@ -561,7 +547,6 @@
     <string name="settings_section_playback">Esitus</string>
     <string name="settings_section_downloads">Allalaadimised</string>
     <string name="settings_section_devices">Seadmed</string>
-    <string name="settings_section_privacy">Privaatsus</string>
     <string name="settings_section_about">Teave</string>
     <string name="settings_quick_download">Kiirallalaadimine</string>
     <string name="sound_bass">Bass</string>

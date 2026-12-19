@@ -37,9 +37,7 @@ import io.ymusic.player.mse.MsePlayer
 import io.ymusic.remoteconfig.HttpApiService
 import io.ymusic.remoteconfig.RemoteConfig
 import io.ymusic.remoteconfig.RunningBundles
-import io.ymusic.remoteconfig.StatUsage
 import io.ymusic.settings.AppSettings
-import io.ymusic.settings.anonymousDeviceId
 import io.ymusic.settings.flow
 import io.ymusic.settings.put
 import io.ymusic.ui.App
@@ -180,14 +178,11 @@ private suspend fun buildIosGraph(container: UIView): AppGraph {
     val appVersionName = NSBundle.mainBundle.objectForInfoDictionaryKey("CFBundleShortVersionString") as? String ?: ""
     val api = REMOTE_CONFIG_URL.takeIf { it.isNotBlank() }?.let { baseUrl ->
         HttpApiService(
-            client = http.engine.newBuilder().apply {
-                cookieJar = cookies
-            }.build(),
+            client = http.engine,
             os = "ios",
             osVersion = UIDevice.currentDevice.systemVersion,
             appVersionCode = appVersionCode,
             appVersionName = appVersionName,
-            deviceId = settings.anonymousDeviceId(),
             baseUrl = baseUrl,
             now = now,
             bundles = runningBundles,
@@ -252,17 +247,6 @@ private suspend fun buildIosGraph(container: UIView): AppGraph {
         remoteConfig.awaitLoaded()
         remoteConfig.features.collect { logStore.setMaxLines(it.logLines) }
     }
-    // Anonymous usage stats, gated per event by the "Send anonymous stats" setting.
-    val stats = StatUsage(
-        api = api,
-        enabled = { settings.flow(AppSettings.stats).value },
-        queueFile = dataDir.resolve("stat-queue.json"),
-        fileSystem = FileSystem.SYSTEM,
-        scope = backgroundScope,
-        now = now,
-        log = rootLogger.fork("stats"),
-    ).also { it.onAppStart() }
-
     val playerCacheRoot = (NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, true).first() as String)
         .toPath()
         .resolve("ymusic-player-cache")
@@ -342,7 +326,6 @@ private suspend fun buildIosGraph(container: UIView): AppGraph {
         appVersionCode = appVersionCode,
         platformInfo = "iOS ${UIDevice.currentDevice.systemVersion}",
         runningBundles = runningBundles,
-        stats = stats,
         api = api,
         ymixClients = { baseUrl -> YmixClients(HttpYmusicAccountApi(http.engine, baseUrl, "ios"), HttpYmixApi(http.engine, baseUrl, "ios")) },
         devYmixUrl = DEV_YMIX_URL.ifEmpty { null },

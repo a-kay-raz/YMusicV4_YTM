@@ -268,7 +268,6 @@
     <string name="feedback_info_title">Анонимни информации</string>
     <string name="feedback_copy">Копирај</string>
     <string name="feedback_copied">Копирано</string>
-    <string name="feedback_device_id">ID на уред</string>
     <string name="feedback_app">Апликација</string>
     <string name="feedback_engine">Мотор</string>
     <string name="feedback_language">Јазик</string>
@@ -279,16 +278,7 @@
     <string name="feedback_email_hint">Приватно. Најдобро за прашања за сметката или лични прашања.</string>
     <string name="feedback_email_subject">Повратни информации за YMusic</string>
     <string name="feedback_prefilled_note">Двете опции се отвораат со веќе пополнети информации. Ако недостасуваат, залепете ги — без нив не можеме да помогнеме.</string>
-    <string name="feedback_reports_off_title">Анонимните извештаи се исклучени</string>
-    <string name="feedback_reports_off_message">За да го испитаме вашиот проблем, ни требаат логовите на оваа апликација. Допрете Продолжи и YMusic повторно ќе ги вклучи анонимните извештаи и ќе ги испрати логовите.</string>
-    <string name="feedback_reports_off_note">Не се испраќа име, е-пошта или сметка. Извештаите можете повторно да ги исклучите во Поставки.</string>
     <string name="feedback_continue">Продолжи</string>
-    <string name="feedback_sentry_link">или преку Sentry</string>
-    <string name="feedback_sentry_title">Испрати преку Sentry</string>
-    <string name="feedback_sentry_label">Што се случи?</string>
-    <string name="feedback_sentry_note">Вашите анонимни информации се приложени. Не можеме да одговориме на пораки испратени од тука, затоа користете GitHub или е-пошта ако сакате одговор.</string>
-    <string name="feedback_sentry_send">Испрати</string>
-    <string name="feedback_sentry_sent">Испратено преку Sentry. Ви благодариме!</string>
 
     <!-- Accessibility labels (contentDescription only) -->
     <string name="cd_menu">Мени</string>
@@ -413,10 +403,6 @@
     <!-- Updates -->
     <string name="settings_auto_update">Автоматски преземај ажурирања</string>
     <string name="settings_auto_update_hint">Преземај нови верзии во позадина и инсталирај ги при следното стартување.</string>
-    <string name="settings_crash_reports">Испраќај анонимни извештаи за паѓања</string>
-    <string name="settings_crash_reports_hint">Помогнете да се поправат грешките со пријавување паѓања и грешки. Извештаите содржат случаен ID на апликацијата — без податоци за сметката, без историја на слушање.</string>
-    <string name="settings_stats">Испраќај анонимна статистика</string>
-    <string name="settings_stats_hint">Споделувајте анонимни податоци за користење за да помогнете во подобрувањето на апликацијата.</string>
     <string name="settings_enable_pip">Слика во слика</string>
     <string name="settings_enable_pip_hint">Кога гледате видео во „Сега се пушта“ или на цел екран, продолжува во мал прозорец ако ја напуштите апликацијата. Инаку видеото преминува на само аудио додека не се вратите.</string>
     <string name="settings_audio_focus">Аудио фокус</string>
@@ -561,7 +547,6 @@
     <string name="settings_section_playback">Репродукција</string>
     <string name="settings_section_downloads">Преземања</string>
     <string name="settings_section_devices">Уреди</string>
-    <string name="settings_section_privacy">Приватност</string>
     <string name="settings_section_about">За апликацијата</string>
     <string name="settings_quick_download">Брзо преземање</string>
     <string name="sound_bass">Бас</string>

@@ -1323,7 +1323,6 @@ jobs:
           :quickjs:jvmTest
           :remote-config:jvmTest
           :settings:jvmTest
-          :telemetry:jvmTest
           :yt-media:jvmTest
       # Saved even when a test fails: the downloads are the same either way.
       - if: always() && steps.npx-cache.outputs.cache-hit != 'true' && env.SAVE_CACHE == 'true'

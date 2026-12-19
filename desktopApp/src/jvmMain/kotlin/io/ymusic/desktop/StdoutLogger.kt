@@ -30,3 +30,12 @@ class PrefixLogger private constructor(
         if (level >= min) println("$prefix $level $path: $message" + (error?.let { " (${it.message})" } ?: ""))
     }
 }
+
+/** Drops every line: the release console sink, so only the on-device app log keeps them. */
+class SilentLogger private constructor(crumbs: List<Crumb>) : CrumbLogger(crumbs) {
+    constructor() : this(emptyList())
+
+    override fun fork(crumbs: List<Crumb>): CrumbLogger = SilentLogger(crumbs)
+
+    override fun log(level: Logger.Level, message: String, error: Throwable?) = Unit
+}

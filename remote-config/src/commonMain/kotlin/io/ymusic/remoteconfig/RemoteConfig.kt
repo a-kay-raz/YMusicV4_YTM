@@ -75,7 +75,6 @@ class RemoteConfig(
     val appUpdate: Flow<AppUpdate?> = _config.map { it.appUpdate }.distinctUntilChanged()
     val engineJs: Flow<BundleVersion?> = _config.map { it.engineJs }.distinctUntilChanged()
     val playerJs: Flow<BundleVersion?> = _config.map { it.playerJs }.distinctUntilChanged()
-    val sentryTags: Flow<Map<String, String>> = _config.map { it.sentryTags }.distinctUntilChanged()
 
     private val mutex = Mutex()
     private var initialized = false

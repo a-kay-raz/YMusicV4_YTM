@@ -86,7 +86,6 @@ class HttpApiServiceTest {
     private fun service(
         client: KmpHttpClient,
         baseUrl: String = "https://cfg.example",
-        deviceId: String = "device-1",
         apiKey: String? = null,
     ) = HttpApiService(
         client = client,
@@ -94,7 +93,6 @@ class HttpApiServiceTest {
         osVersion = "11",
         appVersionCode = 1233,
         appVersionName = "1.0.0",
-        deviceId = deviceId,
         baseUrl = baseUrl,
         now = { clock },
         apiKey = apiKey,
@@ -125,7 +123,7 @@ class HttpApiServiceTest {
         assertEquals("11", request.header(HttpApiService.HEADER_OS_VER))
         assertEquals("1233", request.header(HttpApiService.HEADER_APP_VER))
         assertEquals("1.0.0", request.header(HttpApiService.HEADER_APP_VER_NAME))
-        assertEquals("device-1", request.header(HttpApiService.HEADER_DEVICE_ID))
+        assertNull(request.header("x-device-id"), "no install identifier rides along")
         assertEquals("k-123", request.header(HttpApiService.HEADER_API_KEY))
         assertEquals("https://cfg.example/v1/config", client.lastUrl)
     }
@@ -138,48 +136,8 @@ class HttpApiServiceTest {
         assertNull(assertNotNull(client.lastRequest).header(HttpApiService.HEADER_API_KEY))
     }
 
-    @Test
-    fun pulse_posts_the_events_as_one_json_batch() = runTest {
-        val client = FakeHttp()
-
-        service(client).pulse(
-            listOf(
-                PulseEvent(name = "app_start", at = 42L, properties = mapOf("cold" to "true")),
-                PulseEvent(name = "play", at = 43L),
-            ),
-        )
-
-        assertEquals("https://cfg.example/v1/pulse", client.lastUrl)
-        val request = assertNotNull(client.lastRequest)
-        assertEquals("device-1", request.header(HttpApiService.HEADER_DEVICE_ID))
-        val body = Buffer().also { assertNotNull(request.body).writeTo(it) }.readUtf8()
-        assertEquals(
-            """{"events":[{"name":"app_start","at":42,"props":{"cold":"true"}},{"name":"play","at":43}]}""",
-            body,
-        )
-    }
-
     // Cookie handling is the client's jar now (PersistentCookieJar, tested in kmpHttp:core) —
     // this service neither reads nor writes Set-Cookie itself.
-
-    @Test
-    fun an_oversized_pulse_never_leaves_the_machine() = runTest {
-        val client = FakeHttp()
-        val events = List(PULSE_MAX_EVENTS + 1) { PulseEvent("app_start", it.toLong()) }
-
-        assertFailsWith<IllegalArgumentException> { service(client).pulse(events) }
-
-        assertEquals(0, client.calls, "the contract is enforced before the request, not by a 413")
-    }
-
-    @Test
-    fun a_refused_pulse_throws_the_status() = runTest {
-        val thrown = assertFailsWith<HttpStatusException> {
-            service(FakeHttp().apply { code = 429 }).pulse(listOf(PulseEvent("app_start", 1L)))
-        }
-
-        assertEquals(429, thrown.code)
-    }
 
     @Test
     fun a_refusal_throws_the_status() = runTest {

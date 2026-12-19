@@ -40,7 +40,6 @@ private class FakeApi(private val now: () -> Long) : ApiService {
         return data.copy(updatedAt = now())
     }
 
-    override suspend fun pulse(events: List<PulseEvent>) = throw UnsupportedOperationException("not under test here")
 
     override suspend fun openDeviceLink(): String = throw UnsupportedOperationException()
 

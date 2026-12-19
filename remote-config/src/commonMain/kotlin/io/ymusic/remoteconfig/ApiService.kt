@@ -1,8 +1,5 @@
 package io.ymusic.remoteconfig
 
-/** WIRE CONTRACT: one [ApiService.pulse] carries at most this many events; the service 413s more. */
-const val PULSE_MAX_EVENTS = 15
-
 /**
  * The service, as the rest of the app is allowed to see it: named calls, typed answers. Everything
  * about *reaching* it — the url, the common query params, keys, headers — lives behind this
@@ -17,15 +14,6 @@ interface ApiService {
 
     /** The current `/config` document. Never a partial answer — see the failure contract above. */
     suspend fun getConfig(): RemoteConfigData
-
-    /**
-     * Deliver usage events in one call, all-or-nothing; same failure contract as [getConfig].
-     * WIRE CONTRACT: at most [PULSE_MAX_EVENTS] events per call (more throws
-     * [IllegalArgumentException] before any request leaves), ordered oldest to newest — the
-     * service keeps a per-device "last credited day" watermark that only moves forward, so
-     * out-of-order days would silently lose their activity credit.
-     */
-    suspend fun pulse(events: List<PulseEvent>)
 
     /** QR sign-in relay: a fresh one-shot slot, open for ten minutes. Its id goes into the QR. */
     suspend fun openDeviceLink(): String

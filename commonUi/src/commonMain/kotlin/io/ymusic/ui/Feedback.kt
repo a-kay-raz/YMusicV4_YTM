@@ -6,7 +6,6 @@ package io.ymusic.ui
  * keeps the lines and the ids intact; email takes the bare lines.
  */
 internal class FeedbackInfo(
-    val deviceId: String,
     val app: String,
     val engine: String?,
     val language: String,
@@ -15,7 +14,6 @@ internal class FeedbackInfo(
 ) {
     private val lines: String
         get() = listOfNotNull(
-            "Device ID: $deviceId",
             "App: $app",
             engine?.let { "Engine: $it" },
             "Language: $language",

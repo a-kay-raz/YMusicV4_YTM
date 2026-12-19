@@ -69,7 +69,7 @@ class DynamicEngineManager(
      *  not be able to hang the boot path. The baked-in baseline boots without one. */
     private val remoteBootTimeoutMs: Long = 10_000L,
     /** Fired with the running bundle's self-declared revision each time one goes live ([start]
-     *  and every successful [swap]) — the shells stamp it onto the Sentry scope. */
+     *  and every successful [swap]) — the shells record it for the service calls. */
     private val onBackendVersion: ((Int) -> Unit)? = null,
 ) {
 

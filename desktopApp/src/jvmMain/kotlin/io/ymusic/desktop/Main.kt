@@ -84,7 +84,6 @@ import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sun.jna.Native
-import io.sentry.kotlin.multiplatform.Sentry
 import io.ymusic.desktop.media.MacDock
 import io.ymusic.desktop.media.connectMediaSession
 import io.ymusic.desktop.resources.ymusic_logo_dock
@@ -131,24 +130,9 @@ import io.ymusic.quickjs.QuickJsRuntime
 import io.ymusic.remoteconfig.HttpApiService
 import io.ymusic.remoteconfig.RemoteConfig
 import io.ymusic.remoteconfig.RunningBundles
-import io.ymusic.remoteconfig.StatUsage
 import io.ymusic.settings.AppSettings
-import io.ymusic.settings.anonymousDeviceId
 import io.ymusic.settings.flow
 import io.ymusic.settings.put
-import io.ymusic.telemetry.SentryLogger
-import io.ymusic.telemetry.applyYMusicTelemetry
-import io.ymusic.telemetry.bindCrashReporting
-import io.ymusic.telemetry.bindErrorPolicy
-import io.ymusic.telemetry.bindSentryTags
-import io.ymusic.telemetry.captureFeedbackReport
-import io.ymusic.telemetry.installErrorLogs
-import io.ymusic.telemetry.installSentryDesktopOsContext
-import io.ymusic.telemetry.installSentryDeviceId
-import io.ymusic.telemetry.installSentryEngineVersion
-import io.ymusic.telemetry.installSentryPlayerVersion
-import io.ymusic.telemetry.installSentryRemoteTags
-import io.ymusic.telemetry.shareLogTraceWithSentry
 import io.ymusic.ui.APP_HTTP_TIMEOUT
 import io.ymusic.ui.ActionIcon
 import io.ymusic.ui.App
@@ -264,8 +248,8 @@ import java.awt.Color as AwtColor
  */
 private val dataDirSetup: Result<DataDirSetup> = runCatching { prepareDataDir(ymusicDataDir()) }
 
-// Sentry events (no-op when Sentry wasn't initialized), and stdout in debug builds only.
-private val consoleLogger: Logger = if (DEBUG_BUILD) TeeLogger(SentryLogger(), StdoutLogger()) else SentryLogger()
+// Stdout in debug builds only; release keeps the app log alone. Nothing leaves the machine.
+private val consoleLogger: Logger = if (DEBUG_BUILD) StdoutLogger() else SilentLogger()
 
 private val logStore: LogStore = openLogStore()
 
@@ -387,27 +371,6 @@ fun main(args: Array<String>) {
     // decorations and the colour the frame wears before Compose has drawn a thing.
     val darkChrome = settings.flow(AppSettings.theme).value != "light"
     applyWindowChrome(darkChrome)
-    // Crash reporting is consent-gated and LIVE: init runs once (crash handlers install and
-    // stay), but nothing leaves the process unless the Settings toggle says yes (default off).
-    if (SENTRY_DSN.isNotEmpty()) {
-        val telemetryDeviceId = kotlinx.coroutines.runBlocking { settings.anonymousDeviceId() }
-        bindCrashReporting(
-            scope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
-            consent = settings.flow(AppSettings.crashReports),
-        ) {
-            Sentry.initWithPlatformOptions {
-                it.applyYMusicTelemetry()
-                it.dsn = SENTRY_DSN
-                // The commit in the release traces an event to git history (no source upload).
-                it.release = SENTRY_RELEASE
-                it.environment = if (DEBUG_BUILD) "debug" else SENTRY_ENVIRONMENT
-            }
-            installSentryDeviceId(telemetryDeviceId)
-            installSentryDesktopOsContext()
-            installSentryRemoteTags()
-            shareLogTraceWithSentry()
-        }
-    }
     // Before the first window needs the answer, and off the EDT: this loads every libav DLL.
     val mediaFailure = MseLibrary.loadFailure
     val mediaProblem = mediaFailure?.let {
@@ -881,7 +844,6 @@ private suspend fun buildGraph(
     // One client stack, one disk cache. The engine HTTP client stays jar-less — JS cooks Cookie
     // headers against [cookies] — while the API client / media proxy use the jar directly.
     val http = AppHttpClients(File(session.cacheRoot, HTTP_CACHE_DIR).absolutePath.toPath(), logger = rootLogger)
-    val deviceId = settings.anonymousDeviceId()
 
     // The one client of the YMusic service; null when this build has no service url.
     val runningBundles = RunningBundles(
@@ -891,14 +853,11 @@ private suspend fun buildGraph(
     val backgroundScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val api = REMOTE_CONFIG_URL.takeIf { it.isNotBlank() }?.let { baseUrl ->
         HttpApiService(
-            client = http.engine.newBuilder().apply {
-                cookieJar = cookies
-            }.build(),
+            client = http.engine,
             os = desktopOsKey(),
             osVersion = System.getProperty("os.version") ?: "",
             appVersionCode = APP_VERSION_CODE,
             appVersionName = APP_VERSION_NAME,
-            deviceId = deviceId,
             baseUrl = baseUrl,
             now = { System.currentTimeMillis() },
             arch = desktopArch(),
@@ -915,27 +874,11 @@ private suspend fun buildGraph(
         now = { System.currentTimeMillis() },
         log = rootLogger.fork("remote-config"),
     ).also { it.checkUpdate() } // app open is itself a hotpoint
-    installErrorLogs(logStore, remoteConfig, APP_VERSION_CODE)
-    bindErrorPolicy(backgroundScope, remoteConfig, rootLogger.fork("error-policy"))
-    bindSentryTags(backgroundScope, remoteConfig)
     backgroundScope.launch {
         // The cap waits for the loaded config: the store trims nothing until it has one.
         remoteConfig.awaitLoaded()
         remoteConfig.features.collect { logStore.setMaxLines(it.logLines) }
     }
-    // Anonymous usage stats — held by the graph so any screen can record events. The "Send
-    // anonymous stats" answer is read per event, so the Settings switch applies live, and a
-    // disabled gate costs nothing.
-    val stats = StatUsage(
-        api = api,
-        enabled = { settings.flow(AppSettings.stats).value },
-        queueFile = File(dataDir, "stat-queue.json").absolutePath.toPath(),
-        fileSystem = FileSystem.SYSTEM,
-        scope = backgroundScope,
-        now = { System.currentTimeMillis() },
-        log = rootLogger.fork("stats"),
-    ).also { it.onAppStart() }
-
     // The engine bundle: jar-resource embed (no compiled-in constant) + file cache + the revision
     // the config service publishes, which the manager follows from start.
     val engineSource = DefaultJsSourceProvider(
@@ -965,9 +908,7 @@ private suspend fun buildGraph(
             settings = settings,
             remoteFeature = { remoteConfig.awaitLoaded().features.getByKey(it) },
             strictStints = DEBUG_BUILD,
-            // Every Sentry event and service call names the engine-js bundle that was live (start + each swap).
             onBackendVersion = { version ->
-                installSentryEngineVersion(version)
                 runningBundles.engine = version
                 backgroundScope.launch { settings.put(AppSettings.lastLoadedEngineJsVer, version) }
             },
@@ -1079,7 +1020,6 @@ private suspend fun buildGraph(
                             ioDispatcher = Dispatchers.IO,
                         ),
                         onPlayerJsVersion = { version ->
-                            installSentryPlayerVersion(version)
                             runningBundles.player = version
                             backgroundScope.launch { settings.put(AppSettings.lastLoadedPlayerJsVer, version) }
                         },
@@ -1248,14 +1188,12 @@ private suspend fun buildGraph(
         },
         downloads = downloadService,
         updates = desktopUpdates,
-        stats = stats,
         api = api,
         ymixClients = { baseUrl ->
             YmixClients(HttpYmusicAccountApi(http.engine, baseUrl, desktopOsKey()), HttpYmixApi(http.engine, baseUrl, desktopOsKey()))
         },
         devYmixUrl = DEV_YMIX_URL.ifEmpty { null },
         remoteConfig = remoteConfig.config,
-        captureFeedbackReport = captureFeedbackReportAction.takeIf { SENTRY_DSN.isNotEmpty() },
         platformInfo = "${System.getProperty("os.name")} ${System.getProperty("os.version")} · ${desktopArch()}",
         createDocument = { name, _ -> pickSaveFile(name)?.let { file -> withContext(Dispatchers.IO) { FileSystem.SYSTEM.sink(file.toOkioPath()) } } },
         openDocument = { _ -> pickOpenFile()?.let { file -> withContext(Dispatchers.IO) { FileSystem.SYSTEM.source(file.toOkioPath()) } } },
@@ -1700,28 +1638,6 @@ private fun saveWindowPrefs(size: DpSize, position: WindowPosition) {
     }
 }
 
-/** Sends the app logs as one anonymous Sentry report for the Feedback screen. */
-private val captureFeedbackReportAction: suspend (String, String?) -> Unit = { subject, message ->
-    withContext(Dispatchers.IO) {
-        val exportName = DevInstance.workspaceTag?.let { "dev$it-$FEEDBACK_LOG_NAME" } ?: FEEDBACK_LOG_NAME
-        val export = File(System.getProperty("java.io.tmpdir"), exportName)
-        // The report still goes without the log when the export fails or the log store is stuck.
-        val attachments = try {
-            withTimeoutOrNull(FEEDBACK_EXPORT_TIMEOUT_MS) { logStore.exportGzip(FileSystem.SYSTEM, export.absolutePath.toPath()) }
-                ?.let { listOf(io.sentry.kotlin.multiplatform.Attachment(export.absolutePath, FEEDBACK_LOG_NAME, "application/gzip")) }
-                ?: emptyList<io.sentry.kotlin.multiplatform.Attachment>().also {
-                    rootLogger.fork("feedback").log(Logger.Level.WARN, "log export for feedback timed out")
-                }
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            rootLogger.fork("feedback").log(Logger.Level.WARN, "log export for feedback failed", e)
-            emptyList()
-        }
-        captureFeedbackReport(subject, message, attachments)
-    }
-}
-
 /** The "save as" dialog for a playlist backup; null when canceled. */
 private suspend fun pickSaveFile(suggestedName: String): File? {
     val title = getString(Res.string.playlist_menu_backup)
@@ -1955,5 +1871,3 @@ private fun Booting(content: @Composable () -> Unit) {
     ) { content() }
 }
 
-private const val FEEDBACK_LOG_NAME = "ymusic-log.txt.gz"
-private const val FEEDBACK_EXPORT_TIMEOUT_MS = 15_000L

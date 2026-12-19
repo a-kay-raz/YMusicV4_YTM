@@ -115,7 +115,11 @@ object AppSettings {
     val lastDiscoverTab = StringSetting("discover.lastTab", "")
 
     /** Keys no build reads any more; the app deletes them at start. */
-    val retiredKeys = listOf("app.lastSection", "app.lastDiscoverTab", "app.lastLibraryTab", "app.lastYtMusicTab")
+    val retiredKeys = listOf(
+        "app.lastSection", "app.lastDiscoverTab", "app.lastLibraryTab", "app.lastYtMusicTab",
+        // Telemetry is gone: purge its stored id and consents from older installs.
+        "telemetry.deviceId", "telemetry.crashReports", "telemetry.stats",
+    )
 
     /** The codes of the caption tracks last picked anywhere (Now Playing, download pickers), most recent first. */
     val recentTranslateLanguages = StringSetSetting("captions.recentTranslateLanguages")
@@ -149,17 +153,13 @@ object AppSettings {
      */
     val updateAutoDownloadFailed = StringSetting("update.autoDownloadFailed", "")
 
-    /** Anonymous stable device id — a random UUID minted on first launch by [anonymousDeviceId],
-     *  never derived from hardware identity. Empty = unseeded. */
-    val deviceId = StringSetting("telemetry.deviceId", "")
-
     /** The ymusic account's bearer token; empty = signed out. */
     val ymusicAccountToken = StringSetting("ymusicAccount.token", "")
 
     /** The account as the service last described it (JSON), shown until the next refresh answers. */
     val ymusicAccountCache = StringSetting("ymusicAccount.account", "")
 
-    /** A random UUID per install for the account service's sign-up limits; never [deviceId], which stays account-free. */
+    /** A random UUID per install for the account service's sign-up limits. */
     val ymusicAccountInstallId = StringSetting("ymusicAccount.installId", "")
 
     /** The ymix service's last answer to whether ymix is on; false until it first answers. */
@@ -195,18 +195,6 @@ object AppSettings {
      * Following the system is still one of the choices, just not the unset one.
      */
     val theme = StringSetting("app.theme", "dark")
-
-    /**
-     * Whether anonymous crash reports may be sent. Default OFF — reporting must never start before
-     * the user said yes in Settings.
-     */
-    val crashReports = BoolSetting("telemetry.crashReports", true)
-
-    /**
-     * Whether anonymous usage stats (app opens and the like) may be sent. Default OFF, same
-     * contract as [crashReports]: nothing is ever sent before the user said yes.
-     */
-    val stats = BoolSetting("telemetry.stats", true)
 
     /**
      * Enter picture-in-picture when the OS asks (Home / app switch) while Now Playing or
