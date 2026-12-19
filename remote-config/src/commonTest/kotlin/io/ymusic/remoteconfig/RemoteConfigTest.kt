@@ -49,7 +49,6 @@ private class FakeApi(private val now: () -> Long) : ApiService {
 
     override suspend fun closeDeviceLink(id: String) = throw UnsupportedOperationException()
 
-    override suspend fun getSkipSegments(videoId: String): List<SkipSegment> = throw UnsupportedOperationException()
 }
 
 class RemoteConfigTest {

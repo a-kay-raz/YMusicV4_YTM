@@ -170,6 +170,7 @@ import io.ymusic.ui.resources.playlist_menu_restore
 import io.ymusic.ui.resources.sound_volume
 import io.ymusic.ui.resources.ymusic_logo
 import io.ymusic.ui.showsPause
+import io.ymusic.ui.sponsorblock.DirectSponsorBlockApi
 import io.ymusic.ui.sponsorblock.SqliteSponsorBlockStore
 import io.ymusic.ui.sponsorblock.sponsorBlockJdbcDriver
 import io.ymusic.ui.startupFailedMessage
@@ -1136,6 +1137,7 @@ private suspend fun buildGraph(
         playHistory = openDatabase(File(dataDir, "play-history.db"), rootLogger.fork("data-dir")) {
             PlayHistoryStore(playHistoryJdbcDriver(it.absolutePath))
         },
+        sponsorBlockApi = DirectSponsorBlockApi(http.engine),
         sponsorBlockStore = openDatabase(File(dataDir, "sponsor-block.db"), rootLogger.fork("data-dir")) {
             SqliteSponsorBlockStore(sponsorBlockJdbcDriver(it.absolutePath))
         },

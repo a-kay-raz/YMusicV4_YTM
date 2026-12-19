@@ -21,7 +21,6 @@ import io.ymusic.settings.put
 import io.ymusic.ui.playhistory.PlayAgainRecorder
 import io.ymusic.ui.playhistory.PlayHistoryStore
 import io.ymusic.ui.sponsorblock.InMemorySponsorBlockStore
-import io.ymusic.ui.sponsorblock.ServiceSponsorBlockApi
 import io.ymusic.ui.sponsorblock.SponsorBlockApi
 import io.ymusic.ui.sponsorblock.SponsorBlockCoordinator
 import io.ymusic.ui.sponsorblock.SponsorBlockService
@@ -254,10 +253,10 @@ class AppGraph(
     /** The player cache, for its size limit and Settings' usage line; null hides the setting. */
     val playerCache: io.ymusic.ytmedia.cache.MediaCache? = null,
     /**
-     * SponsorBlock skip-segment fetch, over [api]; null (no service) skips nothing. Shells pass a
-     * SQLite [sponsorBlockStore] for cache + per-video whitelist.
+     * SponsorBlock skip-segment fetch; null skips nothing. Shells pass the direct public-API
+     * client and a SQLite [sponsorBlockStore] for cache + per-video whitelist.
      */
-    sponsorBlockApi: SponsorBlockApi? = api?.let(::ServiceSponsorBlockApi),
+    sponsorBlockApi: SponsorBlockApi? = null,
     sponsorBlockStore: SponsorBlockStore = InMemorySponsorBlockStore(),
     // Kept last so shells pass it as the trailing lambda.
     val playerSurface: @Composable (modifier: Modifier) -> Unit,

@@ -19,7 +19,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
 import okio.use
-import projectcommon.json.objects
 import projectcommon.json.string
 
 /**
@@ -92,15 +91,6 @@ class HttpApiService(
     override suspend fun closeDeviceLink(id: String) {
         exchange(request(linkUrl(id)).deleteWithoutBody().build()) { response ->
             if (!response.isSuccessful) throw HttpStatusException(response.code)
-        }
-    }
-
-    override suspend fun getSkipSegments(videoId: String): List<SkipSegment> {
-        val url = url().addPathSegment("v1").addPathSegment("sponsorblock").addPathSegment("segments")
-            .addQueryParameter("v", videoId).build()
-        return exchange(request(url).get().build()) { response ->
-            if (!response.isSuccessful) throw HttpStatusException(response.code)
-            JsonReader(response.body.asyncSource().buffer()).readObject().objects("segments").map(SkipSegment::from)
         }
     }
 

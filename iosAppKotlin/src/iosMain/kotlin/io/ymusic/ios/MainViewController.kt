@@ -49,6 +49,7 @@ import io.ymusic.ui.bundleConfig
 import io.ymusic.ui.ensureAppLanguage
 import io.ymusic.ui.playhistory.PlayHistoryStore
 import io.ymusic.ui.playhistory.playHistoryNativeDriver
+import io.ymusic.ui.sponsorblock.DirectSponsorBlockApi
 import io.ymusic.ui.sponsorblock.SqliteSponsorBlockStore
 import io.ymusic.ui.sponsorblock.sponsorBlockNativeDriver
 import io.ymusic.ui.startupFailedMessage
@@ -317,6 +318,7 @@ private suspend fun buildIosGraph(container: UIView): AppGraph {
         playerCache = playerCache,
         mediaStore = null,
         playHistory = PlayHistoryStore(playHistoryNativeDriver()),
+        sponsorBlockApi = DirectSponsorBlockApi(http.engine),
         sponsorBlockStore = SqliteSponsorBlockStore(sponsorBlockNativeDriver()),
         scanLibraryFolder = null,
         imageLoader = imageLoader,
