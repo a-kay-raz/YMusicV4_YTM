@@ -955,12 +955,10 @@ private fun AppRoot(
                 // Every screen that shows the drawer's Menu button (nothing pushed) takes the edge swipe.
                 .drawerEdgeGestureExclusion(!usesRail && !drawer.isOpen && !nowPlayingOpen && layers.isEmpty()),
         ) {
-            // The strip under the status bar is chrome too: it lifts with the app bar and rail beneath it.
+            // No paint under the status bar: the bar is transparent and the app background
+            // (the root Surface) shows through, scrolled or not.
             if (!desktopLayoutHole) {
-                Box(
-                    Modifier.fillMaxWidth().windowInsetsTopHeight(WindowInsets.safeDrawing)
-                        .background(chromeTone(scrollHost.scrolled)),
-                )
+                Box(Modifier.fillMaxWidth().windowInsetsTopHeight(WindowInsets.safeDrawing))
             }
             BoxWithConstraints(
                 Modifier.fillMaxSize().safeDrawingPadding(),

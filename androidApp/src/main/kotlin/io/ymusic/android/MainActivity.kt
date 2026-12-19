@@ -68,6 +68,7 @@ import io.ymusic.ui.IncomingLinks
 import io.ymusic.ui.LinkAction
 import io.ymusic.ui.YMusicTheme
 import io.ymusic.ui.designPaletteFor
+import io.ymusic.ui.isDarkTheme
 import io.ymusic.ui.rememberStartSection
 import io.ymusic.ui.resources.Res
 import io.ymusic.ui.resources.dialog_cancel
@@ -575,10 +576,18 @@ class MainActivity : FragmentActivity() {
             folderPicks.orphanWritable = savedInstanceState.getBoolean(STATE_FOLDER_PICK_WRITABLE)
         }
         AndroidInputMode.init(this)
-        // The app is light-only (commonUi LightScheme paints white behind the bars), so the bar
-        // icon color must not follow the SYSTEM dark-mode setting — that yields white-on-white.
-        val light = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
-        enableEdgeToEdge(statusBarStyle = light, navigationBarStyle = light)
+        // Bar icons follow the in-app theme (light/dark/AMOLED), not the system setting: dark
+        // icons on the dark ground vanish. Bars stay transparent over the app background;
+        // SyncSystemBars re-applies the appearance live when the theme changes in Settings.
+        val theme = PrefsSettingsStore.open(this).flow(AppSettings.theme).value
+        val systemDark = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+            Configuration.UI_MODE_NIGHT_YES
+        val style = if (isDarkTheme(theme, systemDark)) {
+            SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+        } else {
+            SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
+        }
+        enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
         // Compose paints its own surface; a window background under it is 1× overdraw on every pixel.
         window.setBackgroundDrawable(null)
         // Diagnosis-only instrumentation: the watchdog probes the main looper/choreographer/frame
