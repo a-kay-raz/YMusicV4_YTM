@@ -476,7 +476,6 @@
     <string name="update_blocked_not_deb">bản này không được cài từ gói .deb</string>
     <string name="update_blocked_no_pkexec">thiếu pkexec hoặc apt-get</string>
     <string name="update_failed">Cập nhật thất bại: %1$s</string>
-    <string name="update_official_site">Tải từ trang web chính thức</string>
     <string name="update_check">Kiểm tra cập nhật</string>
     <string name="update_checking">Đang kiểm tra cập nhật…</string>
     <string name="update_up_to_date">Bạn đang dùng phiên bản mới nhất</string>

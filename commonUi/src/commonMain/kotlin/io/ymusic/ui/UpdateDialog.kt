@@ -49,7 +49,6 @@ import io.ymusic.ui.resources.update_install_permission
 import io.ymusic.ui.resources.update_install_permission_allow
 import io.ymusic.ui.resources.update_installing
 import io.ymusic.ui.resources.update_manual_hint
-import io.ymusic.ui.resources.update_official_site
 import io.ymusic.ui.resources.update_ready
 import io.ymusic.ui.resources.update_up_to_date
 import io.ymusic.ui.resources.update_version
@@ -65,7 +64,7 @@ import projectcommon.error.NETWORK_CODE
  * download is invisible until then (it prompts only once ready), and "Download" joins it, retries
  * it, or starts it. A ready
  * installer turns the button into "Install now" however it was downloaded. A failure links the
- * official download site. Without the OS's install permission the user is asked to grant it; the
+ * release page for a browser download. Without the OS's install permission the user is asked to grant it; the
  * browser download is offered only once an installer has waited on that for a while.
  *
  * "Ask later" hides it for the rest of this run (the update itself stays offered: the drawer still
@@ -177,11 +176,11 @@ fun UpdateDialog(graph: AppGraph, recheck: Int = 0) {
             }
             if (requested && download is UpdateDownload.Failed) {
                 Text(updateFailureMessage(download.code), style = TextStyle(fontSize = 13.sp, color = DesignColors.InkSecondary))
-                openDownloadPage?.let { LinkText(stringResource(Res.string.update_official_site), it) }
+                openDownloadPage?.let { LinkText(stringResource(Res.string.update_download_in_browser), it) }
             }
             if (download is UpdateDownload.InstallFailed) {
                 Text(updateFailureMessage(download.code), style = TextStyle(fontSize = 13.sp, color = DesignColors.InkSecondary))
-                openDownloadPage?.let { LinkText(stringResource(Res.string.update_official_site), it) }
+                openDownloadPage?.let { LinkText(stringResource(Res.string.update_download_in_browser), it) }
             }
             if (blocked != null) {
                 Text(

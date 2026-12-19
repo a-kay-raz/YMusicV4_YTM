@@ -501,7 +501,6 @@
     <string name="update_blocked_not_deb">لم تُثبَّت هذه النسخة من حزمة ‎.deb</string>
     <string name="update_blocked_no_pkexec">pkexec أو apt-get غير موجود</string>
     <string name="update_failed">فشل التحديث: %1$s</string>
-    <string name="update_official_site">نزّله من الموقع الرسمي</string>
     <string name="update_check">التحقق من التحديثات</string>
     <string name="update_checking">جارٍ التحقق من التحديثات…</string>
     <string name="update_up_to_date">أنت تستخدم أحدث إصدار</string>

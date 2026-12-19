@@ -506,7 +506,6 @@
     <string name="update_blocked_not_deb">цю копію встановлено не з пакета .deb</string>
     <string name="update_blocked_no_pkexec">pkexec або apt-get відсутній</string>
     <string name="update_failed">Помилка оновлення: %1$s</string>
-    <string name="update_official_site">Завантажити з офіційного сайту</string>
     <string name="update_check">Перевірити оновлення</string>
     <string name="update_checking">Перевірка оновлень…</string>
     <string name="update_up_to_date">У вас найновіша версія</string>

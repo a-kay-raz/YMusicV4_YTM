@@ -508,7 +508,6 @@
     <string name="update_blocked_not_deb">this copy was not installed from the .deb package</string>
     <string name="update_blocked_no_pkexec">pkexec or apt-get is missing</string>
     <string name="update_failed">Update failed: %1$s</string>
-    <string name="update_official_site">Get it from the official website</string>
     <string name="update_check">Check for update</string>
     <string name="update_checking">Checking for update…</string>
     <string name="update_up_to_date">You’re on the latest version</string>

@@ -439,19 +439,17 @@ class YMusicApplication : Application() {
             logger = rootLogger,
             ioDispatcher = Dispatchers.IO,
         )
-        // In-app updates from the config's appUpdate.
+        // In-app updates from this fork's GitHub releases.
         val updates = AndroidAppUpdates(
             context = this,
             client = http.engine,
             currentVersionCode = BuildConfig.BASE_VERSION_CODE,
+            currentVersionName = BuildConfig.VERSION_NAME,
             scope = scope,
             logger = rootLogger,
             autoDownload = { settings.flow(AppSettings.autoDownloadUpdates).value },
             autoDownloadFailed = { settings.flow(AppSettings.updateAutoDownloadFailed).value },
             rememberAutoDownloadFailed = { settings.put(AppSettings.updateAutoDownloadFailed, it) },
-            freshConfig = { remoteConfig.awaitFresh(timeoutMs = 3_000L) },
-            downloadSite = { remoteConfig.config.value.features.downloadPageUrl },
-            configUpdates = remoteConfig.appUpdate,
         )
         updates.pruneDownloads()
         return SharedServices(http, cookies, settings, engines, cacheStore, mediaStore, playerJs, imageLoader, updates, api, remoteConfig, runningBundles)

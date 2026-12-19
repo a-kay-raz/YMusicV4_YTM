@@ -11,8 +11,8 @@ import android.os.Build
 import android.provider.Settings
 import io.ymusic.remoteconfig.AppUpdate
 import io.ymusic.remoteconfig.DownloadMismatchException
-import io.ymusic.remoteconfig.RemoteConfigData
 import io.ymusic.remoteconfig.downloadResumable
+import io.ymusic.remoteconfig.fetchGithubUpdate
 import io.ymusic.ui.AppUpdateStatus
 import io.ymusic.ui.AppUpdates
 import io.ymusic.ui.UpdateCheck
@@ -51,14 +51,14 @@ import projectcommon.error.errorCode
 import java.io.File
 
 /**
- * Updates the app from the config service's `appUpdate`: download the APK, check it against the
- * entry's size and sha256, hand it to [PackageInstaller]. The entry needs no signature of ours —
- * the session is pinned to our package, and Android installs an update only when it is signed with
- * the installed app's certificate and has a higher versionCode.
+ * Updates the app from this fork's GitHub releases: download the arm64 APK, check it against the
+ * asset's published size and sha256, hand it to [PackageInstaller]. The session is pinned to our
+ * package, and Android installs an update only when it is signed with the installed app's
+ * certificate and has a higher versionCode; the system install prompt always shows.
  *
- * [configUpdates] is the one source of truth: [status] is derived from the release it offers now,
- * and every download belongs to one release (versionCode + sha256) — a config that moves on cancels
- * it, and nothing it writes afterwards reaches the dialog.
+ * [offer] is the one source of truth: [status] is derived from the release it holds now, and
+ * every download belongs to one release (versionCode + sha256) — a newer release replacing it
+ * cancels the old download, and nothing it writes afterwards reaches the dialog.
  *
  * A download or install the user asks for first needs the OS's install permission ("Install unknown
  * apps"); without it the user grants it ([allowInstall], continued in [onResume]), or takes the
@@ -69,6 +69,7 @@ class AndroidAppUpdates(
     private val context: Context,
     private val client: KmpHttpClient,
     private val currentVersionCode: Int,
+    private val currentVersionName: String,
     private val scope: CoroutineScope,
     private val logger: Logger?,
     /** Download as soon as an update is offered, without asking. Mirrors the user's setting. */
@@ -76,15 +77,9 @@ class AndroidAppUpdates(
     /** The sha256 of the release whose automatic download failed ("" for none), and its setter. */
     private val autoDownloadFailed: () -> String,
     private val rememberAutoDownloadFailed: suspend (sha256: String) -> Unit,
-    /** A freshly fetched config; null when none arrives in time. */
-    private val freshConfig: suspend () -> RemoteConfigData?,
-    /** The config's official download site, if it names one. */
-    private val downloadSite: () -> String?,
-    /** The config's update entry, every time the config changes. */
-    configUpdates: Flow<AppUpdate?>,
 ) : AppUpdates {
 
-    /** The newer release the config offers now; null when there is none. */
+    /** The newer release the last check offered; null when there is none. */
     private val offer = MutableStateFlow<AppUpdate?>(null)
 
     private class Tracked(val release: String, val download: UpdateDownload)
@@ -95,7 +90,7 @@ class AndroidAppUpdates(
 
     private class Following(val release: String, val scope: CoroutineScope)
 
-    /** The offered release's scope: downloads run in it and die with it when the config moves on. */
+    /** The offered release's scope: downloads run in it and die with it when a newer release replaces it. */
     @Volatile private var following: Following? = null
 
     override val status: StateFlow<AppUpdateStatus> = combine(offer, tracked) { update, tracked ->
@@ -122,12 +117,21 @@ class AndroidAppUpdates(
         notes = update.notes,
         changelogUrl = update.changelogUrl,
         installInApp = update.installInApp,
-        downloadPage = update.downloadPage ?: downloadSite() ?: update.url,
+        downloadPage = update.downloadPage ?: update.url,
         download = download,
     )
 
     init {
-        scope.launch { configUpdates.collect(::accept) }
+        // One check per cold start; the manual "Check for update" asks again on demand.
+        scope.launch {
+            try {
+                accept(fetchGithubUpdate(client, currentVersionName))
+            } catch (cancel: CancellationException) {
+                throw cancel
+            } catch (error: Exception) {
+                log?.log(Logger.Level.WARN, "update check failed", error)
+            }
+        }
         scope.launch {
             offer.map { it?.release }.distinctUntilChanged().collectLatest { release ->
                 if (release != null) follow(release)
@@ -136,7 +140,7 @@ class AndroidAppUpdates(
     }
 
     private fun accept(update: AppUpdate?) {
-        offer.value = update?.takeIf { it.versionCode > currentVersionCode }
+        offer.value = update
     }
 
     /** While [release] is offered: show whether it is already downloaded, then fetch it automatically
@@ -182,7 +186,7 @@ class AndroidAppUpdates(
 
     /**
      * Fetch [update]. A failure deletes the partial file: the next attempt starts fresh. A cancelled
-     * one (the config moved on) keeps it, to resume if the release comes back. An automatic download
+     * one (a newer release replaced it) keeps it, to resume if the release comes back. An automatic download
      * that fails is remembered and the release offered the normal way — no error for something the
      * user never asked for; one the user started reports Failed.
      */
@@ -347,7 +351,7 @@ class AndroidAppUpdates(
     private fun isStorageFull(error: Exception): Boolean =
         error is java.io.IOException && error.message?.contains("not enough space", ignoreCase = true) == true
 
-    /** Device state the app can't change; the official-site link the dialog offers is the way out. */
+    /** Device state the app can't change; the release-page link the dialog offers is the way out. */
     private fun isDeviceInstallBlock(error: Exception): Boolean = when (error) {
         // Installed on adopted/SD storage the session can't move: "Cannot automatically move … to internal storage".
         is java.io.IOException -> error.message?.startsWith("Cannot automatically move") == true
@@ -384,7 +388,14 @@ class AndroidAppUpdates(
     }
 
     override suspend fun checkNow(): UpdateCheck {
-        accept((freshConfig() ?: return UpdateCheck.Failed).appUpdate)
+        try {
+            accept(fetchGithubUpdate(client, currentVersionName))
+        } catch (cancel: CancellationException) {
+            throw cancel
+        } catch (error: Exception) {
+            log?.log(Logger.Level.WARN, "update check failed", error)
+            return UpdateCheck.Failed
+        }
         return if (offer.value == null) UpdateCheck.UpToDate else UpdateCheck.Found
     }
 
