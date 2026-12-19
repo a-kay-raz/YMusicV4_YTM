@@ -1,6 +1,7 @@
 package io.ymusic.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,11 +15,13 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** One Settings group: an accent header over a rounded card holding its rows. */
+/** One Settings group: an accent header over a bordered rounded box holding its rows. The border
+ *  keeps the box visible where the card fill matches the ground (AMOLED pure black). */
 @Composable
 internal fun SettingsSection(title: StringResource, content: @Composable ColumnScope.() -> Unit) {
     Text(
@@ -36,7 +39,8 @@ internal fun SettingsSection(title: StringResource, content: @Composable ColumnS
             .fillMaxWidth()
             .padding(horizontal = DesignSpacing.SettingsCardInset)
             .clip(RoundedCornerShape(DesignSpacing.SettingsCardCorner))
-            .background(DesignColors.SettingsCard),
+            .background(DesignColors.SettingsCard)
+            .border(1.dp, DesignColors.Outline, RoundedCornerShape(DesignSpacing.SettingsCardCorner)),
         content = content,
     )
 }
