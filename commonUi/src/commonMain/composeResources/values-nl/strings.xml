@@ -255,9 +255,6 @@
     <string name="settings_theme_dark">Donker</string>
     <string name="settings_theme_amoled">Zwart (AMOLED)</string>
     <string name="settings_accent_color">Accentkleur</string>
-    <string name="settings_licenses">Opensourcelicenties</string>
-    <string name="settings_terms">Voorwaarden &amp; privacy</string>
-    <string name="settings_licenses_intro">YMusic is open source onder de GNU GPL v3.0. Het bevat deze componenten:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">Doorgaan</string>
@@ -383,8 +380,6 @@
     <string name="account_library_empty">Je bibliotheek is leeg</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">Updates automatisch downloaden</string>
-    <string name="settings_auto_update_hint">Nieuwe versies op de achtergrond ophalen en installeren bij de volgende start.</string>
     <string name="settings_enable_pip">Scherm-in-scherm</string>
     <string name="settings_enable_pip_hint">Als je een video bekijkt in Speelt nu of op volledig scherm, ga je verder in een klein venster wanneer je de app verlaat. Anders schakelt de video naar alleen audio tot je terugkomt.</string>
     <string name="settings_audio_focus">Audiofocus</string>

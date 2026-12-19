@@ -250,9 +250,6 @@
     <string name="settings_theme_dark">Gelap</string>
     <string name="settings_theme_amoled">Hitam (AMOLED)</string>
     <string name="settings_accent_color">Warna aksen</string>
-    <string name="settings_licenses">Lisensi open source</string>
-    <string name="settings_terms">Ketentuan &amp; privasi</string>
-    <string name="settings_licenses_intro">YMusic adalah open source di bawah GNU GPL v3.0. Aplikasi ini menyertakan komponen berikut:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">Lanjutkan</string>
@@ -378,8 +375,6 @@
     <string name="account_library_empty">Perpustakaan Anda kosong</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">Unduh pembaruan secara otomatis</string>
-    <string name="settings_auto_update_hint">Ambil versi baru di latar belakang dan pasang saat aplikasi dibuka berikutnya.</string>
     <string name="settings_enable_pip">Picture-in-picture</string>
     <string name="settings_enable_pip_hint">Saat menonton video di layar Sedang diputar atau layar penuh, lanjutkan di jendela kecil jika Anda keluar dari aplikasi. Jika tidak, video beralih ke audio saja sampai Anda kembali.</string>
     <string name="settings_audio_focus">Fokus audio</string>

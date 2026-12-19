@@ -250,9 +250,6 @@
     <string name="settings_theme_dark">다크</string>
     <string name="settings_theme_amoled">블랙(AMOLED)</string>
     <string name="settings_accent_color">강조 색상</string>
-    <string name="settings_licenses">오픈소스 라이선스</string>
-    <string name="settings_terms">약관 및 개인정보</string>
-    <string name="settings_licenses_intro">YMusic은 GNU GPL v3.0에 따른 오픈소스입니다. 다음 구성요소가 포함되어 있습니다.</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">계속</string>
@@ -378,8 +375,6 @@
     <string name="account_library_empty">보관함이 비어 있습니다</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">업데이트 자동 다운로드</string>
-    <string name="settings_auto_update_hint">새 버전을 백그라운드에서 받아 다음 실행 시 설치합니다.</string>
     <string name="settings_enable_pip">PIP 모드</string>
     <string name="settings_enable_pip_hint">재생 화면이나 전체 화면에서 동영상을 보다가 앱을 나가면 작은 창에서 계속 재생합니다. 끄면 돌아올 때까지 오디오 전용으로 전환됩니다.</string>
     <string name="settings_audio_focus">오디오 포커스</string>

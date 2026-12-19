@@ -255,9 +255,6 @@
     <string name="settings_theme_dark">Koyu</string>
     <string name="settings_theme_amoled">Siyah (AMOLED)</string>
     <string name="settings_accent_color">Vurgu rengi</string>
-    <string name="settings_licenses">Açık kaynak lisansları</string>
-    <string name="settings_terms">Koşullar ve gizlilik</string>
-    <string name="settings_licenses_intro">YMusic, GNU GPL v3.0 kapsamında açık kaynaklıdır. Şu bileşenleri içerir:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">Devam</string>
@@ -383,8 +380,6 @@
     <string name="account_library_empty">Kitaplığınız boş</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">Güncellemeleri otomatik indir</string>
-    <string name="settings_auto_update_hint">Yeni sürümleri arka planda indirir ve bir sonraki açılışta yükler.</string>
     <string name="settings_enable_pip">Pencere içinde pencere</string>
     <string name="settings_enable_pip_hint">Şimdi Çalıyor'da veya tam ekranda video izlerken uygulamadan çıkarsanız küçük bir pencerede devam eder. Aksi halde video, siz dönene kadar yalnızca sese geçer.</string>
     <string name="settings_audio_focus">Ses odağı</string>

@@ -265,9 +265,6 @@
     <string name="settings_theme_dark">Ciemny</string>
     <string name="settings_theme_amoled">Czarny (AMOLED)</string>
     <string name="settings_accent_color">Kolor akcentu</string>
-    <string name="settings_licenses">Licencje open source</string>
-    <string name="settings_terms">Warunki i prywatność</string>
-    <string name="settings_licenses_intro">YMusic jest oprogramowaniem open source na licencji GNU GPL v3.0. Zawiera następujące komponenty:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">Kontynuuj</string>
@@ -393,8 +390,6 @@
     <string name="account_library_empty">Twoja biblioteka jest pusta</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">Pobieraj aktualizacje automatycznie</string>
-    <string name="settings_auto_update_hint">Pobieraj nowe wersje w tle i instaluj je przy następnym uruchomieniu.</string>
     <string name="settings_enable_pip">Obraz w obrazie</string>
     <string name="settings_enable_pip_hint">Podczas oglądania filmu w Teraz odtwarzane lub na pełnym ekranie kontynuuj w małym oknie po wyjściu z aplikacji. W przeciwnym razie film przełączy się na tylko dźwięk do czasu powrotu.</string>
     <string name="settings_audio_focus">Fokus audio</string>

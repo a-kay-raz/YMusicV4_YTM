@@ -260,9 +260,6 @@
     <string name="settings_theme_dark">Întunecată</string>
     <string name="settings_theme_amoled">Negru (AMOLED)</string>
     <string name="settings_accent_color">Culoare de accent</string>
-    <string name="settings_licenses">Licențe open source</string>
-    <string name="settings_terms">Termeni și confidențialitate</string>
-    <string name="settings_licenses_intro">YMusic este open source sub licența GNU GPL v3.0. Include aceste componente:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">Continuă</string>
@@ -388,8 +385,6 @@
     <string name="account_library_empty">Biblioteca ta este goală</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">Descarcă automat actualizările</string>
-    <string name="settings_auto_update_hint">Descarcă versiunile noi în fundal și instalează-le la următoarea pornire.</string>
     <string name="settings_enable_pip">Picture-in-picture</string>
     <string name="settings_enable_pip_hint">Când urmărești un videoclip în Se redă acum sau pe ecran complet, continuă într-o fereastră mică dacă părăsești aplicația. Altfel, videoclipul trece la doar audio până revii.</string>
     <string name="settings_audio_focus">Focus audio</string>

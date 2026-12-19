@@ -255,9 +255,6 @@
     <string name="settings_theme_dark">Madilim</string>
     <string name="settings_theme_amoled">Itim (AMOLED)</string>
     <string name="settings_accent_color">Kulay ng accent</string>
-    <string name="settings_licenses">Mga open source na lisensya</string>
-    <string name="settings_terms">Mga tuntunin at privacy</string>
-    <string name="settings_licenses_intro">Open source ang YMusic sa ilalim ng GNU GPL v3.0. Kasama rito ang mga component na ito:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">Magpatuloy</string>
@@ -383,8 +380,6 @@
     <string name="account_library_empty">Walang laman ang iyong library</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">Awtomatikong i-download ang mga update</string>
-    <string name="settings_auto_update_hint">Kunin ang mga bagong bersyon sa background at i-install ang mga ito sa susunod na pagbukas.</string>
     <string name="settings_enable_pip">Picture in picture</string>
     <string name="settings_enable_pip_hint">Kapag nanonood ng video sa Now Playing o full screen, magpatuloy sa maliit na window kung aalis ka sa app. Kung hindi, magiging audio lang ang video hanggang sa bumalik ka.</string>
     <string name="settings_audio_focus">Audio focus</string>

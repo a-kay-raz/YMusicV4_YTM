@@ -255,9 +255,6 @@
     <string name="settings_theme_dark">Meusi</string>
     <string name="settings_theme_amoled">Nyeusi (AMOLED)</string>
     <string name="settings_accent_color">Rangi ya msisitizo</string>
-    <string name="settings_licenses">Leseni za programu huria</string>
-    <string name="settings_terms">Masharti na faragha</string>
-    <string name="settings_licenses_intro">YMusic ni programu huria chini ya GNU GPL v3.0. Inajumuisha vipengele hivi:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">Endelea</string>
@@ -383,8 +380,6 @@
     <string name="account_library_empty">Maktaba yako ni tupu</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">Pakua masasisho kiotomatiki</string>
-    <string name="settings_auto_update_hint">Pata matoleo mapya chinichini na uyasakinishe programu itakapofunguliwa tena.</string>
     <string name="settings_enable_pip">Picha ndani ya picha</string>
     <string name="settings_enable_pip_hint">Unapotazama video kwenye Inayocheza Sasa au skrini nzima, endelea kwenye dirisha dogo ukiondoka kwenye programu. Vinginevyo video itabadilika kuwa sauti pekee hadi utakaporudi.</string>
     <string name="settings_audio_focus">Mwelekeo wa sauti</string>

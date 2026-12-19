@@ -31,7 +31,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -52,17 +51,12 @@ import io.ymusic.ui.resources.dialog_cancel
 import io.ymusic.ui.resources.settings_audio_focus
 import io.ymusic.ui.resources.settings_audio_focus_apps
 import io.ymusic.ui.resources.settings_audio_focus_calls
-import io.ymusic.ui.resources.settings_auto_update
-import io.ymusic.ui.resources.settings_auto_update_hint
-import io.ymusic.ui.resources.settings_changelog
 import io.ymusic.ui.resources.settings_content_locale_hint
 import io.ymusic.ui.resources.settings_content_region
 import io.ymusic.ui.resources.settings_enable_pip
 import io.ymusic.ui.resources.settings_enable_pip_hint
 import io.ymusic.ui.resources.settings_eq_hint
 import io.ymusic.ui.resources.settings_language
-import io.ymusic.ui.resources.settings_licenses
-import io.ymusic.ui.resources.settings_licenses_intro
 import io.ymusic.ui.resources.settings_section_about
 import io.ymusic.ui.resources.settings_section_appearance
 import io.ymusic.ui.resources.settings_section_content
@@ -70,13 +64,11 @@ import io.ymusic.ui.resources.settings_section_devices
 import io.ymusic.ui.resources.settings_section_downloads
 import io.ymusic.ui.resources.settings_section_playback
 import io.ymusic.ui.resources.settings_section_ymix
-import io.ymusic.ui.resources.settings_source_code
 import io.ymusic.ui.resources.settings_speed_hint
 import io.ymusic.ui.resources.settings_sponsor_block
 import io.ymusic.ui.resources.settings_sponsor_block_hint
 import io.ymusic.ui.resources.settings_stable_volume
 import io.ymusic.ui.resources.settings_stable_volume_hint
-import io.ymusic.ui.resources.settings_terms
 import io.ymusic.ui.resources.settings_theme
 import io.ymusic.ui.resources.settings_theme_amoled
 import io.ymusic.ui.resources.settings_theme_dark
@@ -91,7 +83,6 @@ import io.ymusic.ui.resources.sound_speed
 import kmpcommon.log.Logger
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -206,16 +197,6 @@ fun SettingsScreen(graph: AppGraph, signedIn: Boolean = false, onLogin: () -> Un
         }
         SettingsSection(Res.string.settings_section_about) {
             VersionsRow(graph)
-            // Download updates in the background (on by default); installing still waits for a tap.
-            if (graph.updates != null) {
-                ToggleRow(graph, AppSettings.autoDownloadUpdates, Res.string.settings_auto_update, Res.string.settings_auto_update_hint)
-            }
-            val config by remember(graph) { graph.remoteConfig ?: emptyFlow() }.collectAsStateWithLifecycle(initialValue = null)
-            config?.features?.changelogUrl?.let { LinkRow(Res.string.settings_changelog, it) }
-            val links = AppLinks(config)
-            LinkRow(Res.string.settings_source_code, links.sourceCode)
-            LinkRow(Res.string.settings_terms, links.terms)
-            LicensesRow()
         }
     }
 }
@@ -318,19 +299,6 @@ private fun AudioFocusRow(graph: AppGraph) {
     }
 }
 
-@Composable
-private fun LinkRow(label: StringResource, url: String) {
-    val uriHandler = LocalUriHandler.current
-    Text(
-        stringResource(label),
-        style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = DesignColors.Ink),
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { uriHandler.openUri(url) }
-            .padding(horizontal = DesignSpacing.SettingsRowHorizontal, vertical = DesignSpacing.SettingsRowVertical),
-    )
-}
-
 /** Informational only: the app build and the JS bundle revisions in effect ("—" until a bundle has run). */
 @Composable
 private fun VersionsRow(graph: AppGraph) {
@@ -359,70 +327,6 @@ private fun VersionsRow(graph: AppGraph) {
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(top = DesignSpacing.Space2),
         )
-    }
-}
-
-/** Settings → Open source licenses: the shipped third-party components ([OssComponents]) in the
- *  ElevatedBarDialog idiom (see [LocalePickerDialog]). */
-@Composable
-private fun LicensesRow() {
-    var open by remember { mutableStateOf(false) }
-    Text(
-        stringResource(Res.string.settings_licenses),
-        style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = DesignColors.Ink),
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { open = true }
-            .padding(horizontal = DesignSpacing.SettingsRowHorizontal, vertical = DesignSpacing.SettingsRowVertical),
-    )
-    if (open) {
-        val listState = rememberLazyListState()
-        val uriHandler = LocalUriHandler.current
-        ElevatedBarDialog(
-            title = stringResource(Res.string.settings_licenses),
-            onDismiss = { open = false },
-            canScrollBackward = listState.canScrollBackward,
-            canScrollForward = listState.canScrollForward,
-            buttons = { DialogSecondaryButton(stringResource(Res.string.dialog_cancel)) { open = false } },
-        ) {
-            LazyColumn(state = listState, modifier = Modifier.fillMaxWidth()) {
-                item("intro") {
-                    Text(
-                        stringResource(Res.string.settings_licenses_intro),
-                        style = TextStyle(fontSize = 12.sp, color = DesignColors.InkSecondary),
-                        modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
-                    )
-                }
-                items(OssComponents, key = { it.name }) { c ->
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .clickable { uriHandler.openUri(c.url) }
-                            .padding(horizontal = 24.dp, vertical = 8.dp),
-                        horizontalArrangement = Arrangement.spacedBy(16.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(Modifier.weight(1f)) {
-                            Text(
-                                c.name,
-                                style = TextStyle(fontSize = 13.sp, color = DesignColors.Ink),
-                            )
-                            c.scope?.let {
-                                Text(
-                                    it,
-                                    style = TextStyle(fontSize = 11.sp, color = DesignColors.InkMuted),
-                                    modifier = Modifier.padding(top = DesignSpacing.Space2),
-                                )
-                            }
-                        }
-                        Text(
-                            c.license,
-                            style = TextStyle(fontSize = 12.sp, color = DesignColors.InkSecondary),
-                        )
-                    }
-                }
-            }
-        }
     }
 }
 

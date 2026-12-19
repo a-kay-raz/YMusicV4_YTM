@@ -260,9 +260,6 @@
     <string name="settings_theme_dark">כהה</string>
     <string name="settings_theme_amoled">שחור (AMOLED)</string>
     <string name="settings_accent_color">צבע הדגשה</string>
-    <string name="settings_licenses">רישיונות קוד פתוח</string>
-    <string name="settings_terms">תנאים ופרטיות</string>
-    <string name="settings_licenses_intro">YMusic היא תוכנת קוד פתוח ברישיון GNU GPL v3.0. היא כוללת את הרכיבים הבאים:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">המשך</string>
@@ -388,8 +385,6 @@
     <string name="account_library_empty">הספרייה שלך ריקה</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">הורדת עדכונים אוטומטית</string>
-    <string name="settings_auto_update_hint">הורדת גרסאות חדשות ברקע והתקנתן בהפעלה הבאה.</string>
     <string name="settings_enable_pip">תמונה בתוך תמונה</string>
     <string name="settings_enable_pip_hint">כשצופים בסרטון במסך המתנגן כעת או במסך מלא, הצפייה תמשיך בחלון קטן אם יוצאים מהאפליקציה. אחרת הסרטון עובר לאודיו בלבד עד שתחזור.</string>
     <string name="settings_audio_focus">מיקוד שמע</string>

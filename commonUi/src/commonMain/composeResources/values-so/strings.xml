@@ -255,9 +255,6 @@
     <string name="settings_theme_dark">Madow</string>
     <string name="settings_theme_amoled">Madow (AMOLED)</string>
     <string name="settings_accent_color">Midabka xoojinta</string>
-    <string name="settings_licenses">Laysinada tixraaca furan</string>
-    <string name="settings_terms">Shuruudaha &amp; asturnaanta</string>
-    <string name="settings_licenses_intro">YMusic waa tixraac furan oo hoos yimaada GNU GPL v3.0. Wuxuu ka kooban yahay qaybahan:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">Sii wad</string>
@@ -383,8 +380,6 @@
     <string name="account_library_empty">Boggaagu waa madhan yahay</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">Si iskeed ah u daji cusboonaysiinta</string>
-    <string name="settings_auto_update_hint">Gadaal kaga soo daji noocyada cusub oo ku shub marka xigta ee la furo.</string>
     <string name="settings_enable_pip">Sawir-ku-dhex-sawir</string>
     <string name="settings_enable_pip_hint">Markaad muuqaal ku daawanayso La daarayo ama shaashad buuxda, ku sii wad daaqad yar haddii aad ka baxdo app-ka. Haddii kale muuqaalku wuxuu u beddelmaa cod kaliya ilaa aad soo noqoto.</string>
     <string name="settings_audio_focus">Diiradda codka</string>

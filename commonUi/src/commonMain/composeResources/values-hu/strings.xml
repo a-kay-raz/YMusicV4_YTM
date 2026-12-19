@@ -255,9 +255,6 @@
     <string name="settings_theme_dark">Sötét</string>
     <string name="settings_theme_amoled">Fekete (AMOLED)</string>
     <string name="settings_accent_color">Kiemelőszín</string>
-    <string name="settings_licenses">Nyílt forráskódú licencek</string>
-    <string name="settings_terms">Feltételek és adatvédelem</string>
-    <string name="settings_licenses_intro">A YMusic nyílt forráskódú, GNU GPL v3.0 licenc alatt. A következő összetevőket tartalmazza:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">Folytatás</string>
@@ -383,8 +380,6 @@
     <string name="account_library_empty">A könyvtárad üres</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">Frissítések automatikus letöltése</string>
-    <string name="settings_auto_update_hint">Az új verziók letöltése a háttérben és telepítése a következő indításkor.</string>
     <string name="settings_enable_pip">Kép a képben</string>
     <string name="settings_enable_pip_hint">Ha a Most szól képernyőn vagy teljes képernyőn nézel videót, kis ablakban folytatódik, amikor elhagyod az alkalmazást. Ellenkező esetben a videó csak hangra vált, amíg vissza nem térsz.</string>
     <string name="settings_audio_focus">Hangfókusz</string>

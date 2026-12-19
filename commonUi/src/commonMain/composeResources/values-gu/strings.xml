@@ -255,9 +255,6 @@
     <string name="settings_theme_dark">ડાર્ક</string>
     <string name="settings_theme_amoled">કાળો (AMOLED)</string>
     <string name="settings_accent_color">એક્સેન્ટ રંગ</string>
-    <string name="settings_licenses">ઓપન સોર્સ લાઇસન્સ</string>
-    <string name="settings_terms">શરતો અને ગોપનીયતા</string>
-    <string name="settings_licenses_intro">YMusic GNU GPL v3.0 હેઠળ ઓપન સોર્સ છે. તેમાં આ ઘટકો શામેલ છે:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">ચાલુ રાખો</string>
@@ -383,8 +380,6 @@
     <string name="account_library_empty">તમારી લાઇબ્રેરી ખાલી છે</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">અપડેટ આપમેળે ડાઉનલોડ કરો</string>
-    <string name="settings_auto_update_hint">બૅકગ્રાઉન્ડમાં નવા સંસ્કરણો મેળવો અને આગલી શરૂઆતે ઇન્સ્ટોલ કરો.</string>
     <string name="settings_enable_pip">પિક્ચર-ઇન-પિક્ચર</string>
     <string name="settings_enable_pip_hint">Now Playing અથવા પૂર્ણ સ્ક્રીનમાં વીડિયો જોતી વખતે ઍપ છોડો તો નાની વિન્ડોમાં ચાલુ રાખો. નહીં તો તમે પાછા આવો ત્યાં સુધી વીડિયો ફક્ત ઑડિયોમાં બદલાઈ જશે.</string>
     <string name="settings_audio_focus">ઑડિયો ફોકસ</string>

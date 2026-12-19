@@ -255,9 +255,6 @@
     <string name="settings_theme_dark">Темна</string>
     <string name="settings_theme_amoled">Црна (AMOLED)</string>
     <string name="settings_accent_color">Боја на акцент</string>
-    <string name="settings_licenses">Лиценци за отворен код</string>
-    <string name="settings_terms">Услови и приватност</string>
-    <string name="settings_licenses_intro">YMusic е со отворен код под лиценцата GNU GPL v3.0. Ги вклучува следниве компоненти:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">Продолжи</string>
@@ -383,8 +380,6 @@
     <string name="account_library_empty">Вашата библиотека е празна</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">Автоматски преземај ажурирања</string>
-    <string name="settings_auto_update_hint">Преземај нови верзии во позадина и инсталирај ги при следното стартување.</string>
     <string name="settings_enable_pip">Слика во слика</string>
     <string name="settings_enable_pip_hint">Кога гледате видео во „Сега се пушта“ или на цел екран, продолжува во мал прозорец ако ја напуштите апликацијата. Инаку видеото преминува на само аудио додека не се вратите.</string>
     <string name="settings_audio_focus">Аудио фокус</string>

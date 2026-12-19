@@ -250,9 +250,6 @@
     <string name="settings_theme_dark">มืด</string>
     <string name="settings_theme_amoled">ดำ (AMOLED)</string>
     <string name="settings_accent_color">สีเน้น</string>
-    <string name="settings_licenses">ใบอนุญาตโอเพนซอร์ส</string>
-    <string name="settings_terms">ข้อกำหนดและความเป็นส่วนตัว</string>
-    <string name="settings_licenses_intro">YMusic เป็นโอเพนซอร์สภายใต้ GNU GPL v3.0 และมีส่วนประกอบต่อไปนี้:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">ดำเนินการต่อ</string>
@@ -378,8 +375,6 @@
     <string name="account_library_empty">คลังเพลงของคุณว่างเปล่า</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">ดาวน์โหลดอัปเดตโดยอัตโนมัติ</string>
-    <string name="settings_auto_update_hint">ดึงเวอร์ชันใหม่ในเบื้องหลังและติดตั้งเมื่อเปิดแอปครั้งถัดไป</string>
     <string name="settings_enable_pip">การแสดงภาพซ้อนภาพ</string>
     <string name="settings_enable_pip_hint">เมื่อดูวิดีโอในหน้ากำลังเล่นหรือเต็มหน้าจอ จะเล่นต่อในหน้าต่างขนาดเล็กหากคุณออกจากแอป หากปิดไว้ วิดีโอจะเปลี่ยนเป็นเสียงเท่านั้นจนกว่าคุณจะกลับมา</string>
     <string name="settings_audio_focus">โฟกัสเสียง</string>

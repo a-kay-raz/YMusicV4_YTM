@@ -255,9 +255,6 @@
     <string name="settings_theme_dark">Dunkel</string>
     <string name="settings_theme_amoled">Schwarz (AMOLED)</string>
     <string name="settings_accent_color">Akzentfarbe</string>
-    <string name="settings_licenses">Open-Source-Lizenzen</string>
-    <string name="settings_terms">Nutzungsbedingungen &amp; Datenschutz</string>
-    <string name="settings_licenses_intro">YMusic ist Open Source unter der GNU GPL v3.0. Es enthält diese Komponenten:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">Weiter</string>
@@ -383,8 +380,6 @@
     <string name="account_library_empty">Deine Mediathek ist leer</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">Updates automatisch herunterladen</string>
-    <string name="settings_auto_update_hint">Neue Versionen im Hintergrund laden und beim nächsten Start installieren.</string>
     <string name="settings_enable_pip">Bild-im-Bild</string>
     <string name="settings_enable_pip_hint">Wenn du ein Video in „Aktuelle Wiedergabe“ oder im Vollbild ansiehst, läuft es beim Verlassen der App in einem kleinen Fenster weiter. Andernfalls wechselt es zu Nur Audio, bis du zurückkehrst.</string>
     <string name="settings_audio_focus">Audiofokus</string>

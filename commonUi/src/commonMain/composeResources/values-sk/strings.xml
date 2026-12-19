@@ -265,9 +265,6 @@
     <string name="settings_theme_dark">Tmavý</string>
     <string name="settings_theme_amoled">Čierny (AMOLED)</string>
     <string name="settings_accent_color">Farba zvýraznenia</string>
-    <string name="settings_licenses">Licencie open source</string>
-    <string name="settings_terms">Podmienky a súkromie</string>
-    <string name="settings_licenses_intro">YMusic je open source pod licenciou GNU GPL v3.0. Obsahuje tieto komponenty:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">Pokračovať</string>
@@ -393,8 +390,6 @@
     <string name="account_library_empty">Vaša knižnica je prázdna</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">Sťahovať aktualizácie automaticky</string>
-    <string name="settings_auto_update_hint">Sťahovať nové verzie na pozadí a nainštalovať ich pri ďalšom spustení.</string>
     <string name="settings_enable_pip">Obraz v obraze</string>
     <string name="settings_enable_pip_hint">Pri pozeraní videa v Práve hrá alebo na celej obrazovke pokračovať v malom okne, keď aplikáciu opustíte. Inak sa video do vášho návratu prepne len na zvuk.</string>
     <string name="settings_audio_focus">Zvukový fokus</string>

@@ -255,9 +255,6 @@
     <string name="settings_theme_dark">تیره</string>
     <string name="settings_theme_amoled">سیاه (AMOLED)</string>
     <string name="settings_accent_color">رنگ تأکیدی</string>
-    <string name="settings_licenses">مجوزهای متن‌باز</string>
-    <string name="settings_terms">شرایط و حریم خصوصی</string>
-    <string name="settings_licenses_intro">YMusic متن‌باز و تحت مجوز GNU GPL v3.0 است. این برنامه شامل این اجزا است:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">ادامه</string>
@@ -383,8 +380,6 @@
     <string name="account_library_empty">کتابخانه شما خالی است</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">دانلود خودکار به‌روزرسانی‌ها</string>
-    <string name="settings_auto_update_hint">نسخه‌های جدید در پس‌زمینه دریافت و در اجرای بعدی نصب می‌شوند.</string>
     <string name="settings_enable_pip">تصویر در تصویر</string>
     <string name="settings_enable_pip_hint">هنگام تماشای ویدیو در صفحه پخش یا تمام‌صفحه، اگر از برنامه خارج شوید پخش در یک پنجره کوچک ادامه می‌یابد. در غیر این صورت تا بازگشت شما، ویدیو به حالت فقط صدا می‌رود.</string>
     <string name="settings_audio_focus">فوکوس صدا</string>

@@ -250,9 +250,6 @@
     <string name="settings_theme_dark">Gelap</string>
     <string name="settings_theme_amoled">Hitam (AMOLED)</string>
     <string name="settings_accent_color">Warna aksen</string>
-    <string name="settings_licenses">Lesen sumber terbuka</string>
-    <string name="settings_terms">Terma &amp; privasi</string>
-    <string name="settings_licenses_intro">YMusic ialah sumber terbuka di bawah GNU GPL v3.0. Ia mengandungi komponen berikut:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">Teruskan</string>
@@ -378,8 +375,6 @@
     <string name="account_library_empty">Pustaka anda kosong</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">Muat turun kemas kini secara automatik</string>
-    <string name="settings_auto_update_hint">Ambil versi baharu di latar belakang dan pasangnya pada permulaan seterusnya.</string>
     <string name="settings_enable_pip">Gambar dalam gambar</string>
     <string name="settings_enable_pip_hint">Apabila menonton video dalam Sedang Dimainkan atau skrin penuh, teruskan dalam tetingkap kecil jika anda meninggalkan apl. Jika tidak, video bertukar kepada audio sahaja sehingga anda kembali.</string>
     <string name="settings_audio_focus">Fokus audio</string>

@@ -287,15 +287,10 @@
     <string name="settings_theme_dark">Tối</string>
     <string name="settings_theme_amoled">Đen (AMOLED)</string>
     <string name="settings_accent_color">Màu nhấn</string>
-    <string name="settings_changelog">Nhật ký thay đổi</string>
-    <string name="settings_source_code">Mã nguồn</string>
-    <string name="settings_licenses">Giấy phép mã nguồn mở</string>
-    <string name="settings_terms">Điều khoản &amp; quyền riêng tư</string>
     <string name="settings_versions">Phiên bản</string>
     <string name="settings_versions_app">Ứng dụng v%1$s/%2$s</string>
     <string name="settings_versions_engine">EngineJs %1$s</string>
     <string name="settings_versions_player">PlayerJs %1$s</string>
-    <string name="settings_licenses_intro">YMusic là phần mềm mã nguồn mở theo giấy phép GNU GPL v3.0. Ứng dụng bao gồm các thành phần sau:</string>
     <string name="feedback_continue">Tiếp tục</string>
 
     <string name="cd_menu">Menu</string>
@@ -351,8 +346,6 @@
     <string name="dialog_cancel">Hủy</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">Tự động tải bản cập nhật</string>
-    <string name="settings_auto_update_hint">Tải phiên bản mới ở chế độ nền để sẵn sàng cài đặt.</string>
     <string name="settings_enable_pip">Hình trong hình</string>
     <string name="settings_enable_pip_hint">Khi xem video ở Đang phát hoặc toàn màn hình, tiếp tục phát trong cửa sổ nhỏ nếu bạn rời ứng dụng. Nếu không, video sẽ chuyển sang chỉ phát âm thanh cho đến khi bạn quay lại.</string>
     <string name="settings_audio_focus">Tiêu điểm âm thanh</string>

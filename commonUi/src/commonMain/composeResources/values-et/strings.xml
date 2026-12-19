@@ -255,9 +255,6 @@
     <string name="settings_theme_dark">Tume</string>
     <string name="settings_theme_amoled">Must (AMOLED)</string>
     <string name="settings_accent_color">Rõhuvärv</string>
-    <string name="settings_licenses">Avatud lähtekoodi litsentsid</string>
-    <string name="settings_terms">Tingimused ja privaatsus</string>
-    <string name="settings_licenses_intro">YMusic on avatud lähtekoodiga litsentsi GNU GPL v3.0 alusel. See sisaldab järgmisi komponente:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">Jätka</string>
@@ -383,8 +380,6 @@
     <string name="account_library_empty">Sinu kogu on tühi</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">Laadi värskendused automaatselt alla</string>
-    <string name="settings_auto_update_hint">Too uued versioonid taustal ja paigalda need järgmisel käivitamisel.</string>
     <string name="settings_enable_pip">Pilt pildis</string>
     <string name="settings_enable_pip_hint">Kui vaatad videot vaates Praegu mängib või täisekraanil, jätkub see rakendusest lahkudes väikeses aknas. Muidu lülitub video kuni naasmiseni ainult helile.</string>
     <string name="settings_audio_focus">Helifookus</string>

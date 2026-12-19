@@ -312,15 +312,10 @@
     <string name="settings_theme_dark">داكن</string>
     <string name="settings_theme_amoled">أسود (AMOLED)</string>
     <string name="settings_accent_color">لون التمييز</string>
-    <string name="settings_changelog">سجل التغييرات</string>
-    <string name="settings_source_code">الشيفرة المصدرية</string>
-    <string name="settings_licenses">تراخيص المصادر المفتوحة</string>
-    <string name="settings_terms">الشروط والخصوصية</string>
     <string name="settings_versions">الإصدارات</string>
     <string name="settings_versions_app">التطبيق v%1$s/%2$s</string>
     <string name="settings_versions_engine">EngineJs %1$s</string>
     <string name="settings_versions_player">PlayerJs %1$s</string>
-    <string name="settings_licenses_intro">‏YMusic مفتوح المصدر بموجب رخصة GNU GPL v3.0، ويتضمن المكوّنات التالية:</string>
     <string name="feedback_continue">متابعة</string>
 
     <string name="cd_menu">القائمة</string>
@@ -376,8 +371,6 @@
     <string name="dialog_cancel">إلغاء</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">تنزيل التحديثات تلقائيًا</string>
-    <string name="settings_auto_update_hint">تنزيل الإصدارات الجديدة في الخلفية لتكون جاهزة للتثبيت.</string>
     <string name="settings_enable_pip">صورة داخل صورة</string>
     <string name="settings_enable_pip_hint">عند مشاهدة فيديو في التشغيل الآن أو بملء الشاشة، تابع المشاهدة في نافذة صغيرة إذا غادرت التطبيق. وإلا يتحوّل الفيديو إلى الصوت فقط حتى تعود.</string>
     <string name="settings_audio_focus">تركيز الصوت</string>

@@ -129,17 +129,11 @@ class Features(private val flags: JsonObject = EMPTY_JSON) {
     val variableA: Int get() = flags.intOrNull("variableA") ?: 0
     val featureX: Boolean get() = flags.boolOrNull("featureX") ?: false
 
-    /** Settings › About's "Changelog" link; null hides the row (the "updated" notice uses the app's built-in one). */
+    /** The "updated" notice's changelog link; null = the app's built-in one. */
     val changelogUrl: String? get() = flags.stringOrNull("changelogUrl")
 
     /** The drawer header's website link; null = the app's built-in one. */
     val websiteUrl: String? get() = flags.stringOrNull("websiteUrl")
-
-    /** Settings › About's "Source code" link; null = the app's built-in one. */
-    val sourceCodeUrl: String? get() = flags.stringOrNull("sourceCodeUrl")
-
-    /** Settings › About's "Terms" link; null = the app's built-in one. */
-    val termsUrl: String? get() = flags.stringOrNull("termsUrl")
 
     /** The official download site, where a failed or impossible in-app update sends the user. */
     val downloadPageUrl: String? get() = flags.stringOrNull("downloadPageUrl")

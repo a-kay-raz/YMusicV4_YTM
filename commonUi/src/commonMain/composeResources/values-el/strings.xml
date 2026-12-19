@@ -255,9 +255,6 @@
     <string name="settings_theme_dark">Σκούρο</string>
     <string name="settings_theme_amoled">Μαύρο (AMOLED)</string>
     <string name="settings_accent_color">Χρώμα έμφασης</string>
-    <string name="settings_licenses">Άδειες ανοιχτού κώδικα</string>
-    <string name="settings_terms">Όροι &amp; απόρρητο</string>
-    <string name="settings_licenses_intro">Το YMusic είναι ανοιχτού κώδικα με άδεια GNU GPL v3.0. Περιλαμβάνει τα εξής στοιχεία:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">Συνέχεια</string>
@@ -383,8 +380,6 @@
     <string name="account_library_empty">Η βιβλιοθήκη σας είναι κενή</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">Αυτόματη λήψη ενημερώσεων</string>
-    <string name="settings_auto_update_hint">Λήψη νέων εκδόσεων στο παρασκήνιο και εγκατάσταση στην επόμενη εκκίνηση.</string>
     <string name="settings_enable_pip">Picture-in-picture</string>
     <string name="settings_enable_pip_hint">Όταν βλέπετε βίντεο στην Αναπαραγωγή τώρα ή σε πλήρη οθόνη, συνεχίζει σε μικρό παράθυρο αν βγείτε από την εφαρμογή. Διαφορετικά το βίντεο γίνεται μόνο ήχος μέχρι να επιστρέψετε.</string>
     <string name="settings_audio_focus">Εστίαση ήχου</string>

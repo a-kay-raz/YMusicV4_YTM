@@ -255,9 +255,6 @@
     <string name="settings_theme_dark">Մուգ</string>
     <string name="settings_theme_amoled">Սև (AMOLED)</string>
     <string name="settings_accent_color">Շեշտադրման գույն</string>
-    <string name="settings_licenses">Բաց կոդի լիցենզիաներ</string>
-    <string name="settings_terms">Պայմաններ և գաղտնիություն</string>
-    <string name="settings_licenses_intro">YMusic-ը բաց կոդով է՝ GNU GPL v3.0 լիցենզիայով։ Այն ներառում է հետևյալ բաղադրիչները՝</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">Շարունակել</string>
@@ -383,8 +380,6 @@
     <string name="account_library_empty">Ձեր գրադարանը դատարկ է</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">Ավտոմատ ներբեռնել թարմացումները</string>
-    <string name="settings_auto_update_hint">Ներբեռնում է նոր տարբերակները ֆոնային ռեժիմում և տեղադրում հաջորդ գործարկման ժամանակ։</string>
     <string name="settings_enable_pip">Նկար նկարի մեջ</string>
     <string name="settings_enable_pip_hint">«Հիմա հնչում է» կամ լիաէկրան ռեժիմում տեսանյութ դիտելիս, եթե դուրս գաք հավելվածից, այն կշարունակվի փոքր պատուհանում։ Հակառակ դեպքում տեսանյութը կանցնի միայն աուդիոյի, մինչև վերադառնաք։</string>
     <string name="settings_audio_focus">Աուդիո ֆոկուս</string>

@@ -265,9 +265,6 @@
     <string name="settings_theme_dark">Тёмная</string>
     <string name="settings_theme_amoled">Чёрная (AMOLED)</string>
     <string name="settings_accent_color">Цвет акцента</string>
-    <string name="settings_licenses">Лицензии открытого ПО</string>
-    <string name="settings_terms">Условия и конфиденциальность</string>
-    <string name="settings_licenses_intro">YMusic — открытое ПО под лицензией GNU GPL v3.0. В него входят следующие компоненты:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">Продолжить</string>
@@ -393,8 +390,6 @@
     <string name="account_library_empty">Ваша библиотека пуста</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">Скачивать обновления автоматически</string>
-    <string name="settings_auto_update_hint">Загружать новые версии в фоне и устанавливать при следующем запуске.</string>
     <string name="settings_enable_pip">Картинка в картинке</string>
     <string name="settings_enable_pip_hint">При просмотре видео на экране воспроизведения или в полноэкранном режиме продолжать в маленьком окне, если вы выходите из приложения. Иначе видео переключится на аудио, пока вы не вернётесь.</string>
     <string name="settings_audio_focus">Аудиофокус</string>

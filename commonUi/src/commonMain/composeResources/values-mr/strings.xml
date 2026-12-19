@@ -255,9 +255,6 @@
     <string name="settings_theme_dark">डार्क</string>
     <string name="settings_theme_amoled">काळा (AMOLED)</string>
     <string name="settings_accent_color">अॅक्सेंट रंग</string>
-    <string name="settings_licenses">ओपन सोर्स परवाने</string>
-    <string name="settings_terms">अटी आणि गोपनीयता</string>
-    <string name="settings_licenses_intro">YMusic हे GNU GPL v3.0 अंतर्गत ओपन सोर्स आहे. यात हे घटक समाविष्ट आहेत:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">सुरू ठेवा</string>
@@ -383,8 +380,6 @@
     <string name="account_library_empty">तुमची लायब्ररी रिकामी आहे</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">अपडेट आपोआप डाउनलोड करा</string>
-    <string name="settings_auto_update_hint">नवीन आवृत्त्या पार्श्वभूमीत आणा आणि पुढच्या वेळी सुरू करताना इंस्टॉल करा.</string>
     <string name="settings_enable_pip">पिक्चर-इन-पिक्चर</string>
     <string name="settings_enable_pip_hint">प्लेअर स्क्रीन किंवा पूर्ण स्क्रीनमध्ये व्हिडिओ पाहताना ॲप सोडल्यास तो लहान विंडोमध्ये सुरू राहील. अन्यथा तुम्ही परत येईपर्यंत व्हिडिओ फक्त ऑडिओवर जाईल.</string>
     <string name="settings_audio_focus">ऑडिओ फोकस</string>

@@ -260,9 +260,6 @@
     <string name="settings_theme_dark">Fosc</string>
     <string name="settings_theme_amoled">Negre (AMOLED)</string>
     <string name="settings_accent_color">Color d'accent</string>
-    <string name="settings_licenses">Llicències de codi obert</string>
-    <string name="settings_terms">Condicions i privadesa</string>
-    <string name="settings_licenses_intro">YMusic és de codi obert sota la GNU GPL v3.0. Inclou aquests components:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">Continua</string>
@@ -388,8 +385,6 @@
     <string name="account_library_empty">La teva biblioteca és buida</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">Descarrega les actualitzacions automàticament</string>
-    <string name="settings_auto_update_hint">Obtén les versions noves en segon pla i instal·la-les en el proper inici.</string>
     <string name="settings_enable_pip">Pantalla en pantalla</string>
     <string name="settings_enable_pip_hint">Quan miris un vídeo a Ara sona o a pantalla completa, continua en una finestra petita si surts de l'aplicació. Si no, el vídeo passa a només àudio fins que tornis.</string>
     <string name="settings_audio_focus">Focus d’àudio</string>

@@ -255,9 +255,6 @@
     <string name="settings_theme_dark">අඳුරු</string>
     <string name="settings_theme_amoled">කළු (AMOLED)</string>
     <string name="settings_accent_color">උච්චාරණ වර්ණය</string>
-    <string name="settings_licenses">විවෘත මූලාශ්‍ර බලපත්‍ර</string>
-    <string name="settings_terms">නියම සහ පෞද්ගලිකත්වය</string>
-    <string name="settings_licenses_intro">YMusic යනු GNU GPL v3.0 යටතේ ඇති විවෘත මූලාශ්‍ර යෙදුමකි. එයට මෙම සංරචක ඇතුළත් වේ:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">ඉදිරියට යන්න</string>
@@ -383,8 +380,6 @@
     <string name="account_library_empty">ඔබගේ පුස්තකාලය හිස්ය</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">යාවත්කාලීන ස්වයංක්‍රීයව බාගන්න</string>
-    <string name="settings_auto_update_hint">නව අනුවාද පසුබිමේ ලබාගෙන ඊළඟ ආරම්භයේදී ස්ථාපනය කරයි.</string>
     <string name="settings_enable_pip">පින්තූරය තුළ පින්තූරය</string>
     <string name="settings_enable_pip_hint">දැන් වාදනය වන තිරයේ හෝ සම්පූර්ණ තිරයේ වීඩියෝ නරඹන විට, ඔබ යෙදුමෙන් ඉවත් වුවහොත් කුඩා කවුළුවක දිගටම වාදනය වේ. නැතහොත් ඔබ ආපසු එන තෙක් වීඩියෝව ශ්‍රව්‍ය පමණක් බවට මාරු වේ.</string>
     <string name="settings_audio_focus">ශ්‍රව්‍ය නාභිගත කිරීම</string>

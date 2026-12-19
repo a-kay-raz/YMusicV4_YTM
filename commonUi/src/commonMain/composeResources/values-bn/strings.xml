@@ -255,9 +255,6 @@
     <string name="settings_theme_dark">ডার্ক</string>
     <string name="settings_theme_amoled">কালো (AMOLED)</string>
     <string name="settings_accent_color">অ্যাকসেন্ট রং</string>
-    <string name="settings_licenses">ওপেন সোর্স লাইসেন্স</string>
-    <string name="settings_terms">শর্তাবলী ও গোপনীয়তা</string>
-    <string name="settings_licenses_intro">YMusic GNU GPL v3.0-এর অধীনে ওপেন সোর্স। এতে এই উপাদানগুলো রয়েছে:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">চালিয়ে যান</string>
@@ -383,8 +380,6 @@
     <string name="account_library_empty">আপনার লাইব্রেরি খালি</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">স্বয়ংক্রিয়ভাবে আপডেট ডাউনলোড করুন</string>
-    <string name="settings_auto_update_hint">ব্যাকগ্রাউন্ডে নতুন সংস্করণ এনে পরের বার চালু হলে ইনস্টল করুন।</string>
     <string name="settings_enable_pip">পিকচার-ইন-পিকচার</string>
     <string name="settings_enable_pip_hint">Now Playing বা পূর্ণ স্ক্রিনে ভিডিও দেখার সময় অ্যাপ ছেড়ে গেলে ছোট উইন্ডোতে চলতে থাকবে। নইলে ফিরে না আসা পর্যন্ত ভিডিও শুধু অডিওতে বদলে যাবে।</string>
     <string name="settings_audio_focus">অডিও ফোকাস</string>

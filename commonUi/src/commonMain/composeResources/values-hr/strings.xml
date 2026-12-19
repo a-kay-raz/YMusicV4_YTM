@@ -260,9 +260,6 @@
     <string name="settings_theme_dark">Tamna</string>
     <string name="settings_theme_amoled">Crna (AMOLED)</string>
     <string name="settings_accent_color">Boja naglaska</string>
-    <string name="settings_licenses">Licence otvorenog koda</string>
-    <string name="settings_terms">Uvjeti i privatnost</string>
-    <string name="settings_licenses_intro">YMusic je otvorenog koda pod licencom GNU GPL v3.0. Uključuje ove komponente:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">Nastavi</string>
@@ -388,8 +385,6 @@
     <string name="account_library_empty">Vaša zbirka je prazna</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">Automatski preuzimaj ažuriranja</string>
-    <string name="settings_auto_update_hint">Preuzimaj nove verzije u pozadini i instaliraj ih pri sljedećem pokretanju.</string>
     <string name="settings_enable_pip">Slika u slici</string>
     <string name="settings_enable_pip_hint">Kad gledate videozapis na zaslonu Sada svira ili preko cijelog zaslona, nastavite u malom prozoru ako napustite aplikaciju. U suprotnom videozapis prelazi na samo zvuk dok se ne vratite.</string>
     <string name="settings_audio_focus">Audio fokus</string>

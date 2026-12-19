@@ -255,9 +255,6 @@
     <string name="settings_theme_dark">Тъмна</string>
     <string name="settings_theme_amoled">Черна (AMOLED)</string>
     <string name="settings_accent_color">Акцентен цвят</string>
-    <string name="settings_licenses">Лицензи за отворен код</string>
-    <string name="settings_terms">Условия и поверителност</string>
-    <string name="settings_licenses_intro">YMusic е с отворен код под лиценз GNU GPL v3.0. Включва следните компоненти:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">Продължи</string>
@@ -383,8 +380,6 @@
     <string name="account_library_empty">Библиотеката ви е празна</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">Автоматично изтегляне на актуализации</string>
-    <string name="settings_auto_update_hint">Изтегля новите версии във фонов режим и ги инсталира при следващото стартиране.</string>
     <string name="settings_enable_pip">Картина в картината</string>
     <string name="settings_enable_pip_hint">Когато гледате видео в „Сега се изпълнява“ или на цял екран, продължава в малък прозорец, ако напуснете приложението. Иначе видеото минава в режим само аудио, докато се върнете.</string>
     <string name="settings_audio_focus">Аудио фокус</string>

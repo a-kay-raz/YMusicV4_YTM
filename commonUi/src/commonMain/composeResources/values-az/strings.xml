@@ -255,9 +255,6 @@
     <string name="settings_theme_dark">Tünd</string>
     <string name="settings_theme_amoled">Qara (AMOLED)</string>
     <string name="settings_accent_color">Vurğu rəngi</string>
-    <string name="settings_licenses">Açıq mənbə lisenziyaları</string>
-    <string name="settings_terms">Şərtlər və məxfilik</string>
-    <string name="settings_licenses_intro">YMusic GNU GPL v3.0 lisenziyası ilə açıq mənbəlidir. Aşağıdakı komponentləri ehtiva edir:</string>
 
     <!-- Feedback -->
     <string name="feedback_continue">Davam et</string>
@@ -383,8 +380,6 @@
     <string name="account_library_empty">Kitabxananız boşdur</string>
 
     <!-- Updates -->
-    <string name="settings_auto_update">Yeniləmələri avtomatik yüklə</string>
-    <string name="settings_auto_update_hint">Yeni versiyaları arxa planda yükləyir və növbəti açılışda quraşdırır.</string>
     <string name="settings_enable_pip">Şəkil içində şəkil</string>
     <string name="settings_enable_pip_hint">İndi oxudulur və ya tam ekranda video izləyərkən tətbiqdən çıxsanız, kiçik pəncərədə davam edir. Əks halda siz qayıdana qədər video yalnız audioya keçir.</string>
     <string name="settings_audio_focus">Audio fokus</string>
