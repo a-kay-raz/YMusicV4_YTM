@@ -119,6 +119,8 @@ object AppSettings {
         "app.lastSection", "app.lastDiscoverTab", "app.lastLibraryTab", "app.lastYtMusicTab",
         // Telemetry is gone: purge its stored id and consents from older installs.
         "telemetry.deviceId", "telemetry.crashReports", "telemetry.stats",
+        // Debug section is gone: purge its stored toggle from older installs.
+        "debug.showFps",
     )
 
     /** The codes of the caption tracks last picked anywhere (Now Playing, download pickers), most recent first. */
@@ -239,10 +241,4 @@ object AppSettings {
      */
     val stableVolume = BoolSetting("playback.stableVolume", true)
 
-    /**
-     * Overlay pictures-per-second on the Now Playing / fullscreen video hole.
-     * Off by default. Sampling runs only while that hole is composed, the window is focused,
-     * and playWhenReady is true.
-     */
-    val showFps = BoolSetting("debug.showFps", false)
 }

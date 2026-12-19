@@ -671,7 +671,6 @@ private fun VideoOnlyNowPlaying(
             current?.displayThumbnailUrl,
             Modifier.fillMaxSize(),
             fill = fillScreen,
-            settings = graph.settings,
         )
         VideoOverlayHost(
             Modifier.fillMaxSize().then(if (fullscreen) Modifier else Modifier.windowInsetsPadding(WindowInsets.navigationBars)),
@@ -760,7 +759,6 @@ private fun PortraitNowPlaying(
                 graph.playerSurface,
                 current?.displayThumbnailUrl,
                 Modifier.fillMaxSize(),
-                settings = graph.settings,
             )
             VideoOverlayHost(Modifier.fillMaxSize()) {
                 // Stay composed: remounting after scroll-up missed the next scroll-down
@@ -899,7 +897,6 @@ private fun LandscapeNowPlaying(
                     graph.playerSurface,
                     current?.displayThumbnailUrl,
                     Modifier.fillMaxSize(),
-                    settings = graph.settings,
                 )
                 VideoOverlayHost(
                     Modifier.fillMaxSize()

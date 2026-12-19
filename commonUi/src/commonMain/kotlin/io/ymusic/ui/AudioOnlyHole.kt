@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -48,10 +47,8 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -60,9 +57,6 @@ import io.ymusic.imageloader.ImageRequest
 import io.ymusic.player.Player
 import io.ymusic.player.VideoQualityState
 import io.ymusic.player.showsVideo
-import io.ymusic.settings.AppSettings
-import io.ymusic.settings.SettingsStore
-import io.ymusic.settings.flow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -364,7 +358,6 @@ internal fun PlayerSurfaceHole(
     modifier: Modifier = Modifier,
     fill: Boolean = false,
     wave: Boolean = true,
-    settings: SettingsStore? = null,
 ) {
     val audioOnly = showsAudioOnly(player)
     Box(modifier) {
@@ -372,66 +365,7 @@ internal fun PlayerSurfaceHole(
         if (audioOnly) {
             if (wave) AudioOnlyArtWave(player, artUrl, Modifier.fillMaxSize())
             else AudioOnlyCover(artUrl, Modifier.fillMaxSize())
-        } else if (settings != null) {
-            FpsBadge(player, settings, Modifier.align(Alignment.TopStart).padding(8.dp))
         }
     }
 }
 
-@Composable
-private fun FpsBadge(player: Player, settings: SettingsStore, modifier: Modifier = Modifier) {
-    val enabled by settings.flow(AppSettings.showFps).collectAsStateWithLifecycle()
-    if (!enabled) return
-    FpsBadgeActive(player, modifier)
-}
-
-/** Pictures shown over the last second, dropped since the current item started, and the video decoder. */
-private data class FrameRate(val shown: Int, val dropped: Int, val decoder: String? = null)
-
-/** Dropped pictures summed over an item: the host's counter restarts with every load (a quality switch too). */
-private class DroppedTotal(var last: Int) {
-    var total = 0
-
-    fun add(counter: Int) {
-        total += if (counter >= last) counter - last else counter
-        last = counter
-    }
-}
-
-@Composable
-private fun FpsBadgeActive(player: Player, modifier: Modifier = Modifier) {
-    val status by player.status.collectAsStateWithLifecycle()
-    val queue by player.queue.collectAsStateWithLifecycle()
-    val item = queue.currentItem
-    val dropped = remember(item) { DroppedTotal(player.droppedFrames()) }
-    val sampling = status.playWhenReady && windowVisible()
-    val rate by produceState(FrameRate(0, dropped.total), player, sampling, dropped) {
-        if (!sampling) {
-            value = FrameRate(0, dropped.total)
-            return@produceState
-        }
-        var prevShown = player.presentedFrames()
-        dropped.add(player.droppedFrames())
-        while (isActive) {
-            delay(1_000)
-            val shown = player.presentedFrames()
-            dropped.add(player.droppedFrames())
-            val decoder = player.videoDecoder()
-            value = FrameRate((shown - prevShown).coerceAtLeast(0), dropped.total, decoder)
-            prevShown = shown
-        }
-    }
-    if (!sampling || (rate.shown <= 0 && rate.dropped <= 0)) return
-    Text(
-        // A developer readout, not localized.
-        listOfNotNull(
-            "${rate.shown} fps",
-            "${rate.dropped} dropped".takeIf { rate.dropped > 0 },
-            rate.decoder,
-        ).joinToString(" - "),
-        style = TextStyle(fontSize = 13.sp, color = Color.White),
-        modifier = modifier
-            .background(Color.Black.copy(alpha = 0.55f))
-            .padding(horizontal = 6.dp, vertical = 2.dp),
-    )
-}
