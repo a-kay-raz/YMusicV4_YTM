@@ -61,7 +61,6 @@
     <string name="download_location_prompt_set_default">تعيين كافتراضي</string>
     <string name="download_location_prompt_message">هل تريد حفظ التنزيلات في “%1$s”؟ يمكنك تغيير ذلك من الإعدادات.</string>
     <string name="section_settings">الإعدادات</string>
-    <string name="section_telegram">إعلانات تيليجرام</string>
     <string name="section_feedback">ملاحظات</string>
     <string name="coming_soon">%1$s — قادم في مرحلة لاحقة</string>
 

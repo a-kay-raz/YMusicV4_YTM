@@ -64,7 +64,6 @@
     <string name="download_location_prompt_message">Зберігати завантаження до «%1$s»? Це можна змінити в налаштуваннях.</string>
     <string name="section_settings">Налаштування</string>
     <string name="section_catalogue">Каталог інтерфейсу</string>
-    <string name="section_telegram">Анонси в Telegram</string>
     <string name="section_feedback">Зворотний зв’язок</string>
     <string name="coming_soon">%1$s — з’явиться в наступних версіях</string>
 

@@ -130,9 +130,6 @@ class Features(private val flags: JsonObject = EMPTY_JSON) {
     val variableA: Int get() = flags.intOrNull("variableA") ?: 0
     val featureX: Boolean get() = flags.boolOrNull("featureX") ?: false
 
-    /** The drawer's "Telegram announcements" link; null = the app's built-in one. */
-    val telegramUrl: String? get() = flags.stringOrNull("telegramUrl")
-
     /** Settings › About's "Changelog" link; null hides the row (the "updated" notice uses the app's built-in one). */
     val changelogUrl: String? get() = flags.stringOrNull("changelogUrl")
 

@@ -61,7 +61,6 @@
     <string name="download_location_prompt_set_default">Đặt làm mặc định</string>
     <string name="download_location_prompt_message">Lưu các bản tải xuống vào “%1$s”? Bạn có thể đổi lại trong Cài đặt.</string>
     <string name="section_settings">Cài đặt</string>
-    <string name="section_telegram">Thông báo trên Telegram</string>
     <string name="section_feedback">Phản hồi</string>
     <string name="coming_soon">%1$s — sẽ có trong bản cập nhật sau</string>
 

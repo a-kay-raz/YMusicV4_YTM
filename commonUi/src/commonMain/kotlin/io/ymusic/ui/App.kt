@@ -149,7 +149,6 @@ import io.ymusic.ui.resources.section_feedback
 import io.ymusic.ui.resources.section_library
 import io.ymusic.ui.resources.section_play_again
 import io.ymusic.ui.resources.section_settings
-import io.ymusic.ui.resources.section_telegram
 import io.ymusic.ui.resources.section_yt_music
 import io.ymusic.ui.resources.signin_button
 import io.ymusic.ui.resources.tab_account_library
@@ -185,7 +184,6 @@ enum class AppSection(val key: String, val label: StringResource, val icon: Imag
     Settings("settings", Res.string.section_settings, Icons.Outlined.Settings, 1),
     Catalogue("catalogue", Res.string.section_catalogue, Icons.Outlined.Palette, 1),
     Coffee("donate", Res.string.section_coffee, Icons.Outlined.LocalCafe, 2),
-    Telegram("telegram", Res.string.section_telegram, TelegramIcon, 2),
     Feedback("feedback", Res.string.section_feedback, Icons.AutoMirrored.Outlined.Chat, 2),
 }
 
@@ -850,7 +848,6 @@ private fun AppRoot(
 
         // "Check for update" from the drawer; a found update bumps [updateRecheck] so the prompt
         // shows it even after an earlier "Ask later".
-        val uriHandler = LocalUriHandler.current
         val config by remember(graph) { graph.remoteConfig ?: emptyFlow() }.collectAsStateWithLifecycle(initialValue = null)
         var checkingUpdate by remember { mutableStateOf(false) }
         // Feedback sends the app logs on arrival, so with anonymous reports off it stays closed
@@ -1022,11 +1019,7 @@ private fun AppRoot(
                         .then(if (nowPlayingOpen && !shellHidden) Modifier.clearAndSetSemantics {} else Modifier),
                 ) {
                     val selectSection: (AppSection) -> Unit = { selected ->
-                        // Telegram is an action, not a screen.
-                        when (selected) {
-                            AppSection.Telegram -> uriHandler.openUri(AppLinks(config).telegram)
-                            else -> openSection(selected)
-                        }
+                        openSection(selected)
                         scope.launch { drawer.close() }
                     }
                     val onCheckUpdate: (() -> Unit)? = graph.updates?.let {
