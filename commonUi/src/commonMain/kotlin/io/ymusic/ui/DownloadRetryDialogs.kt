@@ -3,7 +3,6 @@ package io.ymusic.ui
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
@@ -16,7 +15,7 @@ import io.ymusic.ui.resources.downloads_unavailable_message
 import io.ymusic.ui.resources.downloads_unavailable_title
 import io.ymusic.ui.resources.menu_remove
 import io.ymusic.ui.resources.signin_button
-import org.jetbrains.compose.resources.stringResource
+import io.ymusic.ui.strings.stringResource
 
 /** Retry on a sign-in-required failure: [onSignIn] opens the YouTube sign-in, which re-queues on success. */
 @Composable

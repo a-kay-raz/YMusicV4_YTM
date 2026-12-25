@@ -30,7 +30,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -74,6 +73,7 @@ import io.ymusic.ui.resources.signin_preface_title
 import io.ymusic.ui.resources.signin_screen_title
 import io.ymusic.ui.resources.signin_unavailable
 import io.ymusic.ui.resources.switch_account_hint
+import io.ymusic.ui.strings.stringResource
 import kmpcommon.log.Logger
 import kmpcommon.log.debug
 import kotlinx.coroutines.CoroutineScope
@@ -84,7 +84,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import org.jetbrains.compose.resources.stringResource
 import projectcommon.error.Playability
 import projectcommon.error.errorCode
 import projectcommon.error.runSuspendCatching

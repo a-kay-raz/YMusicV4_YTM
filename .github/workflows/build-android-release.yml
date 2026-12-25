@@ -21,7 +21,7 @@ env:
   # Same ffmpeg-build ref and NDK as .github/workflows/release.yml, so the
   # ffmpeg packs are cache-compatible with the release flow.
   FFMPEG_BUILD_REPO: ymusic-io/ffmpeg-build
-  FFMPEG_BUILD_REF: cb44062ba24d9039fc4f04089711e8bdadbcf302
+  FFMPEG_BUILD_REF: 47938f8121475cc7c26e13872b2a3a926226c6e6
   NDK_VERSION: 28.2.13676358
 
 jobs:

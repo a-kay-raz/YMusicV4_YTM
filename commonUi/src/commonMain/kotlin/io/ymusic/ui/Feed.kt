@@ -3,6 +3,7 @@ package io.ymusic.ui
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -15,34 +16,39 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Sort
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.SubdirectoryArrowLeft
+import androidx.compose.material.icons.filled.SubdirectoryArrowRight
 import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.Inbox
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -51,23 +57,37 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.ymusic.download.StillProcessingException
 import io.ymusic.dynamicengine.yt.YtChip
+import io.ymusic.dynamicengine.yt.YtCustomFeedForm
 import io.ymusic.dynamicengine.yt.YtFeedItem
 import io.ymusic.dynamicengine.yt.YtSection
 import io.ymusic.dynamicengine.yt.YtSectionHeader
 import io.ymusic.dynamicengine.yt.subscribeChannel
 import io.ymusic.ui.resources.Res
 import io.ymusic.ui.resources.cd_download
+import io.ymusic.ui.resources.cd_more
 import io.ymusic.ui.resources.cd_share
 import io.ymusic.ui.resources.cd_sort
+import io.ymusic.ui.resources.custom_feed_building
+import io.ymusic.ui.resources.custom_feed_create
+import io.ymusic.ui.resources.custom_feed_delete
+import io.ymusic.ui.resources.custom_feed_delete_message
+import io.ymusic.ui.resources.custom_feed_delete_title
+import io.ymusic.ui.resources.custom_feed_deleted
+import io.ymusic.ui.resources.custom_feed_prompt_hint
+import io.ymusic.ui.resources.custom_feed_title
+import io.ymusic.ui.resources.dialog_cancel
 import io.ymusic.ui.resources.error_captcha
 import io.ymusic.ui.resources.error_disk_full
 import io.ymusic.ui.resources.error_generic
@@ -95,6 +115,8 @@ import io.ymusic.ui.resources.subscribe
 import io.ymusic.ui.resources.subscribed
 import io.ymusic.ui.resources.unsubscribe
 import io.ymusic.ui.resources.unsubscribed
+import io.ymusic.ui.strings.getString
+import io.ymusic.ui.strings.stringResource
 import kmpcommon.log.Logger
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -105,12 +127,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
-import org.jetbrains.compose.resources.getString
-import org.jetbrains.compose.resources.stringResource
 import projectcommon.error.DISK_FULL_CODE
 import projectcommon.error.PLAYBACK_UNAVAILABLE_CODE
+import projectcommon.error.codedError
 import projectcommon.error.errorCode
 import projectcommon.log.captureUnlessEnvironmental
 
@@ -119,12 +141,14 @@ import projectcommon.log.captureUnlessEnvironmental
  *  against WebView browser-process startup) — a Failed page with Retry instead of an eternal spinner.
  *  It must outlast the HTTP execute timeout (10s), so a plain network stall fails first as the
  *  network error, and [TIMEOUT_CODE] means the engine itself hung. [reloadFetch] serves a user
- *  [reload] when the surface must bypass the engine's held session (null = [fetch]). */
+ *  [reload] when the surface must bypass the engine's held session (null = [fetch]). [customFeeds]
+ *  makes and deletes the surface's custom feeds (Home only). */
 class Pager(
     private val scope: CoroutineScope,
     private val fetchTimeoutMs: Long = 15_000,
     private val logger: Logger? = null,
     private val reloadFetch: (suspend (continuation: String?) -> io.ymusic.dynamicengine.yt.YtFeedPage)? = null,
+    private val customFeeds: CustomFeedSource? = null,
     private val fetch: suspend (continuation: String?) -> io.ymusic.dynamicengine.yt.YtFeedPage,
 ) {
     sealed interface State {
@@ -155,8 +179,27 @@ class Pager(
             /** Detail surfaces only (channel / playlist browse). */
             val pageHeader: io.ymusic.dynamicengine.yt.YtPageHeader? = null,
             val pageTabs: List<io.ymusic.dynamicengine.yt.YtPageTab> = emptyList(),
+            /** The load from the top ([Pager.loads]) this came from. */
+            val load: Int = 0,
+            /** That load's page as it landed, before [loadMore] added to it. */
+            val firstPage: List<YtSection> = sections,
+            /** The page is the create-a-custom-feed form: it shows in place of the feed. */
+            val customFeedForm: YtCustomFeedForm? = null,
+            /** The form's prompt as typed, at most [CUSTOM_FEED_PROMPT_MAX] characters. */
+            val customFeedPrompt: String = "",
+            /** The submitted prompt is building its feed. */
+            val customFeedSubmitting: Boolean = false,
+            /** Why the last submit made no feed; cleared by the next one. */
+            val customFeedFailure: CustomFeedFailure? = null,
+            /** A saved custom feed's delete is in flight. */
+            val customFeedDeleting: Boolean = false,
         ) : State
     }
+
+    /** [code] as every failure carries it, [userMessage] YouTube's own words when it turned the prompt down. */
+    data class CustomFeedFailure(val code: String, val userMessage: String?)
+
+    val supportsCustomFeeds: Boolean get() = customFeeds != null
 
     private val _state = MutableStateFlow<State>(State.Loading)
     val state: StateFlow<State> = _state.asStateFlow()
@@ -164,6 +207,15 @@ class Pager(
     /** Error codes from a keep-content [reload] (the list stays put) or a page's failed part — the UI shows a snackbar. */
     private val _errors = kotlinx.coroutines.flow.MutableSharedFlow<String>(extraBufferCapacity = 1)
     val errors: kotlinx.coroutines.flow.SharedFlow<String> = _errors.asSharedFlow()
+
+    private val _loads = MutableStateFlow(0)
+
+    /** How many loads from the top ([refresh], [reload]) have started. */
+    val loads: StateFlow<Int> = _loads.asStateFlow()
+    private val _customFeedDeleted = kotlinx.coroutines.flow.MutableSharedFlow<String>(extraBufferCapacity = 1)
+
+    /** The title of each custom feed [deleteCustomFeed] deleted — the UI says so in a snackbar. */
+    val customFeedDeleted: kotlinx.coroutines.flow.SharedFlow<String> = _customFeedDeleted.asSharedFlow()
 
     private var job: Job? = null
 
@@ -185,10 +237,11 @@ class Pager(
         val previousWrap = previous?.chipsWrap == true
         val previousFilters = previous?.filterGroups.orEmpty()
         _state.value = State.Loading
+        val load = _loads.updateAndGet { it + 1 }
         job = scope.launch {
             _state.value = try {
                 val page = withTimeout(fetchTimeoutMs) { source(chipToken) }
-                readyFrom(page, chipToken, previousChips, previousSort, previousWrap, previousFilters)
+                readyFrom(page, load, chipToken, previousChips, previousSort, previousWrap, previousFilters)
             } catch (e: TimeoutCancellationException) {
                 logger?.log(Logger.Level.WARN, "fetch timed out after ${fetchTimeoutMs}ms", e)
                 State.Failed(TIMEOUT_CODE, "fetch timed out after ${fetchTimeoutMs}ms")
@@ -211,33 +264,46 @@ class Pager(
         val ready = _state.value as? State.Ready ?: return load(chipToken, source)
         // Another chip takes over a chip reload; a pull, or the same chip again, waits for it.
         if (ready.refreshing && (chipToken == null || chipToken == ready.reloadingChipToken)) return
-        val current = ready.copy(refreshing = false, reloadingChipToken = null)
         job?.cancel()
+        // The cancel ends any custom feed submit and [loadMore], so their spinners must not survive a failed reload.
+        _state.value = ready.copy(refreshing = true, reloadingChipToken = chipToken, customFeedSubmitting = false, loadingMore = false)
         val carryOver = chipToken != null
-        val previousChips = if (carryOver) current.chips else emptyList()
-        val previousSort = if (carryOver) current.sort else emptyList()
-        val previousWrap = carryOver && current.chipsWrap
-        val previousFilters = if (carryOver) current.filterGroups else emptyList()
-        _state.value = current.copy(refreshing = true, reloadingChipToken = chipToken)
+        val load = _loads.updateAndGet { it + 1 }
         job = scope.launch {
-            _state.value = try {
+            try {
                 val page = withTimeout(fetchTimeoutMs) { source(chipToken) }
-                readyFrom(page, chipToken, previousChips, previousSort, previousWrap, previousFilters)
+                updateReady { now ->
+                    readyFrom(
+                        page,
+                        load,
+                        chipToken,
+                        previousChips = if (carryOver) now.chips else emptyList(),
+                        previousSort = if (carryOver) now.sort else emptyList(),
+                        previousWrap = carryOver && now.chipsWrap,
+                        previousFilters = if (carryOver) now.filterGroups else emptyList(),
+                    ).copy(customFeedDeleting = now.customFeedDeleting)
+                }
             } catch (e: CancellationException) {
                 if (e !is TimeoutCancellationException) throw e
                 logger?.log(Logger.Level.WARN, "reload timed out after ${fetchTimeoutMs}ms", e)
                 _errors.tryEmit(TIMEOUT_CODE)
-                current
+                updateReady { it.copy(refreshing = false, reloadingChipToken = null) }
             } catch (e: Exception) {
                 logger?.captureUnlessEnvironmental(e)
                 _errors.tryEmit(e.errorCode() ?: "E20033")
-                current
+                updateReady { it.copy(refreshing = false, reloadingChipToken = null) }
             }
         }
     }
 
+    /** [change] on the page as it is now: a custom feed's delete can settle while a load is in flight. */
+    private inline fun updateReady(change: (State.Ready) -> State.Ready) {
+        _state.update { state -> if (state is State.Ready) change(state) else state }
+    }
+
     private fun readyFrom(
         page: io.ymusic.dynamicengine.yt.YtFeedPage,
+        load: Int,
         chipToken: String?,
         previousChips: List<YtChip>,
         previousSort: List<YtChip>,
@@ -270,7 +336,115 @@ class Pager(
             filterGroups = page.filterGroups.ifEmpty { previousFilters },
             pageHeader = page.pageHeader,
             pageTabs = page.pageTabs,
+            load = load,
+            customFeedForm = page.customFeedForm,
         )
+    }
+
+    fun updateCustomFeedPrompt(prompt: String) {
+        _state.update { state ->
+            if (state !is State.Ready || state.customFeedForm == null || state.customFeedSubmitting) return@update state
+            state.copy(customFeedPrompt = prompt.take(CUSTOM_FEED_PROMPT_MAX))
+        }
+    }
+
+    /** A suggestion adds to the prompt, as on YouTube. */
+    fun appendCustomFeedSuggestion(suggestion: String) {
+        val prompt = (_state.value as? State.Ready)?.customFeedPrompt?.trimEnd().orEmpty()
+        updateCustomFeedPrompt(if (prompt.isEmpty()) suggestion else "$prompt $suggestion")
+    }
+
+    /** Make a custom feed from the form's prompt: on success its chip joins the row where YouTube
+     *  puts it, selected, and the feed replaces the form. */
+    fun createCustomFeed() {
+        val source = customFeeds ?: return
+        val ready = _state.value as? State.Ready ?: return
+        val form = ready.customFeedForm ?: return
+        val prompt = ready.customFeedPrompt.trim()
+        if (prompt.isEmpty() || ready.customFeedSubmitting) return
+        job?.cancel()
+        _state.value = ready.copy(
+            refreshing = false,
+            reloadingChipToken = null,
+            loadingMore = false,
+            customFeedSubmitting = true,
+            customFeedFailure = null,
+        )
+        val load = _loads.updateAndGet { it + 1 }
+        job = scope.launch {
+            try {
+                val page = withTimeout(CUSTOM_FEED_CREATE_TIMEOUT_MS) { source.create(form.submitToken, prompt) }
+                updateReady { withCreatedFeed(it, page, load) }
+            } catch (e: CancellationException) {
+                if (e !is TimeoutCancellationException) throw e
+                logger?.log(Logger.Level.WARN, "custom feed create timed out after ${CUSTOM_FEED_CREATE_TIMEOUT_MS}ms", e)
+                updateReady { it.copy(customFeedSubmitting = false, customFeedFailure = CustomFeedFailure(TIMEOUT_CODE, null)) }
+            } catch (e: Exception) {
+                val coded = e.codedError()
+                // YouTube turning the prompt down in its own words is an answer, not a crash.
+                if (coded?.userMessage != null) {
+                    logger?.log(Logger.Level.WARN, "custom feed create refused", e)
+                } else {
+                    logger?.captureUnlessEnvironmental(e)
+                }
+                val failure = CustomFeedFailure(coded?.code ?: "E20170", coded?.userMessage)
+                updateReady { it.copy(customFeedSubmitting = false, customFeedFailure = failure) }
+            }
+        }
+    }
+
+    private fun withCreatedFeed(from: State.Ready, page: io.ymusic.dynamicengine.yt.YtFeedPage, load: Int): State.Ready {
+        val inserted = page.insertedChip?.copy(selected = true)
+        val chips = from.chips.map { it.copy(selected = false) }.toMutableList()
+        if (inserted != null) chips.add((page.insertedChipIndex ?: 0).coerceIn(0, chips.size), inserted)
+        return readyFrom(page, load, inserted?.token, chips, from.sort, from.chipsWrap, from.filterGroups)
+            .copy(customFeedDeleting = from.customFeedDeleting)
+    }
+
+    /** Delete a saved custom feed ([YtChip.deleteToken]): its chip leaves the row and the surface
+     *  reloads its default feed; a failure keeps everything and reports through [errors]. */
+    fun deleteCustomFeed(chip: YtChip) {
+        val source = customFeeds ?: return
+        val token = chip.deleteToken ?: return
+        val ready = _state.value as? State.Ready ?: return
+        if (ready.customFeedDeleting) return
+        _state.value = ready.copy(customFeedDeleting = true)
+        scope.launch {
+            try {
+                withTimeout(fetchTimeoutMs) { source.delete(token) }
+            } catch (e: CancellationException) {
+                if (e !is TimeoutCancellationException) throw e
+                logger?.log(Logger.Level.WARN, "custom feed delete timed out after ${fetchTimeoutMs}ms", e)
+                deleteSettled(token, deleted = false)
+                _errors.tryEmit(TIMEOUT_CODE)
+                return@launch
+            } catch (e: Exception) {
+                logger?.captureUnlessEnvironmental(e)
+                deleteSettled(token, deleted = false)
+                _errors.tryEmit(e.errorCode() ?: "E20171")
+                return@launch
+            }
+            deleteSettled(token, deleted = true)
+            _customFeedDeleted.tryEmit(chip.title)
+            reload()
+        }
+    }
+
+    /** A deleted feed that was showing hands the selection to the row's token-less chip ("All", the
+     *  default feed the reload brings back). */
+    private fun deleteSettled(token: String, deleted: Boolean) {
+        _state.update { state ->
+            if (state !is State.Ready) return@update state
+            if (!deleted) return@update state.copy(customFeedDeleting = false)
+            val wasShowing = state.chips.any { it.selected && it.deleteToken == token }
+            val rest = state.chips.filterNot { it.deleteToken == token }
+            val chips = if (wasShowing) rest.map { it.copy(selected = it.token == null && !it.createsFeed) } else rest
+            state.copy(
+                chips = chips,
+                selectedChipToken = if (wasShowing) null else state.selectedChipToken,
+                customFeedDeleting = false,
+            )
+        }
     }
 
     /** Drop the loaded items matching [predicate] in place (a confirmed server-side removal) — no refetch. */
@@ -314,6 +488,11 @@ class Pager(
     companion object {
         /** The watchdog's error code — the retry page for a hung (not failed) fetch. */
         const val TIMEOUT_CODE = "E20031"
+
+        const val CUSTOM_FEED_PROMPT_MAX = 600
+
+        /** Outlasts the engine's own 30 s wait for YouTube to build the feed. */
+        private const val CUSTOM_FEED_CREATE_TIMEOUT_MS = 40_000L
     }
 
     private fun appendSections(current: List<YtSection>, more: List<YtSection>): List<YtSection> {
@@ -326,6 +505,13 @@ class Pager(
     }
 }
 
+/** Makes and deletes a surface's custom feeds (Home's "+ Custom feed"). */
+interface CustomFeedSource {
+    suspend fun create(submitToken: String, prompt: String): io.ymusic.dynamicengine.yt.YtFeedPage
+
+    suspend fun delete(deleteToken: String)
+}
+
 /**
  * A feed surface's retained state — the loaded pages plus the scroll position. Hoist one of these
  * above the navigation switch (the app's layer stack, the Discover tab cache) so leaving and
@@ -335,9 +521,10 @@ class FeedSession(
     scope: CoroutineScope,
     logger: Logger? = null,
     reloadFetch: (suspend (continuation: String?) -> io.ymusic.dynamicengine.yt.YtFeedPage)? = null,
+    customFeeds: CustomFeedSource? = null,
     fetch: suspend (continuation: String?) -> io.ymusic.dynamicengine.yt.YtFeedPage,
 ) {
-    val pager = Pager(scope, logger = logger, reloadFetch = reloadFetch, fetch = fetch)
+    val pager = Pager(scope, logger = logger, reloadFetch = reloadFetch, customFeeds = customFeeds, fetch = fetch)
     val listState = LazyListState()
 
     fun close() {
@@ -351,7 +538,9 @@ class FeedSession(
  * queue actions come from [coordinator]; [onOpen] navigates a tapped playlist/channel item (null =
  * those items aren't tappable); [onPlayItem] overrides the default video tap (playlist context
  * plays within the whole list instead of an autoplay queue). [topContent] renders above the
- * sections and scrolls with them (a detail page's header).
+ * sections and scrolls with them (a detail page's header). [inserts] follow videos among the items, by video id; a
+ * feed that takes them (non-null, even when empty) moves its entries to make room for one that comes late
+ * ([InsertMotion]).
  */
 @Composable
 fun FeedList(
@@ -365,6 +554,7 @@ fun FeedList(
     topContent: (@Composable () -> Unit)? = null,
     listState: LazyListState? = null,
     onDeeplink: ((link: String, title: String?) -> Unit)? = null,
+    inserts: Map<String, FeedInsert>? = null,
 ) {
     val state by pager.state.collectAsStateWithLifecycle()
     // Pull-to-refresh / F5 reloads the surface from the top: drop any chip filter and take the
@@ -387,6 +577,9 @@ fun FeedList(
             errorCode = null
         }
     }
+    LaunchedEffect(pager) {
+        pager.customFeedDeleted.collect { title -> showSnackbar(getString(Res.string.custom_feed_deleted, title)) }
+    }
     val refreshing = (state as? Pager.State.Ready)?.let { it.refreshing && it.reloadingChipToken == null } == true
     PullToRefreshFeed(refreshing = refreshing, onRefresh = reload) {
         when (val s = state) {
@@ -399,7 +592,14 @@ fun FeedList(
                 ErrorState(s.code) { pager.refresh() }
             }
             is Pager.State.Ready -> {
-                if (s.sections.all { it.items.isEmpty() }) {
+                val form = s.customFeedForm
+                if (form != null) {
+                    Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = LocalMiniPlayerInset.current)) {
+                        topContent?.invoke()
+                        FeedChips(s, pager)
+                        CustomFeedFormPane(form, s, pager)
+                    }
+                } else if (s.sections.all { it.items.isEmpty() }) {
                     Column(modifier) {
                         topContent?.invoke()
                         FeedChips(s, pager)
@@ -421,12 +621,22 @@ fun FeedList(
                         }
                     }
                 } else {
-                    FeedSections(s, pager, coordinator, modifier, onOpen, onPlayItem, topContent, listState, onDeeplink)
+                    FeedSections(s, pager, coordinator, modifier, onOpen, onPlayItem, topContent, listState, onDeeplink, inserts)
                 }
             }
         }
     }
 }
+
+/**
+ * An entry of another kind among a feed's items, after a video's first row or card: [row] in a list ([wide] its 16:9
+ * band), [card] in a grid, where it takes a cell.
+ */
+class FeedInsert(
+    val key: String,
+    val row: @Composable (modifier: Modifier, wide: Boolean, compactTitle: Boolean) -> Unit,
+    val card: @Composable (modifier: Modifier, inset: androidx.compose.ui.unit.Dp) -> Unit,
+)
 
 /** Leads an empty feed's actions, for a surface whose emptiness a reload rarely fixes; reload stays
  *  beside it, outlined. */
@@ -498,7 +708,7 @@ internal fun EmptyState(
                         Text(stringResource(Res.string.reload))
                     }
                 }
-                Button(onClick = onReload, modifier = Modifier.focusRing(ButtonDefaults.shape)) { Text(actionLabel) }
+                Button(onClick = onReload) { Text(actionLabel) }
             }
         }
     }
@@ -546,7 +756,7 @@ internal fun ErrorState(code: String, modifier: Modifier = Modifier, onRetry: ()
             )
             val captcha = LocalCaptchaResolver.current?.takeIf { code == CAPTCHA_CODE }
             if (captcha == null) {
-                Button(onClick = onRetry, modifier = Modifier.padding(top = DesignSpacing.Space8).focusRing(ButtonDefaults.shape)) {
+                Button(onClick = onRetry, modifier = Modifier.padding(top = DesignSpacing.Space8)) {
                     Text(stringResource(Res.string.retry))
                 }
             } else {
@@ -561,7 +771,7 @@ internal fun ErrorState(code: String, modifier: Modifier = Modifier, onRetry: ()
                     ) {
                         Text(stringResource(Res.string.retry))
                     }
-                    Button(onClick = { captcha.resolve(onRetry) }, modifier = Modifier.focusRing(ButtonDefaults.shape)) { Text(stringResource(captcha.label)) }
+                    Button(onClick = { captcha.resolve(onRetry) }) { Text(stringResource(captcha.label)) }
                 }
             }
         }
@@ -579,6 +789,7 @@ private fun FeedSections(
     topContent: (@Composable () -> Unit)? = null,
     hoistedListState: LazyListState? = null,
     onDeeplink: ((link: String, title: String?) -> Unit)? = null,
+    inserts: Map<String, FeedInsert>? = null,
 ) {
     // Collapsible sections start collapsed; the map survives recomposition, keyed by section slot.
     val expanded = remember { mutableStateMapOf<Int, Boolean>() }
@@ -594,6 +805,7 @@ private fun FeedSections(
         val wide = layout == FeedLayout.WideList
         val compactTitle = feedCompactTitleFor(layoutWidth)
         val listState = hoistedListState ?: rememberLazyListState()
+        val motion = rememberInsertMotion(state.load, inserts, grid = columns > 1)
         // Report scroll to the shell (which lifts the app bar); the feed doesn't touch the bar itself.
         TrackScroll { listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0 }
         LazyColumn(Modifier.fillMaxSize().listKeyboardNavigation(items = true), state = listState, contentPadding = PaddingValues(bottom = LocalMiniPlayerInset.current)) {
@@ -607,13 +819,15 @@ private fun FeedSections(
                 item { Spacer(Modifier.height(6.dp)) }
             }
             var firstIndex = 0
+            val pendingInserts = motion?.shown.orEmpty().toMutableMap()
             state.sections.forEachIndexed { index, section ->
                 if (index > 0) {
                     // The section separator: a hairline centered in the inter-section air (the
                     // header's own top inset supplies the space below it).
-                    item {
+                    val dividerKey = "divider:$index"
+                    item(key = dividerKey.takeIf { motion != null }) {
                         HorizontalDivider(
-                            Modifier.padding(
+                            movesForInserts(motion, dividerKey).padding(
                                 start = DesignSpacing.MarginCompact,
                                 end = DesignSpacing.MarginCompact,
                                 top = DesignSpacing.Space16,
@@ -638,20 +852,23 @@ private fun FeedSections(
                     onOpen = onOpen,
                     onPlayItem = onPlayItem,
                     onDeeplink = onDeeplink,
+                    pendingInserts = pendingInserts,
+                    motion = motion,
                 )
                 firstIndex += section.items.size
             }
             if (state.continuation != null) {
-                item {
+                item(key = TAIL_KEY.takeIf { motion != null }) {
+                    val moves = movesForInserts(motion, TAIL_KEY)
                     if (state.loadingMore) {
-                        Box(Modifier.fillMaxWidth().padding(12.dp), contentAlignment = Alignment.Center) {
+                        Box(moves.fillMaxWidth().padding(12.dp), contentAlignment = Alignment.Center) {
                             LoadingMoreIndicator(moreFocus)
                         }
                     } else {
                         ShowMoreButton(
                             stringResource(Res.string.show_more),
                             expanded = false,
-                            modifier = moreFocus.control,
+                            modifier = moves.then(moreFocus.control),
                             onClick = {
                                 moreFocus.start(itemTotal)
                                 pager.loadMore()
@@ -663,6 +880,8 @@ private fun FeedSections(
         }
     }
 }
+
+private const val TAIL_KEY = "tail"
 
 /** Pills shown while a collapsible tag section is collapsed (roughly two rows). */
 private const val TAGS_COLLAPSED = 10
@@ -687,12 +906,16 @@ private fun androidx.compose.foundation.lazy.LazyListScope.feedSection(
     onOpen: ((YtFeedItem) -> Unit)? = null,
     onPlayItem: ((YtFeedItem) -> Unit)? = null,
     onDeeplink: ((link: String, title: String?) -> Unit)? = null,
+    pendingInserts: MutableMap<String, FeedInsert>,
+    motion: InsertMotion?,
 ) {
     if (section.header != null || section.collapsible) {
-        item {
+        val headerKey = "header:$sectionIndex"
+        item(key = headerKey.takeIf { motion != null }) {
             val deeplink = section.header?.ctaDeeplink
             SectionHeader(
                 section.header,
+                movesForInserts(motion, headerKey),
                 collapsed = if (section.collapsible) !expanded else null,
                 onToggle = if (section.collapsible) onToggle else null,
                 onCta = when {
@@ -712,16 +935,22 @@ private fun androidx.compose.foundation.lazy.LazyListScope.feedSection(
     // "Show more" toggle — the header's chevron and the button below both expand it.
     if (section.layout == YtSection.LAYOUT_TAGS) {
         val shown = if (expanded || !section.collapsible) section.items else section.items.take(TAGS_COLLAPSED)
-        item { TagFlow(shown, onOpen) { i -> moreFocus.item(firstIndex + i).then(sectionFocus.item(i)) } }
+        val tagsKey = "tags:$sectionIndex"
+        item(key = tagsKey.takeIf { motion != null }) {
+            TagFlow(shown, onOpen, movesForInserts(motion, tagsKey)) { i -> moreFocus.item(firstIndex + i).then(sectionFocus.item(i)) }
+        }
         if (section.collapsible && section.items.size > TAGS_COLLAPSED) {
             item(key = showMoreKey(sectionIndex)) {
-                SectionToggle(section, TAGS_COLLAPSED, expanded, sectionFocus, onToggle)
+                SectionToggle(section, TAGS_COLLAPSED, expanded, sectionFocus, onToggle, movesForInserts(motion, showMoreKey(sectionIndex)))
             }
         }
         return
     }
     if (section.layout == YtSection.LAYOUT_CAROUSEL) {
-        item { ChannelCarousel(section.items, onOpen) { i -> moreFocus.item(firstIndex + i) } }
+        val carouselKey = "carousel:$sectionIndex"
+        item(key = carouselKey.takeIf { motion != null }) {
+            ChannelCarousel(section.items, onOpen, movesForInserts(motion, carouselKey)) { i -> moreFocus.item(firstIndex + i) }
+        }
         return
     }
     // A collapsed section keeps a few rows, resolved by column count from an engine-supplied
@@ -730,22 +959,24 @@ private fun androidx.compose.foundation.lazy.LazyListScope.feedSection(
     val ladder = section.collapsedRows.ifEmpty { COLLAPSED_ROWS_BY_COLUMNS }
     val collapsedCount = columns * ladder[(columns - 1).coerceAtMost(ladder.lastIndex)].coerceAtLeast(1)
     val shown = if (expanded) section.items else section.items.take(collapsedCount)
-    val keys = feedItemKeys(sectionIndex, shown)
+    val entries = feedEntries(sectionIndex, shown, pendingInserts)
     if (columns == 1) {
-        items(shown.size, key = { keys[it] }) { i ->
-            val item = shown[i]
-            FeedListItem(
-                item,
-                actions = itemActions(item, coordinator),
-                onClick = rememberItemClick(item, section, coordinator, onOpen, onPlayItem),
-                modifier = moreFocus.item(firstIndex + i).then(sectionFocus.item(i)),
-                wide = wide,
-                compactTitle = compactTitle,
-            )
+        items(entries.size, key = { entries[it].key }) { i ->
+            when (val entry = entries[i]) {
+                is FeedEntry.Item -> FeedListItem(
+                    entry.item,
+                    actions = itemActions(entry.item, coordinator),
+                    onClick = rememberItemClick(entry.item, section, coordinator, onOpen, onPlayItem),
+                    modifier = movesForInserts(motion, entry.key).then(moreFocus.item(firstIndex + entry.index)).then(sectionFocus.item(entry.index)),
+                    wide = wide,
+                    compactTitle = compactTitle,
+                )
+                is FeedEntry.Inserted -> entry.insert.row(movesForInserts(motion, entry.key, inserted = true), wide, compactTitle)
+            }
         }
     } else {
-        val rows = shown.chunked(columns)
-        items(rows.size, key = { "row:${keys[it * columns]}" }) { r ->
+        val rows = entries.chunked(columns)
+        items(rows.size, key = { "row:${rows[it].first().key}" }) { r ->
             Row(
                 // Margin/gutter minus the inset each card re-adds around itself as the hover's
                 // breathing room — visual metrics stay margin/gutter exactly. Rows sit a full
@@ -760,15 +991,20 @@ private fun androidx.compose.foundation.lazy.LazyListScope.feedSection(
                     ),
                 horizontalArrangement = Arrangement.spacedBy(metrics.gutter - metrics.inset * 2),
             ) {
-                rows[r].forEachIndexed { column, item ->
-                    val position = r * columns + column
-                    FeedGridCard(
-                        item,
-                        actions = itemActions(item, coordinator),
-                        onClick = rememberItemClick(item, section, coordinator, onOpen, onPlayItem),
-                        modifier = Modifier.weight(1f).then(moreFocus.item(firstIndex + position)).then(sectionFocus.item(position)),
-                        inset = metrics.inset,
-                    )
+                rows[r].forEach { entry ->
+                    key(entry.key) {
+                        val cell = Modifier.weight(1f).glidesForInserts(motion, entry.key)
+                        when (entry) {
+                            is FeedEntry.Item -> FeedGridCard(
+                                entry.item,
+                                actions = itemActions(entry.item, coordinator),
+                                onClick = rememberItemClick(entry.item, section, coordinator, onOpen, onPlayItem),
+                                modifier = cell.then(moreFocus.item(firstIndex + entry.index)).then(sectionFocus.item(entry.index)),
+                                inset = metrics.inset,
+                            )
+                            is FeedEntry.Inserted -> entry.insert.card(cell.fadesInOnLanding(motion), metrics.inset)
+                        }
+                    }
                 }
                 repeat(columns - rows[r].size) { Spacer(Modifier.weight(1f)) }
             }
@@ -776,7 +1012,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.feedSection(
     }
     if (section.collapsible && section.items.size > collapsedCount) {
         item(key = showMoreKey(sectionIndex)) {
-            SectionToggle(section, collapsedCount, expanded, sectionFocus, onToggle)
+            SectionToggle(section, collapsedCount, expanded, sectionFocus, onToggle, movesForInserts(motion, showMoreKey(sectionIndex)))
         }
     }
 }
@@ -784,21 +1020,38 @@ private fun androidx.compose.foundation.lazy.LazyListScope.feedSection(
 /** Keyed, so a focused toggle keeps its node (and focus) when the rows above it come and go. */
 private fun showMoreKey(sectionIndex: Int) = "show-more:$sectionIndex"
 
-/** One lazy key per item: a feed can list the same video twice, and a repeated key crashes the list. */
-private fun feedItemKeys(sectionIndex: Int, items: List<YtFeedItem>): List<String> {
+/** A section's row or card: its [index]th item, or a [FeedInsert] after one. */
+private sealed interface FeedEntry {
+    val key: String
+
+    class Item(override val key: String, val index: Int, val item: YtFeedItem) : FeedEntry
+
+    class Inserted(override val key: String, val insert: FeedInsert) : FeedEntry
+}
+
+/**
+ * [items] in order, each video followed by its entry of [pendingInserts], taken out as it is placed so that only the
+ * video's first showing has it. One lazy key per entry: a feed can list the same video twice, and a repeated key
+ * crashes the list.
+ */
+private fun feedEntries(sectionIndex: Int, items: List<YtFeedItem>, pendingInserts: MutableMap<String, FeedInsert>): List<FeedEntry> {
     val seen = HashMap<String, Int>()
-    return items.map { item ->
+    val entries = ArrayList<FeedEntry>(items.size + pendingInserts.size)
+    items.forEachIndexed { index, item ->
         val key = "item:$sectionIndex:${item.kind}:${item.id}"
         val repeat = seen[key] ?: 0
         seen[key] = repeat + 1
-        if (repeat == 0) key else "$key#$repeat"
+        entries += FeedEntry.Item(if (repeat == 0) key else "$key#$repeat", index, item)
+        if (item.kind != YtFeedItem.KIND_VIDEO) return@forEachIndexed
+        pendingInserts.remove(item.id)?.let { entries += FeedEntry.Inserted("insert:${it.key}", it) }
     }
+    return entries
 }
 
 /** A collapsible section's "Show more (N)" / "Show less": expanding focuses the first revealed item,
  *  collapsing keeps focus on the toggle. */
 @Composable
-private fun SectionToggle(section: YtSection, collapsedCount: Int, expanded: Boolean, focus: LoadMoreFocus, onToggle: () -> Unit) {
+private fun SectionToggle(section: YtSection, collapsedCount: Int, expanded: Boolean, focus: LoadMoreFocus, onToggle: () -> Unit, modifier: Modifier = Modifier) {
     val label = if (expanded) {
         stringResource(Res.string.show_less)
     } else {
@@ -807,7 +1060,7 @@ private fun SectionToggle(section: YtSection, collapsedCount: Int, expanded: Boo
     ShowMoreButton(
         label,
         expanded = expanded,
-        modifier = focus.control,
+        modifier = modifier.then(focus.control),
         onClick = {
             if (expanded) focus.collapse() else focus.reveal(collapsedCount)
             onToggle()
@@ -867,13 +1120,15 @@ private fun itemActions(item: YtFeedItem, coordinator: PlaybackCoordinator): Ite
     val subscribe = if (item.kind == YtFeedItem.KIND_CHANNEL) rememberChannelSubscriber(coordinator) else null
     val queueNext = stringResource(Res.string.queue_next)
     val queueLast = stringResource(Res.string.queue_last)
-    val liveLocked = LocalLiveLocked.current
+    val queueLocked = LocalLiveFollowing.current
     val entries = if (item.kind == YtFeedItem.KIND_VIDEO) {
         buildList {
             add(stringResource(Res.string.menu_play_single) to { coordinator.playSingle(item) })
             add(stringResource(Res.string.menu_start_radio) to { coordinator.playNow(item) })
-            add(queueNext to { coordinator.playNext(item) })
-            add(queueLast to { coordinator.playLater(item) })
+            if (!queueLocked) {
+                add(queueNext to { coordinator.playNext(item) })
+                add(queueLast to { coordinator.playLater(item) })
+            }
             if (ytPlaylists != null) {
                 add(stringResource(Res.string.menu_add_to_playlist) to { ytPlaylists.addToPlaylist(item.id) })
             }
@@ -907,8 +1162,8 @@ private fun itemActions(item: YtFeedItem, coordinator: PlaybackCoordinator): Ite
     // Keyed by everything the entries capture (a new capture joins the keys): equal inputs hand back the same instance,
     // so the row can skip.
     val labels = entries.map { it.first }
-    return remember(item, coordinator, downloadLauncher, quickPreset, removeFromTopTracks, ytPlaylists, removeFromYtPlaylist, share, subscribe, labels, liveLocked) {
-        ItemActions(entries, disabled = if (liveLocked) setOf(queueNext, queueLast) else emptySet())
+    return remember(item, coordinator, downloadLauncher, quickPreset, removeFromTopTracks, ytPlaylists, removeFromYtPlaylist, share, subscribe, labels) {
+        ItemActions(entries)
     }
 }
 
@@ -947,6 +1202,16 @@ private fun rememberChannelSubscriber(coordinator: PlaybackCoordinator): ((chann
 @Composable
 private fun FeedChips(state: Pager.State.Ready, pager: Pager) {
     if (state.chips.isEmpty() && state.sort.isEmpty()) return
+    var deleting by remember { mutableStateOf<YtChip?>(null) }
+    deleting?.let { chip ->
+        DeleteCustomFeedDialog(
+            onConfirm = {
+                deleting = null
+                pager.deleteCustomFeed(chip)
+            },
+            onDismiss = { deleting = null },
+        )
+    }
     // Keep-content reload either way: the list stays put with the tapped chip spinning, so a
     // failed chip fetch keeps the current data (error → snackbar) instead of blanking the screen.
     if (state.chipsWrap) {
@@ -958,7 +1223,7 @@ private fun FeedChips(state: Pager.State.Ready, pager: Pager) {
             verticalArrangement = Arrangement.spacedBy(DesignSpacing.Space8),
         ) {
             state.chips.forEach { chip ->
-                FeedChip(chip.title, selected = chip.selected, loading = chip.isReloading(state)) { pager.reload(chip.token) }
+                FeedChipItem(chip, state, pager) { deleting = it }
             }
             if (state.sort.isNotEmpty()) {
                 FeedSortMenu(state.sort) { token -> pager.reload(token) }
@@ -974,7 +1239,7 @@ private fun FeedChips(state: Pager.State.Ready, pager: Pager) {
         horizontalArrangement = Arrangement.spacedBy(DesignSpacing.Space8),
     ) {
         items(state.chips) { chip ->
-            FeedChip(chip.title, selected = chip.selected, loading = chip.isReloading(state)) { pager.reload(chip.token) }
+            FeedChipItem(chip, state, pager) { deleting = it }
         }
         if (state.sort.isNotEmpty()) {
             item { FeedSortMenu(state.sort) { token -> pager.reload(token) } }
@@ -992,7 +1257,7 @@ private fun FeedSortMenu(options: List<YtChip>, modifier: Modifier = Modifier, o
         ChipTapArea({ open = true }) { indication ->
             Row(
                 Modifier
-                    .clip(RoundedCornerShape(999.dp))
+                    .focusClip(RoundedCornerShape(999.dp))
                     .then(indication)
                     .chipPadding(leadingIcon = true),
                 horizontalArrangement = Arrangement.spacedBy(5.dp),
@@ -1033,26 +1298,176 @@ private fun FeedSortMenu(options: List<YtChip>, modifier: Modifier = Modifier, o
 private fun YtChip.isReloading(state: Pager.State.Ready): Boolean =
     state.refreshing && token != null && token == state.reloadingChipToken
 
+/** One chip of a feed's row: the create-a-custom-feed chip leads with "+", and the selected saved
+ *  custom feed carries ⋮ → Delete, which [onDelete] confirms. */
+@Composable
+private fun FeedChipItem(chip: YtChip, state: Pager.State.Ready, pager: Pager, onDelete: (YtChip) -> Unit) {
+    val deletable = chip.selected && chip.deleteToken != null && pager.supportsCustomFeeds
+    var menuOpen by remember { mutableStateOf(false) }
+    Box {
+        FeedChip(
+            chip.title,
+            selected = chip.selected,
+            loading = chip.isReloading(state) || (deletable && state.customFeedDeleting),
+            leadingIcon = if (chip.createsFeed) Icons.Default.Add else null,
+            onMore = if (deletable && !state.customFeedDeleting) ({ menuOpen = true }) else null,
+        ) { pager.reload(chip.token) }
+        DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+            DropdownMenuItem(
+                text = { Text(stringResource(Res.string.custom_feed_delete)) },
+                onClick = {
+                    menuOpen = false
+                    onDelete(chip)
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun DeleteCustomFeedDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    ElevatedBarDialog(
+        title = stringResource(Res.string.custom_feed_delete_title),
+        onDismiss = onDismiss,
+        canScrollBackward = false,
+        canScrollForward = false,
+        buttons = {
+            DialogSecondaryButton(stringResource(Res.string.dialog_cancel), onClick = onDismiss)
+            TextButton(onClick = onConfirm) {
+                Text(stringResource(Res.string.custom_feed_delete), color = MaterialTheme.colorScheme.error)
+            }
+        },
+    ) {
+        Text(
+            stringResource(Res.string.custom_feed_delete_message),
+            Modifier.fillMaxWidth().padding(horizontal = DesignSpacing.Space24, vertical = DesignSpacing.Space16),
+            style = MaterialTheme.typography.bodyMedium,
+            color = DesignColors.Ink,
+        )
+    }
+}
+
+/** The "+ Custom feed" chip's page: YouTube's form for describing a feed, its example prompts
+ *  (each adds to the prompt) and the submit, which then waits on the feed being built. */
+@Composable
+private fun CustomFeedFormPane(form: YtCustomFeedForm, state: Pager.State.Ready, pager: Pager) {
+    val failure = state.customFeedFailure
+    val failureText = failure?.let { it.userMessage?.let { said -> "$said (${it.code})" } ?: errorMessage(it.code) }
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        Column(
+            Modifier
+                .widthIn(max = DesignSpacing.FormMaxWidth)
+                .fillMaxWidth()
+                .padding(horizontal = DesignSpacing.MarginCompact, vertical = DesignSpacing.Space16),
+            verticalArrangement = Arrangement.spacedBy(DesignSpacing.Space16),
+        ) {
+            Text(
+                form.title ?: stringResource(Res.string.custom_feed_title),
+                style = TextStyle(fontSize = 18.sp, fontWeight = FontWeight.SemiBold),
+                color = DesignColors.InkStrong,
+            )
+            AppTextField(
+                value = state.customFeedPrompt,
+                onValueChange = pager::updateCustomFeedPrompt,
+                label = form.placeholder ?: stringResource(Res.string.custom_feed_prompt_hint),
+                singleLine = false,
+                isError = failure != null,
+                supportingText = failureText ?: "${state.customFeedPrompt.length}/${Pager.CUSTOM_FEED_PROMPT_MAX}",
+            )
+            if (form.suggestions.isNotEmpty()) {
+                Column {
+                    val arrow = if (LocalLayoutDirection.current == LayoutDirection.Rtl) {
+                        Icons.Default.SubdirectoryArrowLeft
+                    } else {
+                        Icons.Default.SubdirectoryArrowRight
+                    }
+                    form.suggestions.forEach { suggestion ->
+                        Row(
+                            Modifier
+                                .bleed(DesignSpacing.Space8, 0.dp)
+                                .fillMaxWidth()
+                                .focusClip(RoundedCornerShape(DesignSpacing.Space8))
+                                .clickable(enabled = !state.customFeedSubmitting, role = Role.Button) {
+                                    pager.appendCustomFeedSuggestion(suggestion)
+                                }
+                                .padding(DesignSpacing.Space8),
+                            horizontalArrangement = Arrangement.spacedBy(DesignSpacing.Space8),
+                        ) {
+                            Icon(arrow, null, Modifier.size(18.dp), tint = DesignColors.InkSoft)
+                            Text(suggestion, style = MaterialTheme.typography.bodyMedium, color = DesignColors.Ink)
+                        }
+                    }
+                }
+            }
+            if (state.customFeedSubmitting) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DesignSpacing.Space8),
+                ) {
+                    CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+                    Text(
+                        form.pendingMessage ?: stringResource(Res.string.custom_feed_building),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = DesignColors.InkSoft,
+                    )
+                }
+            } else {
+                Button(
+                    onClick = pager::createCustomFeed,
+                    enabled = state.customFeedPrompt.isNotBlank(),
+                    modifier = Modifier.focusRing(ButtonDefaults.shape),
+                ) { Text(stringResource(Res.string.custom_feed_create)) }
+            }
+            form.disclaimer?.let {
+                Text(it, style = MaterialTheme.typography.bodySmall, color = DesignColors.InkSoft)
+            }
+        }
+    }
+}
+
 /** One feed filter pill; [onClick] null = a non-interactive label in the same style. [choice] false
  *  when [selected] only emphasizes an action, so screen readers don't call it selected. [loading]
- *  spins after the title while the page it filters to loads. */
+ *  spins after the title while the page it filters to loads. [onMore] adds a trailing ⋮ of its own. */
 @Composable
-fun FeedChip(title: String, selected: Boolean, choice: Boolean = true, loading: Boolean = false, onClick: (() -> Unit)?) {
+fun FeedChip(
+    title: String,
+    selected: Boolean,
+    choice: Boolean = true,
+    loading: Boolean = false,
+    leadingIcon: ImageVector? = null,
+    onMore: (() -> Unit)? = null,
+    onClick: (() -> Unit)?,
+) {
     val contentColor = if (selected) Color.White else DesignColors.InkSoft
     ChipTapArea(onClick, selected = selected.takeIf { choice }) { indication ->
         Row(
             Modifier
-                .clip(RoundedCornerShape(999.dp))
+                .focusClip(RoundedCornerShape(999.dp))
                 .background(if (selected) DesignColors.Accent else Color.Transparent)
                 .border(1.dp, if (selected) DesignColors.Accent else DesignColors.Outline, RoundedCornerShape(999.dp))
                 .then(indication)
-                .chipPadding(),
+                .chipPadding(leadingIcon = leadingIcon != null),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(DesignSpacing.Space8),
+            horizontalArrangement = Arrangement.spacedBy(if (leadingIcon != null) 5.dp else DesignSpacing.Space8),
         ) {
+            if (leadingIcon != null) Icon(leadingIcon, null, Modifier.size(16.dp), tint = contentColor)
             Text(title, style = TextStyle(fontSize = ChipTextSize, color = contentColor), maxLines = 1)
             if (loading) {
                 CircularProgressIndicator(Modifier.size(12.dp), color = contentColor, strokeWidth = 2.dp)
+            }
+            if (onMore != null) {
+                // Laid out at the icon's size so the pill keeps its height; the overhang widens the touch target.
+                Box(
+                    Modifier
+                        .bleed(4.dp, 4.dp)
+                        .size(24.dp)
+                        .focusClip(RoundedCornerShape(999.dp))
+                        .clickable(role = Role.Button, onClick = onMore)
+                        .a11yActionLabel(stringResource(Res.string.cd_more)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(Icons.Default.MoreVert, null, Modifier.size(16.dp), tint = contentColor)
+                }
             }
         }
     }

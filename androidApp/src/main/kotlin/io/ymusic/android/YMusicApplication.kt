@@ -73,6 +73,7 @@ import io.ymusic.remoteconfig.ApiService
 import io.ymusic.remoteconfig.HttpApiService
 import io.ymusic.remoteconfig.RemoteConfig
 import io.ymusic.remoteconfig.RunningBundles
+import io.ymusic.remoteplay.HttpRemoteDevicesApi
 import io.ymusic.settings.AppSettings
 import io.ymusic.settings.flow
 import io.ymusic.settings.put
@@ -415,7 +416,7 @@ class YMusicApplication : Application() {
                         loaderYoutubeArt { checkNotNull(loaderRef) },
                         artLogger,
                         coverCache = ImageSourceCache(FileSystem.SYSTEM, cacheDir.resolve("image-cover-cache").toOkioPath(), 32L * 1024 * 1024),
-                        frameFallback = PlatformVideoFrameExtractor(this, artLogger),
+                        videoFrames = PlatformVideoFrameExtractor(this, artLogger),
                         extractorVersion = BuildConfig.BASE_VERSION_CODE.toString(),
                     )
                 },
@@ -492,8 +493,8 @@ class YMusicApplication : Application() {
                     }
                 }
         }
-        AudioFocusCoordinator(this, graph.player, graph.settings, appScope, rootLogger.fork("audio-focus")).start()
-        SystemAudioEffects(this, graph.player, graph.settings, appScope, rootLogger.fork("system-audio-fx")).start()
+        AudioFocusCoordinator(this, graph.localPlayer, graph.remotePlayMode.state, graph.settings, appScope, rootLogger.fork("audio-focus")).start()
+        SystemAudioEffects(this, graph.localPlayer, graph.settings, appScope, rootLogger.fork("system-audio-fx")).start()
         widgets.attach(graph)
         graph.pruneUngrantedFolders?.let { prune -> scope.launch { prune() } }
         scope.launch { StartupCleanups(this@YMusicApplication, graph.settings, rootLogger).run() }
@@ -669,6 +670,7 @@ class YMusicApplication : Application() {
             logger = rootLogger,
             playerCache = playerCache,
             systemAudioEffects = true,
+            remoteDeviceVolume = if (television) SystemMediaVolume.of(this) else null,
             audioFocusSetting = true,
             updates = shared.updates,
             legacyPremium = premium,
@@ -678,7 +680,11 @@ class YMusicApplication : Application() {
             fileRenaming = AndroidFileRenaming(contentResolver),
             api = shared.api,
             ymixClients = { baseUrl ->
-                YmixClients(HttpYmusicAccountApi(shared.http.engine, baseUrl, "android"), HttpYmixApi(shared.http.engine, baseUrl, "android"))
+                YmixClients(
+                    HttpYmusicAccountApi(shared.http.engine, baseUrl, "android"),
+                    HttpYmixApi(shared.http.engine, baseUrl, "android"),
+                    HttpRemoteDevicesApi(shared.http.engine, baseUrl, "android"),
+                )
             },
             devYmixUrl = BuildConfig.DEV_YMIX_URL.ifEmpty { null },
             storeBilling = supportStore,
@@ -767,6 +773,7 @@ class YMusicApplication : Application() {
                 val fn = deviceOwnerAuth ?: error("no-lock")
                 fn(title, subtitle)
             },
+            deviceName = { android.os.Build.MODEL },
             downloads = downloadService,
             createDocument = { name, mimeType ->
                 documentCreator?.invoke(name, mimeType)?.let { uri ->
@@ -783,6 +790,7 @@ class YMusicApplication : Application() {
                 }
             },
             devicePlaylists = AndroidDevicePlaylists(this) { permission -> permissionRequester?.invoke(permission) ?: false },
+            legacyImportSource = AndroidLegacyImportSource(this),
         ) { modifier ->
             // The ONE shared videoContainer is hosted at two call sites (the docked preview and Now
             // Playing). They're logically exclusive, but across a transition frame Compose builds the

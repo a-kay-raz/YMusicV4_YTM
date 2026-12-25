@@ -21,7 +21,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -53,6 +52,7 @@ import io.ymusic.ui.resources.ymusic_account_captcha_slider
 import io.ymusic.ui.resources.ymusic_account_captcha_title
 import io.ymusic.ui.resources.ymusic_account_captcha_wrong
 import io.ymusic.ui.resources.ymusic_account_verify
+import io.ymusic.ui.strings.stringResource
 import io.ymusic.ymusicaccount.CaptchaAnswer
 import io.ymusic.ymusicaccount.CaptchaChallenge
 import io.ymusic.ymusicaccount.TrackPoint
@@ -62,7 +62,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.decodeToImageBitmap
-import org.jetbrains.compose.resources.stringResource
 import projectcommon.log.captureUnlessEnvironmental
 import kotlin.time.TimeSource
 

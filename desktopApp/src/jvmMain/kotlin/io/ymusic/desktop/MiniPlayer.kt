@@ -39,6 +39,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -46,9 +47,10 @@ import androidx.compose.ui.window.ApplicationScope
 import androidx.compose.ui.window.Window
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.ymusic.imageloader.AsyncImage
-import io.ymusic.player.Player
 import io.ymusic.player.isPlaying
 import io.ymusic.ui.AppGraph
+import io.ymusic.ui.PlayerTransport
+import io.ymusic.ui.RemotePlayState
 import io.ymusic.ui.SlimSeekBar
 import io.ymusic.ui.a11yActionLabel
 import io.ymusic.ui.resources.Res
@@ -60,10 +62,12 @@ import io.ymusic.ui.resources.cd_pause
 import io.ymusic.ui.resources.cd_play
 import io.ymusic.ui.resources.cd_previous
 import io.ymusic.ui.resources.mini_player_nothing_playing
+import io.ymusic.ui.resources.remote_play_connecting
+import io.ymusic.ui.resources.remote_play_playing_on
 import io.ymusic.ui.seekBarA11y
 import io.ymusic.ui.skipSegmentFractions
+import io.ymusic.ui.strings.stringResource
 import kmpcommon.log.Logger
-import org.jetbrains.compose.resources.stringResource
 import java.awt.GraphicsEnvironment
 import java.awt.Point
 import java.awt.PopupMenu
@@ -177,7 +181,9 @@ private fun MiniPlayerContent(graph: AppGraph, onOpenApp: () -> Unit, onClose: (
     val queue by player.queue.collectAsStateWithLifecycle()
     val item = queue.currentItem
     val playing = status.state.isPlaying()
-    val liveLocked by graph.ymixFollowing.collectAsStateWithLifecycle()
+    val transport = graph.transport
+    val liveLocked by graph.ymixLocked.collectAsStateWithLifecycle()
+    val playingOn = graph.remotePlayMode.state.collectAsStateWithLifecycle().value as? RemotePlayState.On
 
     Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -207,14 +213,29 @@ private fun MiniPlayerContent(graph: AppGraph, onOpenApp: () -> Unit, onClose: (
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                item?.displaySubtitle?.let {
+                if (playingOn != null) {
                     Text(
-                        it,
+                        if (playingOn.reconnecting) {
+                            stringResource(Res.string.remote_play_connecting)
+                        } else {
+                            stringResource(Res.string.remote_play_playing_on, playingOn.device.name)
+                        },
                         fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = MaterialTheme.colorScheme.primary,
                     )
+                } else {
+                    item?.displaySubtitle?.let {
+                        Text(
+                            it,
+                            fontSize = 11.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
             }
             IconButton(onClick = onOpenApp, modifier = Modifier.size(30.dp).a11yActionLabel(stringResource(Res.string.cd_open_app))) {
@@ -227,7 +248,7 @@ private fun MiniPlayerContent(graph: AppGraph, onOpenApp: () -> Unit, onClose: (
 
         Spacer(Modifier.height(6.dp))
 
-        TrayProgressRow(player, liveLocked)
+        TrayProgressRow(transport, liveLocked)
 
         Spacer(Modifier.height(2.dp))
 
@@ -237,7 +258,7 @@ private fun MiniPlayerContent(graph: AppGraph, onOpenApp: () -> Unit, onClose: (
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(
-                onClick = { player.skipPrev() },
+                onClick = { transport.skipPrev() },
                 enabled = !liveLocked,
                 modifier = Modifier.size(32.dp).a11yActionLabel(stringResource(Res.string.cd_previous)),
             ) {
@@ -250,7 +271,7 @@ private fun MiniPlayerContent(graph: AppGraph, onOpenApp: () -> Unit, onClose: (
                 Icon(if (playing) Icons.Default.Pause else Icons.Default.PlayArrow, null, Modifier.size(26.dp))
             }
             IconButton(
-                onClick = { player.skipNext() },
+                onClick = { transport.skipNext() },
                 enabled = !liveLocked,
                 modifier = Modifier.size(32.dp).a11yActionLabel(stringResource(Res.string.cd_next)),
             ) {
@@ -262,7 +283,8 @@ private fun MiniPlayerContent(graph: AppGraph, onOpenApp: () -> Unit, onClose: (
 
 /** The position row, its own scope: the playhead ticks several times a second while playing. */
 @Composable
-private fun TrayProgressRow(player: Player, liveLocked: Boolean) {
+private fun TrayProgressRow(transport: PlayerTransport, liveLocked: Boolean) {
+    val player = transport.player
     val progress by player.progress.collectAsStateWithLifecycle()
     val skipSegments by player.skipSegments.collectAsStateWithLifecycle()
     val durationMs = progress.durationMs
@@ -277,7 +299,7 @@ private fun TrayProgressRow(player: Player, liveLocked: Boolean) {
         SlimSeekBar(
             fraction = if (durationMs > 0) (progress.positionMs.toFloat() / durationMs) else 0f,
             enabled = progress.seekable && durationMs > 0 && !liveLocked,
-            onSeek = { f -> player.seekTo((f * durationMs).toLong()) },
+            onSeek = { f -> transport.seekTo((f * durationMs).toLong()) },
             trackColor = MaterialTheme.colorScheme.surfaceVariant,
             skipFractions = skipFractions,
             modifier = Modifier.weight(1f).padding(horizontal = 8.dp),

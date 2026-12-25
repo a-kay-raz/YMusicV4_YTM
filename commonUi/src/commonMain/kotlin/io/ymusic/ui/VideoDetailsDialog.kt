@@ -40,12 +40,9 @@ import androidx.compose.material.icons.outlined.ThumbUp
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -111,11 +108,11 @@ import io.ymusic.ui.resources.video_details_reply
 import io.ymusic.ui.resources.video_details_reply_posted
 import io.ymusic.ui.resources.video_details_sign_in_to_comment
 import io.ymusic.ui.resources.video_details_sign_in_to_rate
+import io.ymusic.ui.strings.stringResource
 import kmpcommon.log.Logger
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 import projectcommon.error.errorCode
 
 /** One comments list — a video's top-level comments, or one thread's replies. */
@@ -471,8 +468,10 @@ private fun DetailsHeader(state: VideoDetailsState, details: YtVideoDetails, onO
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(8.dp))
-                    .then(if (url != null) Modifier.clickable { onOpenChannel(url, name) } else Modifier),
+                    .bleed(DesignSpacing.Space8, DesignSpacing.Space4)
+                    .focusClip(RoundedCornerShape(8.dp))
+                    .then(if (url != null) Modifier.clickable { onOpenChannel(url, name) } else Modifier)
+                    .padding(horizontal = DesignSpacing.Space8, vertical = DesignSpacing.Space4),
                 horizontalArrangement = Arrangement.spacedBy(DesignSpacing.Space16),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -547,7 +546,7 @@ private fun RatingPill(state: VideoDetailsState, details: YtVideoDetails) {
 private fun SharePill(onClick: () -> Unit) {
     Box(
         Modifier
-            .clip(RoundedCornerShape(999.dp))
+            .focusClip(RoundedCornerShape(999.dp))
             .background(DesignColors.SurfaceDim)
             .clickable(onClick = onClick)
             .a11yActionLabel(stringResource(Res.string.cd_share))
@@ -581,7 +580,12 @@ private fun Description(text: String) {
             Text(
                 stringResource(if (expanded) Res.string.show_less else Res.string.show_more),
                 style = androidx.compose.ui.text.TextStyle(fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = DesignColors.Ink),
-                modifier = Modifier.padding(top = DesignSpacing.Space8).clickable { expanded = !expanded },
+                modifier = Modifier
+                    .padding(top = DesignSpacing.Space8)
+                    .bleed(DesignSpacing.Space8, DesignSpacing.Space4)
+                    .focusClip(RoundedCornerShape(999.dp))
+                    .clickable { expanded = !expanded }
+                    .padding(horizontal = DesignSpacing.Space8, vertical = DesignSpacing.Space4),
             )
         }
     }
@@ -767,7 +771,11 @@ private fun CommentRow(
                 ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = openAuthor,
+                modifier = Modifier
+                    .bleed(DesignSpacing.Space8, DesignSpacing.Space4)
+                    .focusClip(RoundedCornerShape(999.dp))
+                    .then(openAuthor)
+                    .padding(horizontal = DesignSpacing.Space8, vertical = DesignSpacing.Space4),
             )
             if (state.editingId == comment.id) {
                 val snackbar = LocalSnackbar.current
@@ -824,7 +832,10 @@ private fun DeleteCommentConfirm(state: VideoDetailsState) {
     AlertDialog(
         onDismissRequest = { state.pendingDelete = null },
         title = { Text(stringResource(Res.string.video_details_delete_title)) },
-        text = { Text(stringResource(Res.string.video_details_delete_message)) },
+        text = {
+            DialogVolumeKeys()
+            Text(stringResource(Res.string.video_details_delete_message))
+        },
         confirmButton = {
             TextButton(onClick = {
                 state.pendingDelete = null
@@ -852,7 +863,7 @@ private fun CommentActions(state: VideoDetailsState, comment: YtComment, canRepl
         if (canLike || count != null) {
             Row(
                 Modifier
-                    .clip(RoundedCornerShape(999.dp))
+                    .focusClip(RoundedCornerShape(999.dp))
                     .then(
                         if (canLike) {
                             Modifier.toggleable(value = liked, role = Role.Checkbox) { state.rateComment(comment, YtVideoDetails.LIKE) }
@@ -879,7 +890,7 @@ private fun CommentActions(state: VideoDetailsState, comment: YtComment, canRepl
         if (canDislike) {
             Box(
                 Modifier
-                    .clip(RoundedCornerShape(999.dp))
+                    .focusClip(RoundedCornerShape(999.dp))
                     .toggleable(value = disliked, role = Role.Checkbox) { state.rateComment(comment, YtVideoDetails.DISLIKE) }
                     .a11yActionLabel(stringResource(Res.string.video_details_dislike))
                     .padding(DesignSpacing.Space4),
@@ -898,7 +909,7 @@ private fun CommentActions(state: VideoDetailsState, comment: YtComment, canRepl
                 stringResource(Res.string.video_details_reply),
                 style = androidx.compose.ui.text.TextStyle(fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = DesignColors.Ink),
                 modifier = Modifier
-                    .clip(RoundedCornerShape(999.dp))
+                    .focusClip(RoundedCornerShape(999.dp))
                     .clickable { state.openReply(comment) }
                     .padding(horizontal = DesignSpacing.Space8, vertical = DesignSpacing.Space4),
             )
@@ -914,7 +925,7 @@ private fun RepliesToggle(state: VideoDetailsState, comment: YtComment, focusReq
         style = androidx.compose.ui.text.TextStyle(fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = DesignColors.Accent),
         modifier = Modifier
             .padding(start = DesignSpacing.Space48 + DesignSpacing.Space16)
-            .clip(RoundedCornerShape(999.dp))
+            .focusClip(RoundedCornerShape(999.dp))
             .focusRequester(focusRequester)
             .clickable {
                 state.toggleReplies(comment)

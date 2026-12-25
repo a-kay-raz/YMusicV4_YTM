@@ -130,6 +130,7 @@ import io.ymusic.quickjs.QuickJsRuntime
 import io.ymusic.remoteconfig.HttpApiService
 import io.ymusic.remoteconfig.RemoteConfig
 import io.ymusic.remoteconfig.RunningBundles
+import io.ymusic.remoteplay.HttpRemoteDevicesApi
 import io.ymusic.settings.AppSettings
 import io.ymusic.settings.flow
 import io.ymusic.settings.put
@@ -174,6 +175,8 @@ import io.ymusic.ui.sponsorblock.DirectSponsorBlockApi
 import io.ymusic.ui.sponsorblock.SqliteSponsorBlockStore
 import io.ymusic.ui.sponsorblock.sponsorBlockJdbcDriver
 import io.ymusic.ui.startupFailedMessage
+import io.ymusic.ui.strings.getString
+import io.ymusic.ui.strings.stringResource
 import io.ymusic.ymix.HttpYmixApi
 import io.ymusic.ymusicaccount.HttpYmusicAccountApi
 import io.ymusic.ytmedia.YOUTUBE_USER_AGENT
@@ -211,9 +214,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import okio.FileSystem
 import okio.Path.Companion.toOkioPath
 import okio.Path.Companion.toPath
-import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
 import projectcommon.error.PLAYBACK_UNAVAILABLE_CODE
 import projectcommon.error.TechnicalException
 import java.awt.BorderLayout
@@ -403,7 +404,7 @@ fun main(args: Array<String>) {
             }
             stopInstanceListening()
             windowVisible = false
-            graph?.player?.clearQueue()
+            graph?.localPlayer?.clearQueue()
             quitScope.launch {
                 delay(QUIT_SAVE_DELAY)
                 // A pinned button keeps its Jump List after exit; tasks for a closed app would only relaunch it.
@@ -473,13 +474,13 @@ fun main(args: Array<String>) {
             transparent = true,
             onPreviewKeyEvent = preview@{ event ->
                 if (event.type != KeyEventType.KeyDown) return@preview false
-                if (handleGlobalShortcut(event, graph?.player, graph?.ymixFollowing?.value == true, graph?.pip?.nowPlayingOpen, frame)) return@preview true
+                if (handleGlobalShortcut(event, graph?.transport, graph?.pip?.nowPlayingOpen, frame)) return@preview true
                 val refresh = event.key == Key.F5 ||
                     ((event.isMetaPressed || event.isCtrlPressed) && event.key == Key.R)
                 if (refresh) graph?.requestRefresh()
                 refresh
             },
-            onKeyEvent = { event -> handleArrowShortcut(event, graph?.player, graph?.ymixFollowing?.value == true, showVolume) },
+            onKeyEvent = { event -> handleArrowShortcut(event, graph?.transport, graph?.remotePlayMode, showVolume) },
         ) {
             if (isWindows) followRendererTransparency() else paintWindowGround(Color.Transparent)
             LaunchedEffect(window) { window.minimumSize = minimumWindowSize() }
@@ -1192,9 +1193,14 @@ private suspend fun buildGraph(
         updates = desktopUpdates,
         api = api,
         ymixClients = { baseUrl ->
-            YmixClients(HttpYmusicAccountApi(http.engine, baseUrl, desktopOsKey()), HttpYmixApi(http.engine, baseUrl, desktopOsKey()))
+            YmixClients(
+                HttpYmusicAccountApi(http.engine, baseUrl, desktopOsKey()),
+                HttpYmixApi(http.engine, baseUrl, desktopOsKey()),
+                HttpRemoteDevicesApi(http.engine, baseUrl, desktopOsKey()),
+            )
         },
         devYmixUrl = DEV_YMIX_URL.ifEmpty { null },
+        deviceName = ::desktopHostName,
         remoteConfig = remoteConfig.config,
         createDocument = { name, _ -> pickSaveFile(name)?.let { file -> withContext(Dispatchers.IO) { FileSystem.SYSTEM.sink(file.toOkioPath()) } } },
         openDocument = { _ -> pickOpenFile()?.let { file -> withContext(Dispatchers.IO) { FileSystem.SYSTEM.source(file.toOkioPath()) } } },
@@ -1208,9 +1214,9 @@ private suspend fun buildGraph(
     // keys to the other apps unless YMUSIC_DEV_MEDIA_SESSION=1.
     if (DevInstance.usesMediaSession) {
         connectMediaSession(
-            player,
+            graph.player,
+            graph.transport,
             CoroutineScope(Dispatchers.Main),
-            liveLocked = graph.ymixFollowing,
             imageLoader = imageLoader,
             logger = rootLogger.fork("now-playing"),
         ) {
@@ -1697,6 +1703,16 @@ internal fun desktopOsKey(): String {
         os.contains("mac") || os.contains("darwin") -> "macos"
         os.contains("win") -> "windows"
         else -> "linux"
+    }
+}
+
+/** The computer's name; null when the system gives none. Blocks on a name lookup. */
+private fun desktopHostName(): String? {
+    System.getenv("COMPUTERNAME")?.ifBlank { null }?.let { return it }
+    return try {
+        java.net.InetAddress.getLocalHost().hostName.removeSuffix(".local").ifBlank { null }
+    } catch (_: java.net.UnknownHostException) {
+        null
     }
 }
 

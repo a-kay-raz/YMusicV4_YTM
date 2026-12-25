@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -15,8 +16,8 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,7 +53,7 @@ import io.ymusic.ui.resources.update_manual_hint
 import io.ymusic.ui.resources.update_ready
 import io.ymusic.ui.resources.update_up_to_date
 import io.ymusic.ui.resources.update_version
-import org.jetbrains.compose.resources.stringResource
+import io.ymusic.ui.strings.stringResource
 import projectcommon.error.DISK_FULL_CODE
 import projectcommon.error.NETWORK_CODE
 
@@ -69,10 +70,10 @@ import projectcommon.error.NETWORK_CODE
  *
  * "Ask later" hides it for the rest of this run (the update itself stays offered: the drawer still
  * flags it), except that a download the user started brings it back once ready; the next cold
- * start or a "Check for update" asks again.
+ * start or a "Check for update" asks again. [onShowing] hears whether it is up.
  */
 @Composable
-fun UpdateDialog(graph: AppGraph, recheck: Int = 0) {
+fun UpdateDialog(graph: AppGraph, recheck: Int = 0, onShowing: (Boolean) -> Unit = {}) {
     val updates = graph.updates ?: return
     val status by updates.status.collectAsStateWithLifecycle()
     val uriHandler = LocalUriHandler.current
@@ -88,6 +89,11 @@ fun UpdateDialog(graph: AppGraph, recheck: Int = 0) {
     if (offer.versionCode == dismissedVersion) return
     // A background download in flight never prompts on its own; it does once ready, or on "Check for update".
     if (!requested && download is UpdateDownload.Running && recheck == 0) return
+
+    DisposableEffect(Unit) {
+        onShowing(true)
+        onDispose { onShowing(false) }
+    }
 
     val blocked = updates.blockedReason
     val inPlace = blocked == null && offer.installInApp
@@ -202,7 +208,8 @@ private fun LinkText(text: String, onClick: () -> Unit) {
     Text(
         text,
         style = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = DesignColors.Accent),
-        modifier = Modifier.clickable(onClick = onClick).padding(vertical = DesignSpacing.Space4),
+        modifier = Modifier.bleed(DesignSpacing.Space8, 0.dp).focusClip(RoundedCornerShape(6.dp)).clickable(onClick = onClick)
+            .padding(horizontal = DesignSpacing.Space8, vertical = DesignSpacing.Space4),
     )
 }
 

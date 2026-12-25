@@ -19,7 +19,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -29,7 +28,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
@@ -45,8 +43,8 @@ import io.ymusic.ui.resources.sound_playback
 import io.ymusic.ui.resources.sound_reset
 import io.ymusic.ui.resources.sound_speed
 import io.ymusic.ui.resources.sound_volume
+import io.ymusic.ui.strings.stringResource
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
 import kotlin.math.round
 
@@ -92,13 +90,15 @@ internal fun PlaybackFxSheet(player: Player, onDismiss: () -> Unit) {
                 range = 0.25f..3f,
                 onChange = { player.speed = it },
             )
-            Spacer(Modifier.height(20.dp))
-            RateBlock(
-                title = stringResource(Res.string.sound_pitch, "").trim(),
-                value = config.pitchFactor,
-                range = 0.5f..2f,
-                onChange = { player.setPitch(it) },
-            )
+            if (LocalPlayingOn.current.takesSound) {
+                Spacer(Modifier.height(20.dp))
+                RateBlock(
+                    title = stringResource(Res.string.sound_pitch, "").trim(),
+                    value = config.pitchFactor,
+                    range = 0.5f..2f,
+                    onChange = { player.setPitch(it) },
+                )
+            }
         }
     }
 }
@@ -187,7 +187,7 @@ private fun RateChip(label: String, selected: Boolean, onClick: () -> Unit) {
                 color = if (selected) Color.White else DesignColors.InkSoft,
             ),
             modifier = Modifier
-                .clip(shape)
+                .focusClip(shape)
                 .background(if (selected) DesignColors.Accent else Color.Transparent)
                 .border(1.dp, if (selected) DesignColors.Accent else DesignColors.Outline, shape)
                 .then(indication)
@@ -220,7 +220,7 @@ private fun Stepper(label: String, onClick: () -> Unit) {
         label,
         style = TextStyle(fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = DesignColors.Accent),
         modifier = Modifier
-            .clip(RoundedCornerShape(999.dp))
+            .focusClip(RoundedCornerShape(999.dp))
             .clickable(interactionSource = interaction, indication = LocalIndication.current, role = Role.Button) {
                 if (!repeated) step()
             }

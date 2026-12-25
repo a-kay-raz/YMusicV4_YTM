@@ -41,6 +41,7 @@ class YmusicAccounts(
 ) {
     private val log = logger?.fork("ymusic-account")
     private val sessionLock = Mutex()
+    private val installIdLock = Mutex()
 
     /** Stored beside a cached account that can't be read: signed out, and sent once more only to end its session. */
     private val unreadableToken: String?
@@ -80,6 +81,21 @@ class YmusicAccounts(
 
     suspend fun logIn(login: String, password: String, captchaToken: String?) {
         signIn(api.logIn(login, password, captchaToken, installId()))
+    }
+
+    /** This install as the service knows it: what another install needs to open a session for it ([createDeviceSession]). */
+    suspend fun device(): YmusicDevice = YmusicDevice(installId(), api.platform)
+
+    /** A session of this account for another install ([device]): the token it signs in with ([signInWithToken]). */
+    suspend fun createDeviceSession(device: YmusicDevice, deviceName: String): String =
+        authed { api.createDeviceSession(it, device.installId, device.platform, deviceName) }
+
+    /** Ends a session [createDeviceSession] opened that never reached its device; best effort (it expires anyway). */
+    suspend fun endDeviceSession(token: String) = endOnService(token)
+
+    /** Signs in with a session another install of the account opened for this one; a token the service turns down is not kept. */
+    suspend fun signInWithToken(token: String) {
+        signIn(SignedInSession(token, api.me(token)))
     }
 
     /** Signed out here at once; ending the session on the service is best effort (it expires anyway). */
@@ -196,11 +212,12 @@ class YmusicAccounts(
         mutableState.value = YmusicAccountState.SignedOut
     }
 
+    /** This install's id (`x-install-id`), minted on first use; ymix counts a signed-out station listener by it. */
     @OptIn(ExperimentalUuidApi::class)
-    private suspend fun installId(): String {
+    suspend fun installId(): String = installIdLock.withLock {
         val saved = settings.flow(AppSettings.ymusicAccountInstallId).value
-        if (saved.isNotEmpty()) return saved
-        return Uuid.random().toString().also { settings.put(AppSettings.ymusicAccountInstallId, it) }
+        if (saved.isNotEmpty()) return@withLock saved
+        Uuid.random().toString().also { settings.put(AppSettings.ymusicAccountInstallId, it) }
     }
 
     /** The account the stored token is shown signed in as until refresh() answers, so the UI needn't wait for the network. */

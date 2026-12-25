@@ -25,9 +25,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -85,8 +83,8 @@ import io.ymusic.ui.resources.sound_preset_treble
 import io.ymusic.ui.resources.sound_preset_voice
 import io.ymusic.ui.resources.sound_reset
 import io.ymusic.ui.resources.sound_virtualizer_title
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
+import io.ymusic.ui.strings.StringResource
+import io.ymusic.ui.strings.stringResource
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2
@@ -153,7 +151,8 @@ private val EQ_PRESETS = listOf(
 /**
  * Equalizer: a mixing-desk bank of ten faders, a preset menu in the title bar, and bass / virtualizer knobs.
  * On shells that support it, a "Use system sound effects" switch heads it; the controls are read-only and dimmed
- * while [io.ymusic.player.PlaybackConfig.inAppAudioFx] is off.
+ * while [io.ymusic.player.PlaybackConfig.inAppAudioFx] is off. For a device played on, the switch is that device's
+ * own and shows only while on.
  */
 @Composable
 internal fun EqualizerFxSheet(graph: AppGraph, onDismiss: () -> Unit) {
@@ -191,7 +190,9 @@ internal fun EqualizerFxSheet(graph: AppGraph, onDismiss: () -> Unit) {
             Modifier.verticalScroll(scroll).padding(vertical = DesignSpacing.Space16),
             verticalArrangement = Arrangement.spacedBy(DesignSpacing.Space16),
         ) {
-            if (graph.systemAudioEffects) {
+            if (LocalPlayingOn.current != null) {
+                if (!enabled) SwitchRow(checked = true, Res.string.settings_system_audio_fx, Res.string.settings_system_audio_fx_hint)
+            } else if (graph.systemAudioEffects) {
                 ToggleRow(
                     graph,
                     AppSettings.systemAudioEffects,
@@ -205,7 +206,7 @@ internal fun EqualizerFxSheet(graph: AppGraph, onDismiss: () -> Unit) {
                     bands = bands,
                     enabled = enabled,
                     onPreampChange = { player.setPreamp(it) },
-                    onBandChange = { index, db -> player.setEqBands(bands.toMutableList().also { it[index] = db }) },
+                    onBandChange = { index, db -> player.setEqBand(index, db) },
                     modifier = controls,
                 )
                 if (enabled) {
@@ -251,7 +252,7 @@ private fun PresetMenu(bands: List<Float>, onSelect: (List<Float>) -> Unit) {
     Box {
         Row(
             Modifier
-                .clip(shape)
+                .focusClip(shape)
                 .background(DesignColors.SettingsCard)
                 .border(1.dp, DesignColors.OutlineSoft, shape)
                 .clickable(role = Role.DropdownList) { open = true }

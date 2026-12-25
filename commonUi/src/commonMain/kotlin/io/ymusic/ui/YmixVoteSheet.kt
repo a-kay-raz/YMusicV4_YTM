@@ -19,7 +19,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -57,10 +56,10 @@ import io.ymusic.ui.resources.ymix_vote_more
 import io.ymusic.ui.resources.ymix_vote_n
 import io.ymusic.ui.resources.ymix_vote_sheet_amount
 import io.ymusic.ui.resources.ymix_vote_yours
+import io.ymusic.ui.strings.pluralStringResource
+import io.ymusic.ui.strings.stringResource
 import io.ymusic.ymix.YmixMe
 import io.ymusic.ymix.YmixRoom
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
 /** Sizes of the vote sheet (VT-vote). */
@@ -124,6 +123,7 @@ internal fun VoteSheet(room: YmixRoom, target: VoteSheetTarget, me: YmixMe?, clo
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
             containerColor = DesignColors.SurfaceElevated,
         ) {
+            DialogVolumeKeys()
             Column(
                 Modifier.fillMaxWidth().navigationBarsPadding()
                     .padding(start = DesignSpacing.Space16 + DesignSpacing.Space4, end = DesignSpacing.Space16 + DesignSpacing.Space4, bottom = DesignSpacing.Space24),
@@ -240,7 +240,7 @@ internal fun VoteSheetBody(info: VoteSheetInfo, amount: Int, onAmount: (Int) -> 
 private fun SheetButton(text: String, filled: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(50)
     Box(
-        modifier.height(VoteSheetMetrics.ButtonHeight).clip(shape)
+        modifier.height(VoteSheetMetrics.ButtonHeight).focusClip(shape)
             .then(if (filled) Modifier.background(YmixAccent) else Modifier.border(1.dp, DesignColors.Outline, shape))
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = DesignSpacing.Space16),

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -14,17 +15,14 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
@@ -75,6 +73,10 @@ import io.ymusic.ui.resources.playlist_restore_title
 import io.ymusic.ui.resources.playlists_empty_desc
 import io.ymusic.ui.resources.playlists_empty_restore
 import io.ymusic.ui.resources.playlists_empty_title
+import io.ymusic.ui.strings.getPluralString
+import io.ymusic.ui.strings.getString
+import io.ymusic.ui.strings.pluralStringResource
+import io.ymusic.ui.strings.stringResource
 import kmpcommon.io.asAsyncSource
 import kmpcommon.io.buffer
 import kmphttp.json.JsonReader
@@ -90,10 +92,6 @@ import okio.Sink
 import okio.Source
 import okio.buffer
 import okio.use
-import org.jetbrains.compose.resources.getPluralString
-import org.jetbrains.compose.resources.getString
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import projectcommon.error.CodedError
 import projectcommon.error.TechnicalException
 import projectcommon.error.codedError
@@ -448,7 +446,7 @@ private fun ImportDevicePlaylistsDialog(
 }
 
 @Composable
-private fun CheckRow(checked: Boolean, enabled: Boolean, onToggle: () -> Unit, content: @Composable () -> Unit) {
+internal fun CheckRow(checked: Boolean, enabled: Boolean, onToggle: () -> Unit, content: @Composable RowScope.() -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -602,7 +600,7 @@ internal fun NoPlaylistsHint(state: PlaylistTransferState) {
             verticalArrangement = Arrangement.spacedBy(DesignSpacing.Space8),
         ) {
             if (state.canImport) {
-                Button(onClick = state::openImport, modifier = Modifier.focusRing(ButtonDefaults.shape), enabled = !state.busy) { Text(stringResource(Res.string.playlist_menu_import_device)) }
+                Button(onClick = state::openImport, enabled = !state.busy) { Text(stringResource(Res.string.playlist_menu_import_device)) }
             }
             if (state.canRestore) {
                 OutlinedButton(

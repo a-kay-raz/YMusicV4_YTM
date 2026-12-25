@@ -3,7 +3,6 @@ package io.ymusic.ui
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
@@ -16,8 +15,8 @@ import io.ymusic.ui.resources.playlist_skip_downloaded
 import io.ymusic.ui.resources.redownload_confirm
 import io.ymusic.ui.resources.redownload_message
 import io.ymusic.ui.resources.redownload_title
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
+import io.ymusic.ui.strings.pluralStringResource
+import io.ymusic.ui.strings.stringResource
 
 /** Asks before downloading a video the Library already holds; a confirmed re-download is saved as a
  *  new file (`name_1.ext`), never over the old one. */

@@ -48,6 +48,12 @@ class PlaybackCoordinator(
 ) {
     val player: Player get() = graph.player
 
+    /** [player]'s seeks and skips as every control sends them. */
+    val transport: PlayerTransport get() = graph.transport
+
+    /** What this device plays itself: its trail, failures and watch time are recorded, never another device's. */
+    private val local: Player get() = graph.localPlayer
+
     private val log = graph.logger?.fork("player")
     private val playHistory = graph.playHistory
     private val mediaStore = graph.mediaStore
@@ -58,18 +64,18 @@ class PlaybackCoordinator(
         // playability verdict is the user's to act on: a warning, not a crash.
         if (log != null) {
             scope.launch {
-                combine(player.status, player.queue, player.config) { status, queue, config ->
+                combine(local.status, local.queue, local.config) { status, queue, config ->
                     playTrail(status, queue, config)
                 }.distinctUntilChanged().collect { log.info(it) }
             }
             scope.launch {
-                player.queue.filter { it.queueId != null }.distinctUntilChangedBy { it.queueId }.collect { queue ->
+                local.queue.filter { it.queueId != null }.distinctUntilChangedBy { it.queueId }.collect { queue ->
                     log.info("queue origin=${queue.origin.name.lowercase()} size=${queue.items.size} index=${queue.currentIndex}")
                 }
             }
             scope.launch {
-                player.status.map { it.error }.distinctUntilChanged().collect { err ->
-                    val id = itemId(player.queue.value.currentItem)
+                local.status.map { it.error }.distinctUntilChanged().collect { err ->
+                    val id = itemId(local.queue.value.currentItem)
                     if (err != null && err.playability() != null) {
                         log.log(Logger.Level.WARN, "playability ${err.code} id=$id: ${err.message}")
                     } else if (err != null && err.code == PlayerError.FILE_MISSING) {
@@ -92,7 +98,7 @@ class PlaybackCoordinator(
         val pruneUngrantedFolders = graph.pruneUngrantedFolders
         if (pruneUngrantedFolders != null) {
             scope.launch {
-                player.status.map { it.error?.code == PlayerError.FOLDER_ACCESS_LOST }.distinctUntilChanged().collect { lost ->
+                local.status.map { it.error?.code == PlayerError.FOLDER_ACCESS_LOST }.distinctUntilChanged().collect { lost ->
                     if (lost) pruneUngrantedFolders()
                 }
             }
@@ -120,7 +126,7 @@ class PlaybackCoordinator(
                     }
                 }
                 try {
-                    combine(player.status, player.queue) { status, queue -> status to queue }
+                    combine(local.status, local.queue) { status, queue -> status to queue }
                         .collect { (status, queue) ->
                             val item = queue.currentItem
                             val prepared = status.state as? PlaybackState.Prepared
@@ -164,15 +170,17 @@ class PlaybackCoordinator(
     private var lastRequestQueueId: String? = null
 
     /** Play [video] now with its radio (a YouTube Mix) as the rest of the queue, loading as it plays;
-     *  its related videos when YouTube has no radio for it. */
+     *  its related videos when YouTube has no radio for it. The video playing now plays on; paused, it resumes. */
     fun playNow(video: YtFeedItem) {
         val items = listOf(video.toYtMedia())
         startOnce(queueRequest(QueueOrigin.Radio, items, 0, "radio:${video.id}")) {
-            player.setQueue(
-                items,
-                source = NextQueueSource.radio(graph.engines, video.id, log?.fork("queue-source")),
-                origin = QueueOrigin.Radio,
-            )
+            val source = NextQueueSource.radio(graph.engines, video.id, log?.fork("queue-source"))
+            if ((player.queue.value.currentItem as? PlayableItem.YtMedia)?.videoId == video.id) {
+                player.setQueueAround(items, 0, source = source, origin = QueueOrigin.Radio)
+                if (!player.status.value.playWhenReady) player.play()
+            } else {
+                player.setQueue(items, source = source, origin = QueueOrigin.Radio)
+            }
         }
     }
 
@@ -293,12 +301,7 @@ class PlaybackCoordinator(
      * item, a different item or a queue replaced since all start again.
      */
     private inline fun startOnce(request: QueueRequest, start: () -> Unit) {
-        // A TV goes straight to the full-screen video, as TV apps do.
-        if (platformIsTelevision) {
-            graph.nowPlayingQueueShown.value = false
-            graph.pip.fullscreenRequested.value = true
-            graph.pip.nowPlayingOpen.value = true
-        }
+        if (platformIsTelevision) graph.showNowPlaying()
         val queue = player.queue.value
         val status = player.status.value
         val repeat = request == lastRequest &&

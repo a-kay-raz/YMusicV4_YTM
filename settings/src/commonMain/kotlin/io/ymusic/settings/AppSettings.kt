@@ -164,8 +164,17 @@ object AppSettings {
     /** A random UUID per install for the account service's sign-up limits. */
     val ymusicAccountInstallId = StringSetting("ymusicAccount.installId", "")
 
+    /**
+     * Other devices signed in to the same ymusic account may control this one's playback (remote play). Read on a
+     * TV or desktop, the devices that let themselves be controlled.
+     */
+    val remoteControlAllowed = BoolSetting("remotePlay.allowControl", true)
+
     /** The ymix service's last answer to whether ymix is on; false until it first answers. */
     val ymixEnabled = BoolSetting("ymix.enabled", false)
+
+    /** The ymix service's last answer to whether it has stations; false until it first answers. */
+    val ymixStations = BoolSetting("ymix.stations", false)
 
     /** The ymix room last picked (`global` or a country code); empty = global. */
     val ymixRoom = StringSetting("ymix.room", "")
@@ -188,6 +197,9 @@ object AppSettings {
 
     /** The versionCode a blocked native library was last reported for: one event per version, not per launch. */
     val nativeBlockReportedVersion = IntSetting("telemetry.nativeBlockReportedVersion", 0)
+
+    /** The one-time offer to import from YMusic V3 was answered (Android); Settings keeps offering it. */
+    val legacyImportAnswered = BoolSetting("legacyImport.answered", false)
 
     /**
      * Theme: "light" | "dark" | "amoled" (dark on pure black), or empty to follow the system appearance.
@@ -241,4 +253,6 @@ object AppSettings {
      */
     val stableVolume = BoolSetting("playback.stableVolume", true)
 
+    /** This install's id and ymusic sign-in: a copy restored or transferred onto another device must not hold them. */
+    val deviceLocalKeys: Set<String> = setOf(ymusicAccountInstallId.key, ymusicAccountToken.key, ymusicAccountCache.key)
 }

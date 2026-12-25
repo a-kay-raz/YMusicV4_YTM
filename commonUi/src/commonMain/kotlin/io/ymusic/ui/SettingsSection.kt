@@ -17,8 +17,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
+import io.ymusic.ui.strings.StringResource
+import io.ymusic.ui.strings.stringResource
 
 /** One Settings group: an accent header over a bordered rounded box holding its rows. The border
  *  keeps the box visible where the card fill matches the ground (AMOLED pure black). */

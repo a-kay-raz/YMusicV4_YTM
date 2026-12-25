@@ -20,7 +20,6 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -55,10 +54,10 @@ import io.ymusic.ui.resources.yt_playlist_from_queue
 import io.ymusic.ui.resources.yt_playlist_privacy_private
 import io.ymusic.ui.resources.yt_playlist_privacy_public
 import io.ymusic.ui.resources.yt_playlist_privacy_unlisted
+import io.ymusic.ui.strings.stringResource
 import kmpcommon.log.Logger
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 import projectcommon.error.errorCode
 
 /** Opens the YouTube-playlist flows over the app shell; null outside it. Signed out, each explains

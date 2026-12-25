@@ -23,7 +23,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
@@ -31,8 +30,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
@@ -84,10 +81,10 @@ import io.ymusic.ui.resources.playlist_target_none
 import io.ymusic.ui.resources.playlist_uncheck_all
 import io.ymusic.ui.resources.playlist_uncheck_downloaded
 import io.ymusic.ui.resources.playlist_videos_loaded
+import io.ymusic.ui.strings.getPluralString
+import io.ymusic.ui.strings.pluralStringResource
+import io.ymusic.ui.strings.stringResource
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.getPluralString
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
 /** Video heights a playlist download can ask for; each video takes its nearest available. */
 
@@ -188,7 +185,7 @@ fun PlaylistDownloadScreen(graph: AppGraph, session: PlaylistDownloadSession, on
                     if (picked.any { it.id in offline }) confirming = picked else startDownload(picked)
                 },
                 enabled = count > 0,
-                modifier = Modifier.widthIn(max = CONTENT_MAX_WIDTH).fillMaxWidth().height(48.dp).focusRing(RoundedCornerShape(12.dp)),
+                modifier = Modifier.widthIn(max = CONTENT_MAX_WIDTH).fillMaxWidth().height(48.dp),
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = downloadPrimary, contentColor = Color.White),
             ) {
@@ -321,7 +318,9 @@ private fun OptionsCard(
             }
         }
         Row(
-            Modifier.fillMaxWidth().toggleable(value = session.indexPrefix, role = Role.Switch) { session.indexPrefix = it },
+            Modifier.fillMaxWidth().bleed(DesignSpacing.Space8, DesignSpacing.Space4).focusClip(RoundedCornerShape(8.dp))
+                .toggleable(value = session.indexPrefix, role = Role.Switch) { session.indexPrefix = it }
+                .padding(horizontal = DesignSpacing.Space8, vertical = DesignSpacing.Space4),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(DesignSpacing.Space16),
         ) {

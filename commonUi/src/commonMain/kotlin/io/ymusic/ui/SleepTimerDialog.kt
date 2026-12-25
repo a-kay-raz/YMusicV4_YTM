@@ -13,7 +13,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -45,9 +44,9 @@ import io.ymusic.ui.resources.sleep_pausing_in
 import io.ymusic.ui.resources.sleep_start
 import io.ymusic.ui.resources.sleep_stops_at
 import io.ymusic.ui.resources.sleep_turn_off
+import io.ymusic.ui.strings.stringResource
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 import kotlin.time.Clock
 

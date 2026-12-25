@@ -18,7 +18,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
@@ -26,13 +25,13 @@ import androidx.compose.ui.unit.dp
 import io.ymusic.player.Player
 import io.ymusic.ui.resources.Res
 import io.ymusic.ui.resources.cd_voice_search
+import io.ymusic.ui.strings.stringResource
 import kmpcommon.log.Logger
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 
 /** What the shell's recognizer hears of one spoken query. The flow ends after [Final] or [NoMatch];
  *  ending with neither means the user canceled. */
@@ -120,7 +119,7 @@ internal fun VoiceMicButton(
                 drawCircle(accent.copy(alpha = 0.32f), radius * (1.08f + 0.17f * loudness))
             }
             .focusRing(CircleShape)
-            .clip(CircleShape)
+            .focusClip(CircleShape)
             .background(if (listening) accent else DesignColors.FieldPill)
             .a11yActionLabel(stringResource(Res.string.cd_voice_search))
             .clickable(role = Role.Button, onClick = onClick),

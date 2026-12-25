@@ -21,7 +21,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,7 +29,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -59,8 +57,8 @@ import io.ymusic.ui.resources.settings_caption_style
 import io.ymusic.ui.resources.settings_caption_style_hint
 import io.ymusic.ui.resources.sound_ok
 import io.ymusic.ui.resources.sound_reset
+import io.ymusic.ui.strings.stringResource
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 import kotlin.math.round
 import kotlin.math.roundToInt
 
@@ -253,7 +251,7 @@ private fun Swatches(colors: List<String>, selected: String, onPick: (String) ->
             Box(
                 Modifier
                     .size(DesignSpacing.Space32)
-                    .clip(CircleShape)
+                    .focusClip(CircleShape)
                     .clickable(role = Role.RadioButton) { onPick(hex) }
                     .drawBehind {
                         val outer = size.minDimension / 2

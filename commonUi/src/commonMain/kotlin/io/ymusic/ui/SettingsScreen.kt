@@ -17,7 +17,6 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,6 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -51,24 +51,27 @@ import io.ymusic.ui.resources.dialog_cancel
 import io.ymusic.ui.resources.settings_audio_focus
 import io.ymusic.ui.resources.settings_audio_focus_apps
 import io.ymusic.ui.resources.settings_audio_focus_calls
+import io.ymusic.ui.resources.settings_auto_update
 import io.ymusic.ui.resources.settings_content_locale_hint
 import io.ymusic.ui.resources.settings_content_region
+import io.ymusic.ui.resources.settings_crash_reports
 import io.ymusic.ui.resources.settings_enable_pip
 import io.ymusic.ui.resources.settings_enable_pip_hint
 import io.ymusic.ui.resources.settings_eq_hint
 import io.ymusic.ui.resources.settings_language
+import io.ymusic.ui.resources.settings_licenses
 import io.ymusic.ui.resources.settings_section_about
 import io.ymusic.ui.resources.settings_section_appearance
 import io.ymusic.ui.resources.settings_section_content
-import io.ymusic.ui.resources.settings_section_devices
 import io.ymusic.ui.resources.settings_section_downloads
 import io.ymusic.ui.resources.settings_section_playback
-import io.ymusic.ui.resources.settings_section_ymix
+import io.ymusic.ui.resources.settings_show_fps
 import io.ymusic.ui.resources.settings_speed_hint
 import io.ymusic.ui.resources.settings_sponsor_block
 import io.ymusic.ui.resources.settings_sponsor_block_hint
 import io.ymusic.ui.resources.settings_stable_volume
 import io.ymusic.ui.resources.settings_stable_volume_hint
+import io.ymusic.ui.resources.settings_stats
 import io.ymusic.ui.resources.settings_theme
 import io.ymusic.ui.resources.settings_theme_amoled
 import io.ymusic.ui.resources.settings_theme_dark
@@ -80,19 +83,18 @@ import io.ymusic.ui.resources.settings_versions_engine
 import io.ymusic.ui.resources.settings_versions_player
 import io.ymusic.ui.resources.sound_eq
 import io.ymusic.ui.resources.sound_speed
+import io.ymusic.ui.strings.StringResource
+import io.ymusic.ui.strings.stringResource
 import kmpcommon.log.Logger
 import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import projectcommon.error.runSuspendCatching
 import projectcommon.log.captureUnlessEnvironmental
 
 @Composable
-fun SettingsScreen(graph: AppGraph, signedIn: Boolean = false, onLogin: () -> Unit = {}) {
+internal fun SettingsScreen(graph: AppGraph, youtube: YouTubeAccountUi, onLogin: () -> Unit, onOpenYouTubeAccount: () -> Unit) {
     val scope = rememberCoroutineScope()
     val uiLanguage by remember(graph) { graph.settings.flow(AppSettings.uiLanguage) }.collectAsStateWithLifecycle()
     val theme by remember(graph) { graph.settings.flow(AppSettings.theme) }.collectAsStateWithLifecycle()
@@ -164,10 +166,11 @@ fun SettingsScreen(graph: AppGraph, signedIn: Boolean = false, onLogin: () -> Un
                 loading = loadingOptions,
                 onSelect = { code -> pickLocale(gl = code) },
             )
+            LegacyImportRow(graph)
         }
         SettingsSection(Res.string.settings_section_playback) {
             SoundRow(graph, speed = true)
-            SoundRow(graph, speed = false)
+            if (LocalPlayingOn.current.takesSound) SoundRow(graph, speed = false)
             CaptionStyleRow(graph)
             ToggleRow(graph, AppSettings.enablePip, Res.string.settings_enable_pip, Res.string.settings_enable_pip_hint)
             if (graph.audioFocusSetting) AudioFocusRow(graph)
@@ -183,18 +186,7 @@ fun SettingsScreen(graph: AppGraph, signedIn: Boolean = false, onLogin: () -> Un
         if (graph.downloads != null) {
             SettingsSection(Res.string.settings_section_downloads) { DownloadSettingsRows(graph) }
         }
-        if (graph.exportSessionCookies != null && graph.scanQrCode != null &&
-            graph.confirmDeviceOwner != null && graph.api != null
-        ) {
-            SettingsSection(Res.string.settings_section_devices) {
-                LinkDevicesRow(graph, signedIn = signedIn, onLogin = onLogin)
-            }
-        }
-        val ymix by graph.ymix.collectAsStateWithLifecycle()
-        val ymixEnabled by remember(ymix) { ymix?.room?.enabled ?: MutableStateFlow(false) }.collectAsStateWithLifecycle()
-        ymix?.takeIf { ymixEnabled }?.let { services ->
-            key(services) { SettingsSection(Res.string.settings_section_ymix) { YmusicAccountRow(graph, services.accounts, services.purchases) } }
-        }
+        AccountsSection(graph, youtube, onLogin, onOpenYouTubeAccount)
         SettingsSection(Res.string.settings_section_about) {
             VersionsRow(graph)
         }
@@ -235,10 +227,16 @@ private fun SoundRow(graph: AppGraph, speed: Boolean) {
 internal fun ToggleRow(graph: AppGraph, setting: BoolSetting, title: StringResource, hint: StringResource) {
     val scope = rememberCoroutineScope()
     val enabled by remember(graph, setting) { graph.settings.flow(setting) }.collectAsStateWithLifecycle()
+    SwitchRow(enabled, title, hint, Modifier.toggleable(value = enabled, role = Role.Switch) { scope.launch { graph.settings.put(setting, it) } })
+}
+
+/** [ToggleRow]'s look for a switch shown as [checked], doing what [modifier] makes it do. */
+@Composable
+internal fun SwitchRow(checked: Boolean, title: StringResource, hint: StringResource, modifier: Modifier = Modifier) {
     Row(
         Modifier
             .fillMaxWidth()
-            .toggleable(value = enabled, role = Role.Switch) { scope.launch { graph.settings.put(setting, it) } }
+            .then(modifier)
             .padding(horizontal = DesignSpacing.SettingsRowHorizontal, vertical = DesignSpacing.SettingsRowVertical),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -254,7 +252,7 @@ internal fun ToggleRow(graph: AppGraph, setting: BoolSetting, title: StringResou
                 modifier = Modifier.padding(top = DesignSpacing.Space2),
             )
         }
-        CompactSwitch(enabled)
+        CompactSwitch(checked)
     }
 }
 
@@ -299,6 +297,7 @@ private fun AudioFocusRow(graph: AppGraph) {
     }
 }
 
+
 /** Informational only: the app build and the JS bundle revisions in effect ("—" until a bundle has run). */
 @Composable
 private fun VersionsRow(graph: AppGraph) {
@@ -329,6 +328,9 @@ private fun VersionsRow(graph: AppGraph) {
         )
     }
 }
+
+/** Settings → Open source licenses: the shipped third-party components ([OssComponents]) in the
+ *  ElevatedBarDialog idiom (see [LocalePickerDialog]). */
 
 /**
  * The content-region picker. [current] is the WORKING region — YouTube's own answer, whether

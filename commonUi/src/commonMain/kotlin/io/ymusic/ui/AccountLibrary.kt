@@ -31,7 +31,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -50,7 +49,7 @@ import io.ymusic.ui.resources.account_subscriptions
 import io.ymusic.ui.resources.account_switch
 import io.ymusic.ui.resources.account_watch_history
 import io.ymusic.ui.resources.account_watch_later
-import org.jetbrains.compose.resources.stringResource
+import io.ymusic.ui.strings.stringResource
 
 /**
  * The signed-in Discover "Library" tab (design/final/library.html): the account header (avatar ·
@@ -223,7 +222,7 @@ private fun AccountNavChip(target: NavTarget, onDeeplink: ((String, String?) -> 
         Row(
             Modifier
                 .border(1.dp, DesignColors.OutlineSoft, shape)
-                .clip(shape)
+                .focusClip(shape)
                 .then(indication)
                 .chipPadding(leadingIcon = true),
             verticalAlignment = Alignment.CenterVertically,

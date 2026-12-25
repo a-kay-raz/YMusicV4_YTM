@@ -26,7 +26,6 @@ import androidx.compose.material.icons.filled.VerticalAlignTop
 import androidx.compose.material.icons.outlined.RemoveCircleOutline
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -60,9 +59,9 @@ import io.ymusic.ui.resources.dialog_cancel
 import io.ymusic.ui.resources.dialog_save
 import io.ymusic.ui.resources.dialog_undo
 import io.ymusic.ui.resources.menu_remove_from_playlist
+import io.ymusic.ui.strings.stringResource
 import kmpcommon.log.Logger
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
 import projectcommon.error.TechnicalException
 import projectcommon.error.codedError
 import kotlin.coroutines.cancellation.CancellationException
@@ -206,7 +205,7 @@ private fun StackingChip(size: Int, onReset: () -> Unit) {
     val label = stringResource(Res.string.arrange_stacking, size)
     Row(
         Modifier
-            .clip(RoundedCornerShape(999.dp))
+            .focusClip(RoundedCornerShape(999.dp))
             .border(1.dp, DesignColors.Accent, RoundedCornerShape(999.dp))
             .background(DesignColors.Accent.copy(alpha = 0.14f))
             .clickable(onClick = onReset)

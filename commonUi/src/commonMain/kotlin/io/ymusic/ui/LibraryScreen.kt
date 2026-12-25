@@ -43,6 +43,7 @@ import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.NewReleases
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlaylistRemove
 import androidx.compose.material.icons.filled.Refresh
@@ -55,7 +56,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -157,6 +157,8 @@ import io.ymusic.ui.resources.playlist_name_hint
 import io.ymusic.ui.resources.playlist_new
 import io.ymusic.ui.resources.playlist_recent_play
 import io.ymusic.ui.resources.playlist_recent_play_desc
+import io.ymusic.ui.resources.playlist_recently_added
+import io.ymusic.ui.resources.playlist_recently_added_desc
 import io.ymusic.ui.resources.playlist_remove_selected_message
 import io.ymusic.ui.resources.playlist_remove_selected_title
 import io.ymusic.ui.resources.playlist_rename_confirm
@@ -176,6 +178,10 @@ import io.ymusic.ui.resources.sort_type
 import io.ymusic.ui.resources.unknown_album
 import io.ymusic.ui.resources.unknown_artist
 import io.ymusic.ui.resources.unknown_genre
+import io.ymusic.ui.resources.ymix_create_station
+import io.ymusic.ui.strings.StringResource
+import io.ymusic.ui.strings.pluralStringResource
+import io.ymusic.ui.strings.stringResource
 import kmpcommon.log.Logger
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -187,9 +193,6 @@ import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import projectcommon.error.TechnicalException
 import projectcommon.error.errorCode
 
@@ -861,7 +864,7 @@ internal fun librarySongColumns(width: androidx.compose.ui.unit.Dp): Int {
 /** Songs, and the songs shown in the Folders tab: name / date added / audio-before-video / track number. */
 private val songSortOptions = listOf(
     SortOption<MediaStoreItem>(Res.string.sort_name, compareBy { it.title.lowercase() }),
-    SortOption(Res.string.sort_date_added, compareBy { it.createdAt }),
+    SortOption(Res.string.sort_date_added, compareBy { it.dateAdded }),
     SortOption(Res.string.sort_type, compareBy({ if (it.videoCodec != null) 1 else 0 }, { it.title.lowercase() })),
     SortOption(Res.string.sort_track_number, compareBy({ it.trackNumber == null }, { it.trackNumber }, { it.title.lowercase() })),
 )
@@ -882,8 +885,8 @@ private val playlistSortOptions = listOf(
 )
 
 /** The songs inside a USER playlist: the playlist's own order (default; [PLAYLIST_MANUAL_SORT], set in
- *  the arrange dialog), by when they were added, or by name. The system playlists (Recent play / Top
- *  tracks) keep their intrinsic order and offer no sort. */
+ *  the arrange dialog), by when they were added, or by name. The system playlists (Recent play /
+ *  Recently added / Top tracks) keep their intrinsic order and offer no sort. */
 private val playlistSongSortOptions = listOf(
     SortOption<PlaylistItemDetail>(Res.string.sort_last_added, compareBy { it.addedAt }),
     SortOption(Res.string.sort_name, compareBy { it.mediaItem.title.lowercase() }),
@@ -958,7 +961,7 @@ private fun CrumbText(label: String, last: Boolean, onClick: () -> Unit) {
         ),
         maxLines = 1,
         modifier = Modifier
-            .clip(RoundedCornerShape(6.dp))
+            .focusClip(RoundedCornerShape(6.dp))
             .clickable(enabled = !last, onClick = onClick)
             .padding(horizontal = 4.dp, vertical = 4.dp),
     )
@@ -1107,11 +1110,17 @@ internal fun DeleteFromDiskDialog(
 
 // ---- playlists ----
 
-// Sentinel ids for the computed "system" playlists — they aren't rows in the store (see
-// PlayHistoryStore), so they use negative ids that AUTOINCREMENT user playlists (always positive)
-// never collide with.
+// Sentinel ids for the computed "system" playlists — they aren't rows in the store, so they use
+// negative ids that AUTOINCREMENT user playlists (always positive) never collide with.
 private const val SMART_RECENT_PLAY = -1L
+private const val SMART_RECENTLY_ADDED = -2L
 private const val SMART_TOP_TRACKS = -3L
+
+private const val RECENTLY_ADDED_LIMIT = 50
+
+/** The Recently added system playlist: the newest [RECENTLY_ADDED_LIMIT] songs by [MediaStoreItem.dateAdded]. */
+fun recentlyAddedSongs(songs: List<MediaStoreItem>): List<MediaStoreItem> =
+    songs.sortedByDescending { it.dateAdded }.take(RECENTLY_ADDED_LIMIT)
 
 /** One row in the Playlists list: either a computed system playlist or a user-created one. */
 private sealed interface PlaylistEntry {
@@ -1129,10 +1138,10 @@ private data class UserEntry(val playlist: Playlist, val count: Int, val artUrl:
     override val id get() = playlist.id
 }
 
-/** The system playlists, pinned above the user playlists in this fixed order. (No "Last added" —
- *  the Songs tab's "Date added" sort already covers it.) */
+/** The system playlists, pinned above the user playlists in this fixed order. */
 private val smartPlaylists = listOf(
     SmartEntry(SMART_RECENT_PLAY, Res.string.playlist_recent_play, Res.string.playlist_recent_play_desc, Icons.Default.History),
+    SmartEntry(SMART_RECENTLY_ADDED, Res.string.playlist_recently_added, Res.string.playlist_recently_added_desc, Icons.Default.NewReleases),
     SmartEntry(SMART_TOP_TRACKS, Res.string.playlist_top_tracks, Res.string.playlist_top_tracks_desc, Icons.Default.Whatshot),
 )
 
@@ -1184,6 +1193,10 @@ private fun PlaylistsTab(
         if (id > 0) {
             // Item changes too: a member queued by video id resolves (appears) once its download lands.
             merge(store.playlistChanges(id).map { }, store.itemsChanges()).collect { userItems = store.playlistItemDetails(id) }
+            return@LaunchedEffect
+        }
+        if (id == SMART_RECENTLY_ADDED) {
+            systemSongs = withContext(Dispatchers.Default) { recentlyAddedSongs(content.songs) }
             return@LaunchedEffect
         }
         val history = playHistory
@@ -1500,12 +1513,14 @@ private fun playlistDisplay(entry: PlaylistEntry): Triple<String, String, ImageV
     )
 }
 
-/** The user-playlist overflow menu — rename / delete. Empty for a system playlist (no menu shown). */
+/** The user-playlist overflow menu: Create station where ymix is on, rename, delete. A system playlist has none. */
 @Composable
 private fun playlistActions(playlist: Playlist, onRename: () -> Unit, onDelete: () -> Unit): ItemActions {
+    val stationCreator = LocalStationCreator.current
+    val createStation = stringResource(Res.string.ymix_create_station)
     val rename = stringResource(Res.string.menu_rename)
     val delete = stringResource(Res.string.menu_delete_playlist)
-    return ItemActions(listOf(rename to onRename, delete to onDelete))
+    return ItemActions(listOfNotNull(stationCreator?.let { creator -> createStation to { creator.fromLibrary(playlist) } }, rename to onRename, delete to onDelete))
 }
 
 /** The Playlists toolbar: the "+ New playlist" pill on the left, the sort control and [menu] on the right. */
@@ -1709,7 +1724,7 @@ internal fun LibraryChip(label: String, selected: Boolean, icon: ImageVector? = 
     ChipTapArea(onClick, selected = selected) { indication ->
         Row(
             Modifier
-                .clip(RoundedCornerShape(999.dp))
+                .focusClip(RoundedCornerShape(999.dp))
                 .background(if (selected) DesignColors.Accent else Color.Transparent)
                 .border(1.dp, if (selected) DesignColors.Accent else DesignColors.OutlineSoft, RoundedCornerShape(999.dp))
                 .then(indication)
@@ -1745,7 +1760,7 @@ private fun ScanPill(scan: ScanAction, controller: ScanController, label: String
             },
             style = TextStyle(fontSize = ChipTextSize, fontWeight = FontWeight.Medium, color = DesignColors.Ink),
             modifier = Modifier
-                .clip(RoundedCornerShape(999.dp))
+                .focusClip(RoundedCornerShape(999.dp))
                 .border(1.dp, DesignColors.OutlineSoft, RoundedCornerShape(999.dp))
                 .then(indication)
                 .chipPadding(),
@@ -1998,24 +2013,31 @@ private fun SelectionPlayMenu(selection: MultiSelection<Long>, selected: List<Me
     val play = stringResource(Res.string.menu_play)
     val next = stringResource(Res.string.queue_next)
     val last = stringResource(Res.string.queue_last)
-    val liveLocked = LocalLiveLocked.current
+    val queueLocked = LocalLiveFollowing.current
     MoreMenu(
         ItemActions(
-            listOf(
-                play to {
-                    coordinator.playLocal(selected, 0)
-                    selection.end()
-                },
-                next to {
-                    coordinator.queueLocalNext(selected)
-                    selection.end()
-                },
-                last to {
-                    coordinator.queueLocalLast(selected)
-                    selection.end()
-                },
-            ),
-            disabled = if (liveLocked) setOf(next, last) else emptySet(),
+            buildList {
+                add(
+                    play to {
+                        coordinator.playLocal(selected, 0)
+                        selection.end()
+                    },
+                )
+                if (!queueLocked) {
+                    add(
+                        next to {
+                            coordinator.queueLocalNext(selected)
+                            selection.end()
+                        },
+                    )
+                    add(
+                        last to {
+                            coordinator.queueLocalLast(selected)
+                            selection.end()
+                        },
+                    )
+                }
+            },
         ),
         inFocusableItem = false,
     )
@@ -2044,12 +2066,14 @@ private fun songActions(song: MediaStoreItem, coordinator: PlaybackCoordinator, 
     val goToArtist = stringResource(Res.string.menu_go_to_artist)
     val goToAlbum = stringResource(Res.string.menu_go_to_album)
     val selectLabel = stringResource(Res.string.downloads_action_select)
-    val liveLocked = LocalLiveLocked.current
+    val queueLocked = LocalLiveFollowing.current
     return ItemActions(
         buildList {
             add(play to { coordinator.playLocalSingle(song) })
-            add(next to { coordinator.queueLocalNext(listOf(song)) })
-            add(last to { coordinator.queueLocalLast(listOf(song)) })
+            if (!queueLocked) {
+                add(next to { coordinator.queueLocalNext(listOf(song)) })
+                add(last to { coordinator.queueLocalLast(listOf(song)) })
+            }
             if (addToPlaylist != null) add(addToPlaylistLabel to { addToPlaylist(song) })
             if (removeFromPlaylist != null) add(removeFromPlaylistLabel to { removeFromPlaylist(song) })
             if (removeFromHistory != null) add(removeFromTopTracks to { removeFromHistory(song) })
@@ -2064,7 +2088,6 @@ private fun songActions(song: MediaStoreItem, coordinator: PlaybackCoordinator, 
             if (requestDelete != null) add(removeFromDisk to { requestDelete(song) })
             if (onSelect != null) add(selectLabel to onSelect)
         },
-        disabled = if (liveLocked) setOf(next, last) else emptySet(),
     )
 }
 
@@ -2228,7 +2251,7 @@ private fun LibraryGridCard(
     val contentAlpha = if (dimmed) 0.4f else 1f
     Column(
         Modifier
-            .clip(RoundedCornerShape(10.dp))
+            .focusClip(RoundedCornerShape(10.dp))
             .clickable(enabled = !dimmed, onClick = onClick)
             .padding(6.dp),
     ) {
