@@ -51,15 +51,12 @@ import io.ymusic.ui.resources.dialog_cancel
 import io.ymusic.ui.resources.settings_audio_focus
 import io.ymusic.ui.resources.settings_audio_focus_apps
 import io.ymusic.ui.resources.settings_audio_focus_calls
-import io.ymusic.ui.resources.settings_auto_update
 import io.ymusic.ui.resources.settings_content_locale_hint
 import io.ymusic.ui.resources.settings_content_region
-import io.ymusic.ui.resources.settings_crash_reports
 import io.ymusic.ui.resources.settings_enable_pip
 import io.ymusic.ui.resources.settings_enable_pip_hint
 import io.ymusic.ui.resources.settings_eq_hint
 import io.ymusic.ui.resources.settings_language
-import io.ymusic.ui.resources.settings_licenses
 import io.ymusic.ui.resources.settings_section_about
 import io.ymusic.ui.resources.settings_section_appearance
 import io.ymusic.ui.resources.settings_section_content
@@ -70,7 +67,6 @@ import io.ymusic.ui.resources.settings_sponsor_block
 import io.ymusic.ui.resources.settings_sponsor_block_hint
 import io.ymusic.ui.resources.settings_stable_volume
 import io.ymusic.ui.resources.settings_stable_volume_hint
-import io.ymusic.ui.resources.settings_stats
 import io.ymusic.ui.resources.settings_theme
 import io.ymusic.ui.resources.settings_theme_amoled
 import io.ymusic.ui.resources.settings_theme_dark
